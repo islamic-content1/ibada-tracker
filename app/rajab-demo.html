@@ -609,6 +609,20 @@ button:focus-visible,select:focus-visible,a:focus-visible,td:focus-visible,[role
 .btn,.appearance-btn,.counter-btn,.tab-btn{transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 160ms ease,border-color 160ms ease}
 .btn:active,.appearance-btn:active,.counter-btn:active,.tab-btn:active{transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important;scroll-behavior:auto!important}}
+
+/* دليل تثبيت الآيفون */
+.ios-guide{background:var(--sf);border:1px solid var(--gold-bd,var(--bd));border-radius:16px;padding:14px 14px 12px;margin-bottom:1rem;box-shadow:var(--sh)}
+.ios-guide .ig-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ios-guide .ig-h b{font-size:16px;color:var(--gold)}
+.ig-x{position:relative;border:none;background:none;color:var(--mu);font-size:16px;width:32px;height:32px;cursor:pointer}
+.ig-x::after{content:"";position:absolute;inset:-6px}
+.ios-guide p{font-size:13.5px;color:var(--mu);margin:2px 0 10px}
+.ios-guide ol{list-style:none;display:flex;flex-direction:column;gap:10px;margin:0;padding:0}
+.ios-guide li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--tx);line-height:1.6}
+.ios-guide li small{display:block;font-size:12px;color:var(--mu)}
+.ig-i{flex:none;width:34px;height:34px;border-radius:10px;background:var(--primary-light);color:#0a7aff;display:flex;align-items:center;justify-content:center}
+.ig-ok{display:block;width:100%;margin-top:12px;padding:11px;border:none;border-radius:12px;background:var(--primary);color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+html[data-mode="dark"] .ig-i{background:var(--soft);color:#4ea1ff}
 </style>
 </head>
 <body>
@@ -620,6 +634,16 @@ button:focus-visible,select:focus-visible,a:focus-visible,td:focus-visible,[role
       <div class="ip" onclick="event.stopPropagation();istOpen()" role="button"><span class="lb">استغفار المجموعة</span><span class="mb"><i id="istBar2"></i></span><b id="istPill">0%</b></div></div>
   </div>
 
+</div>
+<div class="ios-guide" id="iosGuide" hidden>
+  <div class="ig-h"><b>عشان يوصلك التذكير ع الآيفون</b><button type="button" class="ig-x" onclick="iosGuideClose()" aria-label="سكّري">✕</button></div>
+  <p>ضيفي البرنامج ع الشاشة الرئيسية، مرة وحدة بس:</p>
+  <ol>
+    <li><span class="ig-i"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>اضغطي زر <b>المشاركة</b> تحت بسفاري.<small>إذا ما لقيتيه، اضغطي <b>⋯</b> وبعدين «مشاركة».</small></span></li>
+    <li><span class="ig-i"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8.5v7M8.5 12h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>انزلي واختاري <b>«إضافة إلى الشاشة الرئيسية»</b>، وبعدين «إضافة».</span></li>
+    <li><span class="ig-i"><img src="files/icons/bell.png" alt="" width="20" height="20"></span><span>افتحي البرنامج من <b>الأيقونة الجديدة</b>، واضغطي الجرس.</span></li>
+  </ol>
+  <button type="button" class="ig-ok" onclick="iosGuideClose()">تمام</button>
 </div>
 <div class="how-box">
   <div class="how-hdr" onclick="toggleHow()"><span>كيف تُحسب النقاط؟</span><span id="howArr">▼</span></div>
@@ -1555,6 +1579,14 @@ save=function(){
   }
   istSnap=now;
 };
+
+// دليل تثبيت الآيفون: بيبين مرة وحدة، بس ع آيفون مش مثبّت (أو ?ios=1 للتجربة)
+function rjIsIOS(){return /iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}
+function rjInstalled(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;}
+function iosGuideShow(force){const g=document.getElementById('iosGuide');if(!g)return;g.hidden=false;if(force)g.scrollIntoView({behavior:'smooth',block:'center'});}
+function iosGuideClose(){const g=document.getElementById('iosGuide');g.hidden=true;rjSet('rj_ios_guide_done',1);}
+(function(){const q=new URLSearchParams(location.search).get('ios')==='1';
+  if(q||(rjIsIOS()&&!rjInstalled()&&!rjGet('rj_ios_guide_done',0)))setTimeout(()=>iosGuideShow(false),0);})();
 // التذكير: إشعار حقيقي بيوصل من السيرفر بعد ١٠ ثواني
 const RJ_VAPID='BGYT-aQUcMg6gegltsdm-m-vPoaQwdIgFDyKhTDAIX-mdIxap2eGZ7kfw9pfTeTNxem1uR9DasFcJMkvFUE7Wj8';
 function rjMock(){const el=document.getElementById('rjNotif');el.classList.add('show');setTimeout(()=>el.classList.remove('show'),4000);}
@@ -1563,7 +1595,7 @@ async function rjNotifDemo(){
   const iOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   const inst=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
   if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){
-    if(iOS&&!inst){showToast('عالآيفون: ضيفي الصفحة للشاشة الرئيسية وافتحيها من الأيقونة');}
+    if(iOS&&!inst){iosGuideShow(true);return;}
     else showToast('هاد المتصفح ما بيدعم الإشعارات — هاد شكله');
     rjMock();return;
   }
