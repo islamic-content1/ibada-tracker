@@ -205,7 +205,7 @@ td.ic .azkar-key{font-size:10px;color:var(--mu);margin-top:2px}
 .goal-custom-inp:focus{border-color:var(--gold)}
 .goal-unit{font-size:11px;color:var(--mu)}
 
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(60px);background:var(--tx);color:var(--bg);font-size:13px;padding:10px 22px;border-radius:12px;opacity:0;transition:all .3s;pointer-events:none;z-index:9999;white-space:nowrap}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(60px);background:var(--tx);color:var(--bg);font-size:13px;padding:10px 22px;border-radius:12px;opacity:0;transition:transform .3s,opacity .3s;pointer-events:none;z-index:9999;white-space:nowrap}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* ===== تقريري ===== */
@@ -312,7 +312,7 @@ html[data-mode="dark"] .q-slide img{filter:invert(1) hue-rotate(180deg) brightne
 .q-arr{flex:0 0 26px;height:26px;border-radius:50%;border:1px solid var(--bd2);background:var(--soft);color:var(--mu);font-size:17px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 2px;opacity:.75}
 .q-arr:hover{opacity:1}
 .q-dots{display:flex;justify-content:center;gap:6px;margin-top:6px;direction:ltr}
-.q-dot{width:6px;height:6px;border-radius:50%;background:var(--bd);border:none;padding:0;cursor:pointer;transition:all .25s}
+.q-dot{width:6px;height:6px;border-radius:50%;background:var(--bd);border:none;padding:0;cursor:pointer;transition:background-color .25s,transform .25s,width .25s}
 .q-dot.on{width:16px;border-radius:4px;background:var(--gold)}
 @media(min-width:520px){.q-slide{height:88px}}
 /* الوضع الليلي لكل ثيم: لون "تم" والأزرار حسب الثيم المختار مش أخضر دايماً */
@@ -600,11 +600,19 @@ html[data-mode="dark"] .ip-back{background:rgba(20,30,64,.85);color:#cfe9d8}
 html[data-mode="dark"] .tsb .n{color:#fff3d0}
 html[data-mode="dark"] .tsb .l{color:#f3c57c}
 
+
+/* ===== إرشادات الواجهة للجدول الأساسي ===== */
+html[data-mode="dark"]{color-scheme:dark}
+button,[onclick],td,select,a{touch-action:manipulation}
+table,.total,.stat,.counter-val,#grandTotal,.rp-item-pts{font-variant-numeric:tabular-nums}
+button:focus-visible,select:focus-visible,a:focus-visible,td:focus-visible,[role="button"]:focus-visible,input:focus-visible{outline:2px solid #c99a4e;outline-offset:2px}
+.btn,.appearance-btn,.counter-btn,.tab-btn{transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 160ms ease,border-color 160ms ease}
+.btn:active,.appearance-btn:active,.counter-btn:active,.tab-btn:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div id="bootMsg" style="position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:18px;color:var(--mu)">جاري تحميل البرنامج...</div>
-<div class="rj-demo">🧪 تجريبي — ما بينحفظ ولا بيوصل للآنسة</div>
+<div id="bootMsg" style="position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:18px;color:var(--mu)">جاري تحميل البرنامج…</div>
 <div class="hdr">
   <div class="rj-hero" id="rjBan" onclick="rjJourney()" role="button">
     <div class="sg"><b id="banT"></b><span id="jrCd"></span></div>
@@ -622,7 +630,7 @@ html[data-mode="dark"] .tsb .l{color:#f3c57c}
   <div class="li"><span class="ld d"></span>تم ✓</div>
   <div class="li"><span class="ld m"></span>لم يتم ✗</div>
 </div>
-<div class="nr"><label>الاسم:</label><input type="text" id="userName" placeholder="اسمك هنا..."/></div>
+<div class="nr"><label>الاسم:</label><input type="text" id="userName" placeholder="اسمك هنا…"/></div>
 <div id="statusBar" class="status-bar"></div>
 <div class="appearance-bar">
   <button class="appearance-btn" id="modeBtn" type="button" onclick="toggleMode()">🌙 الوضع الليلي</button>
@@ -660,9 +668,9 @@ html[data-mode="dark"] .tsb .l{color:#f3c57c}
   <div class="counter-row">
     <div class="counter-name">عدد المرات:</div>
     <div class="counter-btns">
-      <button class="counter-btn" onclick="changeCounter(-1)">−</button>
+      <button class="counter-btn" type="button" aria-label="نقّصي واحد" onclick="changeCounter(-1)">−</button>
       <div class="counter-val" id="counterVal">0</div>
-      <button class="counter-btn" onclick="changeCounter(1)">+</button>
+      <button class="counter-btn" type="button" aria-label="زيدي واحد" onclick="changeCounter(1)">+</button>
     </div>
     <div class="counter-pts" id="counterPts">= 0 نقطة</div>
   </div>
@@ -1175,7 +1183,7 @@ async function sendToManager(){
   if(!name){showToast('أدخلي اسمك أولاً');return;}
 
   const btn=document.getElementById('sendBtn');
-  btn.textContent='جاري الإرسال...';
+  btn.textContent='جاري الإرسال…';
   btn.disabled=true;
 
   const dayTotals=getDayTotals();
@@ -1357,7 +1365,7 @@ async function tryRestore(){
 }
 async function boot(){
   const msg=document.getElementById('bootMsg');
-  if(!GROUP_CODE){msg.innerHTML='<div>الرابط ناقص — افتحي رابط مجموعتك</div>'+'<div style="margin-top:14px;text-align:center"><div style="font-size:14px;color:var(--mu);margin-bottom:8px">الصقي الرابط الكامل هون مرة وحدة، وبينحفظ:</div><input id="pasteLink" type="text" inputmode="url" placeholder="https://..." style="width:100%;max-width:320px;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;font-size:16px;direction:ltr;text-align:left;background:var(--sf);color:var(--tx)"><br><button type="button" onclick="usePastedLink(\'g\',\'ibada_group_code\')" style="margin-top:8px;padding:10px 22px;border:none;border-radius:10px;background:#1a6b3c;color:#fff;font-size:15px;font-weight:700;cursor:pointer">فتح</button></div>';return;}
+  if(!GROUP_CODE){msg.innerHTML='<div>الرابط ناقص — افتحي رابط مجموعتك</div>'+'<div style="margin-top:14px;text-align:center"><div style="font-size:14px;color:var(--mu);margin-bottom:8px">الصقي الرابط الكامل هون مرة وحدة، وبينحفظ:</div><input id="pasteLink" type="text" inputmode="url" placeholder="https://…" style="width:100%;max-width:320px;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;font-size:16px;direction:ltr;text-align:left;background:var(--sf);color:var(--tx)"><br><button type="button" onclick="usePastedLink(\'g\',\'ibada_group_code\')" style="margin-top:8px;padding:10px 22px;border:none;border-radius:10px;background:#1a6b3c;color:#fff;font-size:15px;font-weight:700;cursor:pointer">فتح</button></div>';return;}
   try{
     const res=await rpc('get_program',{p_code:GROUP_CODE});
     if(!res||!res.config){msg.textContent='رابط المجموعة غير صحيح';return;}
