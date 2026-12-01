@@ -631,11 +631,11 @@ html[data-mode="dark"] .ig-i{background:var(--soft);color:#4ea1ff}
 .rj-hero .bp:active{transform:scale(.97)}
 .rj-hero .bp::after{content:"";position:absolute;inset:-12px -6px}
 .rj-hero .bp b{color:#a8762a;font-variant-numeric:tabular-nums}
-.bp-m{width:3.4cqw;height:4.4cqw;background:linear-gradient(#1a6b3c,#1a6b3c) 30% 0/22% 40% no-repeat,linear-gradient(#24407a,#24407a) 70% 0/22% 40% no-repeat,radial-gradient(circle at 50% 70%,#f2cc6a 0 38%,#b8862a 40% 46%,transparent 48%)}
+.bp-m{width:3.4cqw;height:4.6cqw;background:url(files/medals/medal-0.webp) center/contain no-repeat}
 html[data-mode="dark"] .rj-hero .bp{background:rgba(20,30,64,.85);color:#cfd6ea}
 html[data-mode="dark"] .rj-hero .bp b{color:#f3c57c}
 .med{display:block;width:100%;height:auto}
-.med.miss{filter:grayscale(1);opacity:.45}
+.med.miss{opacity:.85}
 .ch-card{display:flex;gap:12px;align-items:center;background:var(--sf);border:1.5px solid var(--gold-bd);border-radius:16px;padding:12px;margin-bottom:12px;box-shadow:var(--sh);transition:opacity .25s,transform .25s cubic-bezier(.23,1,.32,1)}
 .ch-card.out{opacity:0;transform:scale(.96)}
 .ch-m{flex:none;width:46px}
@@ -1636,13 +1636,7 @@ function istDayRemoved(d){const days=rjGet('rj_ist_days',{});const old=days[d]||
 // ===== تحدّيات الآنسة = أوسمة (تجريبي) =====
 // كل تحدّي: يوم واحد لآخر اليوم، بدون نقاط. عملته = وسام، ما عملته/ما ردّت = فاتني
 const MED_COLORS=['#1a6b3c','#24407a','#6b3d8f','#8b2d3a','#1f6f78','#a8662a','#3d5a2a','#7a2d6b'];
-function medSVG(color,missed){
-  const id='g'+Math.random().toString(36).slice(2,7);
-  return '<svg class="med'+(missed?' miss':'')+'" viewBox="0 0 100 130" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".45" stop-color="#e3b44c"/><stop offset="1" stop-color="#a8761f"/></linearGradient></defs>'
-   +'<path d="M30 0h18l10 42H40z" fill="'+color+'"/><path d="M52 0h18L60 42H42z" fill="'+color+'" opacity=".82"/>'
-   +'<circle cx="50" cy="84" r="36" fill="url(#'+id+')" stroke="#9a6c1c" stroke-width="2.5"/><circle cx="50" cy="84" r="28" fill="none" stroke="#fff6d6" stroke-opacity=".7" stroke-width="2"/>'
-   +'<path d="M50 64l5.6 11.4 12.6 1.8-9.1 8.9 2.1 12.5L50 92.7l-11.2 5.9 2.1-12.5-9.1-8.9 12.6-1.8z" fill="#fff4cf" stroke="#b98a2b" stroke-width="1.2"/></svg>';
-}
+function medSVG(color,missed){const i=Math.max(0,MED_COLORS.indexOf(color))%8;return '<img class="med'+(missed?' miss':'')+'" src="files/medals/medal-'+(missed?'missed':i)+'.webp" alt="" width="240" height="320" loading="lazy">';}
 function chToday(){return rjKeyDay(rjToday());}
 function chAll(){
   let a=rjGet('rj_ch',null);
