@@ -761,7 +761,7 @@ html[data-mode="dark"] .ig-i{background:var(--soft);color:#4ea1ff}
     <span class="in"><span class="n" id="tsbN">0</span><span class="l">أستغفر الله</span></span>
   </button>
   <div class="tsb-row"><button type="button" class="tsb-add" id="tsbAdd" onclick="tsbCommit()">أضيفي للمجموعة</button><a class="tsb-reset" onclick="tsbReset()">تصفير</a></div>
-  <div class="ip-out"><a class="ip-autooff" id="istAutoOff" style="display:none" role="button" tabindex="0" onclick="istAutoOff()">رجّعي سؤال «كم مرة؟» بعد ✓</a>
+  <div class="ip-out">
     <div class="q">استغفرتِ برّا البرنامج؟</div>
     <div class="qc"><button type="button" onclick="istAdd(100)">100</button><button type="button" onclick="istAdd(300)">300</button><button type="button" onclick="istAdd(1000)">1000</button><button type="button" onclick="istAskFree()">عدد تاني</button></div>
   </div>
@@ -771,7 +771,6 @@ html[data-mode="dark"] .ig-i{background:var(--soft);color:#4ea1ff}
   <p id="iaP">كم مرة استغفرتِ اليوم؟ بينضاف لعدّاد المجموعة</p>
   <div class="chips" id="iaChips"></div>
   <div class="cust"><input id="iaInp" type="text" inputmode="numeric" placeholder="مثلاً 250" onkeydown="if(event.key==='Enter')istAskCustom()"><button type="button" onclick="istAskCustom()">أضيفي</button></div>
-  <button type="button" class="ia-auto" id="iaAuto" onclick="istAutoOn()">دايماً كميتي، بدون ما تسأليني</button>
   <a class="ia-skip" id="iaSkip" role="button" tabindex="0" onclick="istAskClose()">مش هلّا</a>
 </div></div>
 <div id="istCele" class="ist-cele"><div><span>🎉</span><b id="celeT"></b></div></div>
@@ -1458,7 +1457,6 @@ function rjInit(){
   document.getElementById('jrBar').style.width=Math.max(3,prog*100)+'%';
   document.getElementById('istGoal').textContent=rjFmt(RJ.goal);
   istRender();istFlush();
-  istSnap=istTake();
 }
 // عداد الاستغفار — بالتجربة بينحفظ عندك بس
 function rjGet(k,d){try{const v=_ls.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}}
@@ -1556,7 +1554,7 @@ function istAsk(ri,d){
 function istAutoOn(){const b=document.querySelector('#iaChips button.on');rjSet('rj_ist_auto',1);istAutoRender();if(b)b.click();}
 function istAutoOff(){rjSet('rj_ist_auto',0);istAutoRender();showToast('رح نرجع نسألك «كم مرة؟»');}
 function istAutoRender(){const e=document.getElementById('istAutoOff');if(e)e.style.display=rjGet('rj_ist_auto',0)?'':'none';}
-function istAskFree(){iaDay=0;document.getElementById('iaT').textContent='كم استغفرتِ؟';document.getElementById('iaP').textContent='اكتبي العدد وبينضاف لعدّاد المجموعة';document.getElementById('iaChips').style.display='none';document.getElementById('iaAuto').style.display='none';document.getElementById('iaSkip').textContent='إلغاء';document.getElementById('iaInp').value='';document.getElementById('istAsk').classList.add('show');setTimeout(()=>document.getElementById('iaInp').focus(),50);}
+function istAskFree(){iaDay=0;document.getElementById('iaT').textContent='كم استغفرتِ؟';document.getElementById('iaP').textContent='اكتبي العدد وبينضاف لعدّاد المجموعة';document.getElementById('iaChips').style.display='none';document.getElementById('iaSkip').textContent='إلغاء';document.getElementById('iaInp').value='';document.getElementById('istAsk').classList.add('show');setTimeout(()=>document.getElementById('iaInp').focus(),50);}
 function istAskClose(){document.getElementById('istAsk').classList.remove('show');}
 function istAskPick(v){if(!iaDay){istAskClose();istAdd(v);return;}if(v>=IST_ASK&&!istAskPick.ok){istAskClose();rjConfirm('متأكدة؟','بدك تضيفي '+rjFmt(v)+' استغفار للمجموعة؟','أضيفي '+rjFmt(v),'لا',()=>{istAskPick.ok=1;istAskPick(v);istAskPick.ok=0;});return;}const days=rjGet('rj_ist_days',{});const old=days[iaDay]||0;
   if(old){rjSet('rj_ist_mine',Math.max(0,istMine()-old));}
@@ -1564,21 +1562,7 @@ function istAskPick(v){if(!iaDay){istAskClose();istAdd(v);return;}if(v>=IST_ASK&
   days[iaDay]=v;rjSet('rj_ist_days',days);istAskClose();istAdd(v,false,true);}
 function istAskCustom(){const v=parseInt(document.getElementById('iaInp').value,10);if(!(v>0)){showToast('أدخلي عدد صحيح');return;}if(v>IST_MAX){showToast('أعلى رقم بالمرة الوحدة '+rjFmt(IST_MAX));return;}istAskPick(v);}
 function istDayRemoved(d){const days=rjGet('rj_ist_days',{});const old=days[d]||0;if(!old)return;delete days[d];rjSet('rj_ist_days',days);rjSet('rj_ist_mine',Math.max(0,istMine()-old));istTodayAdd(-old);rjSet('rj_ist_last',0);istRender();showToast('شلنا استغفار هداك اليوم من العدّاد');}
-// بنراقب سطر الاستغفار مع كل حفظ (أي طريقة تغيّر فيها الخانة)
-let istSnap=null;
-function istRi(){return ROWS.findIndex(r=>r.ibada==='استغفار');}
-function istTake(){const ri=istRi(),m={};if(ri<0)return m;for(let d=1;d<=DAYS;d++)m[d]=(state[sk(ri,d)]||0);return m;}
-const _rjSave=save;
-save=function(){
-  _rjSave.apply(this,arguments);
-  if(!istSnap)return;
-  const ri=istRi(),now=istTake();
-  for(let d=1;d<=DAYS;d++){
-    if(now[d]===1&&istSnap[d]!==1){istSnap=now;istAsk(ri,d);return;}
-    if(istSnap[d]===1&&now[d]!==1)istDayRemoved(d);
-  }
-  istSnap=now;
-};
+// الجدول والاستغفار منفصلين: ✓ بالجدول ما بتضيف للمجموعة، الإضافة بس من صفحة الاستغفار
 
 // دليل تثبيت الآيفون: بيبين مرة وحدة، بس ع آيفون مش مثبّت (أو ?ios=1 للتجربة)
 function rjIsIOS(){return /iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}
