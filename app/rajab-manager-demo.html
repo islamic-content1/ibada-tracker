@@ -30,7 +30,8 @@
 .rjm-wrap{margin:0 0 14px}
 .rjm-tabs{display:flex;gap:4px;background:var(--bd2);border-radius:12px;padding:3px;margin-bottom:10px}
 .rjm-tabs button{flex:1;border:none;background:none;padding:9px;border-radius:10px;font-size:14px;font-weight:700;color:var(--mu);cursor:pointer;font-family:inherit}
-.rjm-tabs .on{background:var(--sf);color:var(--primary);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.rjm-tabs .on{background:var(--primary);color:#fff;box-shadow:0 2px 6px rgba(47,111,78,.25)}
+.rjm-tabs button{transition:background-color 200ms ease,color 200ms ease,transform 160ms cubic-bezier(.23,1,.32,1)}
 .rjm-tabs .ar{display:inline-block;font-size:11px;transition:transform 200ms cubic-bezier(.23,1,.32,1)}.rjm-tabs .on .ar{transform:rotate(180deg)}
 .rjm-card{margin-bottom:4px}
 .rjc-n{display:flex;align-items:center;gap:6px;margin:-4px 0 12px;font-size:13px;color:var(--mu)}
@@ -63,6 +64,14 @@ html[data-mode="dark"] .rjm-pc{color:#e9dcc0}html[data-mode="dark"] .rjm-pc b{co
 .rjm-row .vl{text-align:left;font-variant-numeric:tabular-nums}.rjm-row .vl b{display:block;font-size:15px;color:var(--primary)}.rjm-row .vl small{font-size:11.5px;color:var(--mu)}
 .rjm-none{margin:2px 14px 14px;padding:10px 12px;background:var(--bd2);border-radius:12px;font-size:13px;color:var(--mu);line-height:1.7}.rjm-none b{color:var(--tx)}
 #rjCh{padding:14px}
+.rjc-addbtn{display:block;width:100%;padding:11px;border:1.5px dashed var(--gM);border-radius:12px;background:var(--gL);color:var(--primary);font-weight:700;font-size:14.5px;cursor:pointer;font-family:inherit;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.rjc-addbtn:active{transform:scale(.98)}.rjc-addbtn.on{border-style:solid;background:var(--sf);color:var(--mu)}
+.rjc-newbox{margin-top:10px}.rjc-n small{margin-right:auto;font-size:11.5px;color:var(--mu)}
+.rjc-sec{display:flex;align-items:baseline;justify-content:space-between;width:100%;margin:14px 0 8px;font-size:15px;font-weight:700;color:var(--tx);background:none;border:none;padding:0;font-family:inherit;text-align:right}
+.rjc-tg{padding:11px 12px;border:1px solid var(--bd);border-radius:12px;cursor:pointer}.rjc-tg small{font-size:12px;color:var(--mu);font-weight:400}.rjc-tg.on{border-color:var(--primary);color:var(--primary)}
+.rjc-it{cursor:pointer;flex-direction:column;gap:0}.rjc-it.open{border-color:var(--gM)}
+.rjc-row1{display:flex;gap:12px;align-items:center}
+.rjm-all{display:block;width:100%;margin-top:6px;padding:9px;border:none;border-radius:10px;background:var(--bd2);color:var(--primary);font-weight:700;font-size:13.5px;cursor:pointer;font-family:inherit}
 .rjc-h b{display:block;font-size:16px;color:var(--tx)}.rjc-h small{font-size:12px;color:var(--mu)}
 .rjc-new{display:flex;gap:8px;margin:10px 0 12px}
 .rjc-new input{flex:1;min-width:0;padding:10px 12px;border:1.5px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);font-family:inherit}
@@ -468,33 +477,34 @@ CHS.forEach((c,ci)=>{c.ans={};DEMO_GIRLS.forEach(([n,dil])=>{const x=rnd();c.ans
 let istTab='tot';
 function fmtN(n){return Number(n).toLocaleString('en-US');}
 function plGirls(n){return n===0?'لسا ولا بنت':n===1?'بنت وحدة':n===2?'بنتين':(n<=10?n+' بنات':n+' بنت');}
+let istAll=false;
 function rjIstRender(){
   const tot=IST.reduce((a,g)=>a+g.tot,0)+30000,pct=Math.min(100,Math.floor(tot/RJM.goal*100));
   const list=IST.filter(g=>g.tot>0).sort((a,b)=>b.tot-a.tot),none=IST.filter(g=>!(g.tot>0)).map(g=>g.n),mx=Math.max(1,...list.map(g=>g.tot));
   document.getElementById('rjIst').innerHTML='<div class="rjm-top"><div class="rjm-sign"><b>رجب</b><span>شهر الاستغفار</span></div><div class="rjm-pc"><b>'+pct+'%</b><span>من هدف استغفار المجموعة</span></div></div>'
    +'<div class="rjm-sum"><div class="rjm-bar"><i style="width:'+pct+'%"></i></div><div class="rjm-nums"><span><b>'+fmtN(tot)+'</b> من '+fmtN(RJM.goal)+'</span><span>'+plGirls(list.length)+' شاركن</span></div></div>'
-   +'<div class="rjm-list">'+list.map((g,i)=>'<div class="rjm-row'+(i<3?' r'+(i+1):'')+'"><span class="rk">'+(i+1)+'</span><div class="nm"><b>'+esc(g.n)+'</b><div class="mini"><i style="width:'+Math.round(g.tot/mx*100)+'%"></i></div></div><div class="vl"><b>'+fmtN(g.tot)+'</b></div></div>').join('')+'</div>'
+   +'<div class="rjm-list">'+(istAll?list:list.slice(0,5)).map((g,i)=>'<div class="rjm-row'+(i<3?' r'+(i+1):'')+'"><span class="rk">'+(i+1)+'</span><div class="nm"><b>'+esc(g.n)+'</b><div class="mini"><i style="width:'+Math.round(g.tot/mx*100)+'%"></i></div></div><div class="vl"><b>'+fmtN(g.tot)+'</b></div></div>').join('')+(list.length>5?'<button type="button" class="rjm-all" onclick="istAll=!istAll;rjIstRender()">'+(istAll?'إخفاء':'عرض الكل ('+list.length+')')+'</button>':'')+'</div>'
    +(none.length?'<div class="rjm-none">لم يُضفن شيئاً بعد: <b>'+none.map(esc).join('، ')+'</b></div>':'');
 }
 function medSVG(color,missed){const i=0;return '<img class="med'+(missed?' miss':'')+'" src="files/medals/medal-'+(missed?'missed':i)+'.webp" alt="" width="240" height="320" loading="lazy">';}
-let chOpen=-1,chN=1;
+let chOpen=-1,chN=1,chNew=false,chBoard=false;
 function medsTxt(n){return n===1?'وسام':n===2?'وسامان':n+' أوسمة';}
 function rjChRender(){
   const today=CHS.filter(c=>c.today);
   const cnt=n=>{const o={done:[],miss:[],none:[]};Object.entries(CHS[n].ans).forEach(([g,v])=>o[v==='done'?'done':v==='miss'?'miss':'none'].push(g));return o;};
   const board=DEMO_GIRLS.map(([n])=>({n,c:CHS.filter(c=>c.ans[n]==='done').reduce((x,c)=>x+c.n,0)})).sort((a,b)=>b.c-a.c);
-  const totalMed=CHS.reduce((x,c)=>x+c.n,0);
-  document.getElementById('rjCh').innerHTML='<div class="rjc-h"><b>تحدّيات اليوم</b><small>يُغلق تلقائياً آخر اليوم · عليه أوسمة بدل النقاط</small></div>'
-   +'<div class="rjc-new"><input id="chInp" placeholder="اكتبي تحدّياً جديداً… مثلاً: صلّي الضحى اليوم" maxlength="80" onkeydown="if(event.key===\'Enter\')rjChSend()"><button type="button" onclick="rjChSend()">إرسال</button></div>'
-   +'<div class="rjc-n"><span>عدد الأوسمة:</span>'+[1,2,3].map(k=>'<button type="button" class="'+(k===chN?'on':'')+'" onclick="chN='+k+';rjChRender()">'+k+'</button>').join('')+'</div>'
-   +(today.length?today.map(c=>{const n=CHS.indexOf(c),o=cnt(n),open=chOpen===n;return '<div class="rjc-it"><div class="rjc-m">'+medSVG()+(c.n>1?'<em>×'+c.n+'</em>':'')+'</div><div class="rjc-b"><b>'+esc(c.t)+'</b><small class="rjc-med">'+medsTxt(c.n)+'</small><div class="rjc-st"><span class="d">عملنه '+o.done.length+'</span><span class="m">ما عملنه '+o.miss.length+'</span><span class="n">لم يردّن '+o.none.length+'</span></div>'
-     +'<button type="button" class="rjc-more" onclick="chOpen='+(open?-1:n)+';rjChRender()">'+(open?'إخفاء الأسماء':'عرض الأسماء')+'</button>'
-     +(open?'<div class="rjc-names"><p><b>عملنه:</b> '+(o.done.map(esc).join('، ')||'—')+'</p><p><b>ما عملنه:</b> '+(o.miss.map(esc).join('، ')||'—')+'</p><p><b>لم يردّن:</b> '+(o.none.map(esc).join('، ')||'—')+'</p></div>':'')+'</div></div>';}).join(''):'<p class="rjc-empty">ما في تحدّي اليوم. اكتبي واحداً وأرسليه.</p>')
-   +'<div class="rjc-h" style="margin-top:14px"><b>الأكثر أوسمة</b><small>يظهر لكِ فقط · من '+totalMed+' '+(totalMed>=3&&totalMed<=10?'أوسمة':'وساماً')+'</small></div>'
-   +'<div class="rjc-board">'+board.map((g,i)=>'<div class="rjc-row'+(i<3?' r'+(i+1):'')+'"><span class="rk">'+(i+1)+'</span><b>'+esc(g.n)+'</b><span class="cnt">'+medSVG()+g.c+'</span></div>').join('')+'</div>';
+  document.getElementById('rjCh').innerHTML=
+    '<button type="button" class="rjc-addbtn'+(chNew?' on':'')+'" onclick="chNew=!chNew;rjChRender();if(chNew)setTimeout(()=>document.getElementById(\'chInp\').focus(),30)">'+(chNew?'إلغاء':'+ تحدّي جديد')+'</button>'
+   +(chNew?'<div class="rjc-newbox"><div class="rjc-new"><input id="chInp" placeholder="اكتبي التحدّي… مثلاً: صلّي الضحى اليوم" maxlength="80" onkeydown="if(event.key===\'Enter\')rjChSend()"><button type="button" onclick="rjChSend()">إرسال</button></div>'
+      +'<div class="rjc-n"><span>عدد الأوسمة:</span>'+[1,2,3].map(k=>'<button type="button" class="'+(k===chN?'on':'')+'" onclick="chN='+k+';rjChRender()">'+k+'</button>').join('')+'<small>يُغلق تلقائياً آخر اليوم</small></div></div>':'')
+   +'<div class="rjc-sec">تحدّيات اليوم</div>'
+   +(today.length?today.map(c=>{const n=CHS.indexOf(c),o=cnt(n),open=chOpen===n;return '<div class="rjc-it'+(open?' open':'')+'" onclick="chOpen='+(open?-1:n)+';rjChRender()" role="button" aria-expanded="'+open+'"><div class="rjc-row1"><div class="rjc-m">'+medSVG()+(c.n>1?'<em>×'+c.n+'</em>':'')+'</div><div class="rjc-b"><b>'+esc(c.t)+'</b><div class="rjc-st"><span class="d">تم ✓ '+o.done.length+'</span><span class="m">لم يتم ✗ '+o.miss.length+'</span><span class="n">لم يُحدَّد '+o.none.length+'</span></div></div></div>'
+     +(open?'<div class="rjc-names"><p><b>تم:</b> '+(o.done.map(esc).join('، ')||'—')+'</p><p><b>لم يتم:</b> '+(o.miss.map(esc).join('، ')||'—')+'</p><p><b>لم يُحدَّد:</b> '+(o.none.map(esc).join('، ')||'—')+'</p></div>':'')+'</div>';}).join(''):'<p class="rjc-empty">ما في تحدّي اليوم.</p>')
+   +'<button type="button" class="rjc-sec rjc-tg'+(chBoard?' on':'')+'" onclick="chBoard=!chBoard;rjChRender()" aria-expanded="'+chBoard+'"><span>الأكثر أوسمة</span><small>يظهر لكِ فقط</small></button>'
+   +(chBoard?'<div class="rjc-board">'+board.map((g,i)=>'<div class="rjc-row'+(i<3?' r'+(i+1):'')+'"><span class="rk">'+(i+1)+'</span><b>'+esc(g.n)+'</b><span class="cnt">'+medSVG()+g.c+'</span></div>').join('')+'</div>':'');
 }
 function rjChSend(){const i=document.getElementById('chInp'),t=i.value.trim();if(!t){i.focus();return;}
-  const ans={};DEMO_GIRLS.forEach(([n])=>ans[n]='');CHS.unshift({t,today:true,ans,n:chN});chOpen=-1;chN=1;rjChRender();
+  const ans={};DEMO_GIRLS.forEach(([n])=>ans[n]='');CHS.unshift({t,today:true,ans,n:chN});chOpen=-1;chN=1;chNew=false;rjChRender();
   showToast('تم إرسال التحدّي ✓ (بالتجربة ما بيوصل للبنات)');}
 document.addEventListener("DOMContentLoaded",()=>{rjIstRender();rjChRender();});
 </script>
@@ -545,7 +555,7 @@ document.addEventListener("DOMContentLoaded",()=>{rjIstRender();rjChRender();});
   <button class="admin-btn pairs-save" onclick="savePairGroups()">حفظ المجموعات</button>
 </div>
 <div class="rjm-wrap">
-  <div class="rjm-tabs"><button type="button" id="rjmT1" onclick="rjmTab(1)" aria-expanded="false">الاستغفار <span class="ar">▾</span></button><button type="button" id="rjmT2" onclick="rjmTab(2)" aria-expanded="false">التحدّيات والأوسمة <span class="ar">▾</span></button></div>
+  <div class="rjm-tabs"><button type="button" id="rjmT1" onclick="rjmTab(1)" aria-expanded="false">الاستغفار</button><button type="button" id="rjmT2" onclick="rjmTab(2)" aria-expanded="false">التحدّيات والأوسمة</button></div>
   <div class="rjm-card" id="rjIst" hidden></div>
   <div class="rjm-card" id="rjCh" hidden></div>
 </div>

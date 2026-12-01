@@ -454,7 +454,7 @@ input,select,textarea{font-size:16px!important}
 .ex-box.ist{text-align:center}
 .ex-box.ist .ex-head b{color:var(--gold)}
 .jr-box .ex-head b{color:var(--gold)}
-.appearance-bar{grid-template-columns:1fr 1fr 42px!important}
+.appearance-bar{grid-template-columns:1fr 1fr 42px 42px!important}
 .rj-bell{padding:0!important;font-size:18px!important}
 html[data-mode="dark"] .rj-strip{background:var(--soft);border-color:var(--bd)}
 html[data-mode="dark"] .rj-ist{background:var(--soft)}
@@ -676,6 +676,10 @@ html[data-mode="dark"] .bd-top h2{color:#f3c57c}html[data-mode="dark"] .bd-top p
 .mstack .med+.med{margin-right:-34px}
 .bd-mw{position:relative;display:block}
 .bd-mw em{position:absolute;bottom:2px;left:-6px;background:var(--primary);color:#fff;font-style:normal;font-size:11px;font-weight:700;border-radius:999px;padding:1px 6px;font-variant-numeric:tabular-nums}
+
+.rj-med{position:relative;padding:0!important;display:flex;align-items:center;justify-content:center}
+.rj-med .med-img{width:20px;height:auto;display:block}
+.rj-med b{position:absolute;top:-6px;left:-6px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:var(--primary);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;box-shadow:0 0 0 2px var(--bg)}
 </style>
 </head>
 <body>
@@ -684,7 +688,7 @@ html[data-mode="dark"] .bd-top h2{color:#f3c57c}html[data-mode="dark"] .bd-top p
   <div class="rj-hero" id="rjBan" onclick="rjJourney()" role="button">
     <div class="sg"><b id="banT"></b><span id="jrCd"></span></div>
     <div class="tx"><div class="bsm">بسم الله الرحمن الرحيم</div><img class="ay" src="files/rajab/r2.webp" alt="فلا تظلموا فيهن أنفسكم"><img class="qt" src="files/rajab/r1.webp" alt="عش رجباً ترى عجبا">
-      <div class="row2"><div class="ip" onclick="event.stopPropagation();istOpen()" role="button"><span class="lb">استغفار المجموعة</span><span class="mb"><i id="istBar2"></i></span><b id="istPill">0%</b></div><div class="bp" onclick="event.stopPropagation();bdOpen()" role="button" aria-label="أوسمتي"><span class="bp-m" aria-hidden="true"></span><b id="bdPill">0</b></div></div></div>
+      <div class="row2 one"><div class="ip" onclick="event.stopPropagation();istOpen()" role="button"><span class="lb">استغفار المجموعة</span><span class="mb"><i id="istBar2"></i></span><b id="istPill">0%</b></div></div></div>
   </div>
 
 </div>
@@ -715,6 +719,7 @@ html[data-mode="dark"] .bd-top h2{color:#f3c57c}html[data-mode="dark"] .bd-top p
   <select class="theme-select" id="themeSelect" onchange="setTheme(this.value)" aria-label="اختيار الثيم">
     <option value="green">أخضر</option><option value="rose">وردي</option><option value="blue">أزرق</option><option value="purple">بنفسجي</option><option value="beige">بيج</option>
   </select>
+  <button class="appearance-btn rj-med" type="button" onclick="bdOpen()" aria-label="أوسمتي"><img src="files/medals/medal-0.webp" alt="" class="med-img"><b id="bdPill">0</b></button>
   <button class="appearance-btn rj-bell" id="rjBtn" type="button" onclick="rjNotifDemo()" aria-label="تذكير يومي"><img src="files/icons/bell.png" alt="" class="bell-img"></button>
 </div>
 <div class="how-box" id="goalsBox">
