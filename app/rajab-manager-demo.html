@@ -514,8 +514,10 @@ async function rjPushChallenge(t){try{
 async function rjChSend(){const i=document.getElementById('chInp'),t=i.value.trim();if(!t){i.focus();return;}
   const n=chN,ans={};DEMO_GIRLS.forEach(([g])=>ans[g]='');CHS.unshift({t,today:true,ans,n});chOpen=-1;chN=1;chNew=false;chDraft='';rjChRender();
   try{const ib=JSON.parse(localStorage.getItem('rjdemo_inbox')||'[]');ib.push({id:Date.now(),t,n,day:rjDayKey()});localStorage.setItem('rjdemo_inbox',JSON.stringify(ib.slice(-20)));}catch(e){}
-  const r=await rjPushChallenge(t);
-  showToast(r==='ok'?'تم إرسال التحدّي ✓ — بيوصلك إشعار بعد ثواني':'تم إرسال التحدّي ✓ — افتحي صفحة البنات التجريبية بتلاقيه');}
+  try{await realRpc('demo_ch_send',{p_t:t,p_n:n,p_day:rjDayKey()});
+    const r=await fetch(SB_URL+'/functions/v1/push-demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'broadcast'})});const j=await r.json();
+    showToast(j.sent?'تم إرسال التحدّي ✓ — وصل إشعار لـ'+j.sent+(j.sent===1?' جهاز':' أجهزة'):'تم إرسال التحدّي ✓ — افتحي صفحة البنات التجريبية بتلاقيه');
+  }catch(e){showToast('تم الإرسال بس ع هالجهاز — النت ضعيف');}}
 document.addEventListener("DOMContentLoaded",()=>{rjIstRender();rjChRender();});
 </script>
 </head>

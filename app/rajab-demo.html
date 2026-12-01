@@ -1706,7 +1706,16 @@ window.addEventListener('popstate',()=>{if(document.getElementById('bdPage').cla
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;['bdCele','bdInfo'].forEach(i=>document.getElementById(i).classList.remove('show'));if(document.getElementById('bdPage').classList.contains('show'))bdClose();});
 
 // بالتجربة: تحدّيات صفحة الآنسة التجريبية بتوصل هون (نفس الجهاز)
-function chInbox(){let ib=[];try{ib=JSON.parse(localStorage.getItem('rjdemo_inbox')||'[]');}catch(e){}if(!ib.length)return;
+// من السيرفر (بتشتغل بين جهازين وبين المتصفح والأيقونة)
+let chSrvBusy=false;
+async function chServer(){if(chSrvBusy)return;chSrvBusy=true;try{const rows=await rpc('demo_ch_list',{});if(Array.isArray(rows)&&rows.length){
+  const a=chAll();let added=0;rows.forEach(r=>{const id=1e6+Number(r.id);if(!a.some(c=>c.id===id)){a.unshift({id,day:r.day,t:r.t,st:'',n:r.n||1});added++;}});
+  if(added){rjSet('rj_ch',a);chRender();try{bdRender();}catch(e){}showToast(added===1?'وصلك تحدّي جديد من الآنسة 🏅':'وصلك '+added+' تحدّيات جديدة من الآنسة 🏅');
+    const b=document.getElementById('chBox');if(b&&b.firstElementChild)b.firstElementChild.scrollIntoView({behavior:'smooth',block:'center'});}}}catch(e){}chSrvBusy=false;}
+// إذا الجرس مفعّل من قبل، بنحفظ الاشتراك عشان يوصله إشعار التحدّي
+(async function(){try{if(!('serviceWorker' in navigator))return;const reg=await navigator.serviceWorker.getRegistration('rajab-demo.html');if(!reg)return;const sub=await reg.pushManager.getSubscription();if(sub)rpc('demo_sub_save',{p_sub:sub.toJSON()}).catch(()=>{});}catch(e){}})();
+setInterval(()=>{if(!document.hidden)chServer();},30000);
+function chInbox(){chServer();let ib=[];try{ib=JSON.parse(localStorage.getItem('rjdemo_inbox')||'[]');}catch(e){}if(!ib.length)return;
   const a=chAll();let added=0;ib.forEach(x=>{if(!a.some(c=>c.id===x.id)){a.unshift({id:x.id,day:x.day,t:x.t,st:'',n:x.n||1});added++;}});
   if(added){rjSet('rj_ch',a);chRender();try{bdRender();}catch(e){}showToast(added===1?'وصلك تحدّي جديد من الآنسة 🏅':'وصلك '+added+' تحدّيات جديدة من الآنسة 🏅');
     const b=document.getElementById('chBox');if(b&&b.firstElementChild)b.firstElementChild.scrollIntoView({behavior:'smooth',block:'center'});}}
@@ -1740,6 +1749,7 @@ async function rjNotifDemo(){
     if(!reg.active)await new Promise(r=>{const w=reg.installing||reg.waiting;if(!w)return r();w.addEventListener('statechange',()=>{if(w.state==='activated')r();});});
     let sub=await reg.pushManager.getSubscription();
     if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:rjKey(RJ_VAPID)});
+    rpc('demo_sub_save',{p_sub:sub.toJSON()}).catch(()=>{});
     const r=await fetch(SB_URL+'/functions/v1/push-demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sub:sub.toJSON(),delay:10})});
     const j=await r.json();
     if(!j.ok)throw new Error(j.error||'failed');
