@@ -1542,7 +1542,7 @@ function rjInit(){
   const prog=Math.min(1,Math.max(0,(t-RJ.rajab)/(RJ.ramadan-RJ.rajab)));
   document.getElementById('jrBar').style.width=Math.max(3,prog*100)+'%';
   document.getElementById('istGoal').textContent=rjFmt(RJ.goal);
-  istRender();istFlush();chRender();
+  istRender();istFlush();chRender();chInbox();
 }
 // عداد الاستغفار — بالتجربة بينحفظ عندك بس
 function rjGet(k,d){try{const v=_ls.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}}
@@ -1704,6 +1704,15 @@ function bdHide(){const pg=document.getElementById('bdPage');pg.classList.remove
 function bdClose(){if(history.state&&history.state.bd)history.back();else bdHide();}
 window.addEventListener('popstate',()=>{if(document.getElementById('bdPage').classList.contains('show'))bdHide();});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;['bdCele','bdInfo'].forEach(i=>document.getElementById(i).classList.remove('show'));if(document.getElementById('bdPage').classList.contains('show'))bdClose();});
+
+// بالتجربة: تحدّيات صفحة الآنسة التجريبية بتوصل هون (نفس الجهاز)
+function chInbox(){let ib=[];try{ib=JSON.parse(localStorage.getItem('rjdemo_inbox')||'[]');}catch(e){}if(!ib.length)return;
+  const a=chAll();let added=0;ib.forEach(x=>{if(!a.some(c=>c.id===x.id)){a.unshift({id:x.id,day:x.day,t:x.t,st:'',n:x.n||1});added++;}});
+  if(added){rjSet('rj_ch',a);chRender();try{bdRender();}catch(e){}showToast(added===1?'وصلك تحدّي جديد من الآنسة 🏅':'وصلك '+added+' تحدّيات جديدة من الآنسة 🏅');
+    const b=document.getElementById('chBox');if(b&&b.firstElementChild)b.firstElementChild.scrollIntoView({behavior:'smooth',block:'center'});}}
+window.addEventListener('storage',e=>{if(e.key==='rjdemo_inbox')chInbox();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)chInbox();});
+window.addEventListener('focus',chInbox);
 // دليل تثبيت الآيفون: بيبين مرة وحدة، بس ع آيفون مش مثبّت (أو ?ios=1 للتجربة)
 function rjIsIOS(){return /iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}
 function rjInstalled(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;}

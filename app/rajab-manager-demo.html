@@ -487,7 +487,7 @@ function rjIstRender(){
    +(none.length?'<div class="rjm-none">لم يُضفن شيئاً بعد: <b>'+none.map(esc).join('، ')+'</b></div>':'');
 }
 function medSVG(color,missed){const i=0;return '<img class="med'+(missed?' miss':'')+'" src="files/medals/medal-'+(missed?'missed':i)+'.webp" alt="" width="240" height="320" loading="lazy">';}
-let chOpen=-1,chN=1,chNew=false,chBoard=false;
+let chOpen=-1,chN=1,chNew=false,chBoard=false,chDraft='';
 function medsTxt(n){return n===1?'وسام':n===2?'وسامان':n+' أوسمة';}
 function rjChRender(){
   const today=CHS.filter(c=>c.today);
@@ -495,7 +495,7 @@ function rjChRender(){
   const board=DEMO_GIRLS.map(([n])=>({n,c:CHS.filter(c=>c.ans[n]==='done').reduce((x,c)=>x+c.n,0)})).sort((a,b)=>b.c-a.c);
   document.getElementById('rjCh').innerHTML=
     '<button type="button" class="rjc-addbtn'+(chNew?' on':'')+'" onclick="chNew=!chNew;rjChRender();if(chNew)setTimeout(()=>document.getElementById(\'chInp\').focus(),30)">'+(chNew?'إلغاء':'+ تحدّي جديد')+'</button>'
-   +(chNew?'<div class="rjc-newbox"><div class="rjc-new"><input id="chInp" placeholder="اكتبي التحدّي… مثلاً: صلّي الضحى اليوم" maxlength="80" onkeydown="if(event.key===\'Enter\')rjChSend()"><button type="button" onclick="rjChSend()">إرسال</button></div>'
+   +(chNew?'<div class="rjc-newbox"><div class="rjc-new"><input id="chInp" placeholder="اكتبي التحدّي…" maxlength="80" value="'+esc(chDraft)+'" oninput="chDraft=this.value" onkeydown="if(event.key===\'Enter\')rjChSend()"><button type="button" onclick="rjChSend()">إرسال</button></div>'
       +'<div class="rjc-n"><span>عدد الأوسمة:</span>'+[1,2,3].map(k=>'<button type="button" class="'+(k===chN?'on':'')+'" onclick="chN='+k+';rjChRender()">'+k+'</button>').join('')+'<small>يُغلق تلقائياً آخر اليوم</small></div></div>':'')
    +'<div class="rjc-sec">تحدّيات اليوم</div>'
    +(today.length?today.map(c=>{const n=CHS.indexOf(c),o=cnt(n),open=chOpen===n;return '<div class="rjc-it'+(open?' open':'')+'" onclick="chOpen='+(open?-1:n)+';rjChRender()" role="button" aria-expanded="'+open+'"><div class="rjc-row1"><div class="rjc-m">'+medSVG()+(c.n>1?'<em>×'+c.n+'</em>':'')+'</div><div class="rjc-b"><b>'+esc(c.t)+'</b><div class="rjc-st"><span class="d">تم ✓ '+o.done.length+'</span><span class="m">لم يتم ✗ '+o.miss.length+'</span><span class="n">لم يُحدَّد '+o.none.length+'</span></div></div></div>'
@@ -503,9 +503,19 @@ function rjChRender(){
    +'<button type="button" class="rjc-sec rjc-tg'+(chBoard?' on':'')+'" onclick="chBoard=!chBoard;rjChRender()" aria-expanded="'+chBoard+'"><span>الأكثر أوسمة</span><small>يظهر لكِ فقط</small></button>'
    +(chBoard?'<div class="rjc-board">'+board.map((g,i)=>'<div class="rjc-row'+(i<3?' r'+(i+1):'')+'"><span class="rk">'+(i+1)+'</span><b>'+esc(g.n)+'</b><span class="cnt">'+medSVG()+g.c+'</span></div>').join('')+'</div>':'');
 }
-function rjChSend(){const i=document.getElementById('chInp'),t=i.value.trim();if(!t){i.focus();return;}
-  const ans={};DEMO_GIRLS.forEach(([n])=>ans[n]='');CHS.unshift({t,today:true,ans,n:chN});chOpen=-1;chN=1;chNew=false;rjChRender();
-  showToast('تم إرسال التحدّي ✓ (بالتجربة ما بيوصل للبنات)');}
+// بالتجربة: التحدّي بينحفظ بالجهاز، وصفحة البنات التجريبية ع نفس الجهاز بتستلمه، ومعه إشعار إذا الجرس مفعّل هناك
+function rjDayKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+async function rjPushChallenge(t){try{
+  if(!('serviceWorker' in navigator))return 'nosub';
+  const reg=await navigator.serviceWorker.getRegistration('rajab-demo.html');if(!reg)return 'nosub';
+  const sub=await reg.pushManager.getSubscription();if(!sub)return 'nosub';
+  const r=await fetch(SB_URL+'/functions/v1/push-demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sub:sub.toJSON(),kind:'challenge',text:t,delay:3})});
+  const j=await r.json();return j.ok?'ok':'fail';}catch(e){return 'fail';}}
+async function rjChSend(){const i=document.getElementById('chInp'),t=i.value.trim();if(!t){i.focus();return;}
+  const n=chN,ans={};DEMO_GIRLS.forEach(([g])=>ans[g]='');CHS.unshift({t,today:true,ans,n});chOpen=-1;chN=1;chNew=false;chDraft='';rjChRender();
+  try{const ib=JSON.parse(localStorage.getItem('rjdemo_inbox')||'[]');ib.push({id:Date.now(),t,n,day:rjDayKey()});localStorage.setItem('rjdemo_inbox',JSON.stringify(ib.slice(-20)));}catch(e){}
+  const r=await rjPushChallenge(t);
+  showToast(r==='ok'?'تم إرسال التحدّي ✓ — بيوصلك إشعار بعد ثواني':'تم إرسال التحدّي ✓ — افتحي صفحة البنات التجريبية بتلاقيه');}
 document.addEventListener("DOMContentLoaded",()=>{rjIstRender();rjChRender();});
 </script>
 </head>
