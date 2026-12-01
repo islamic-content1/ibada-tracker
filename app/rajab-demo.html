@@ -669,6 +669,13 @@ html[data-mode="dark"] .bd-top h2{color:#f3c57c}html[data-mode="dark"] .bd-top p
 .bd-cele .bd-big{animation:bdPop .6s cubic-bezier(.23,1,.32,1)}
 @keyframes bdPop{0%{transform:scale(.6) rotate(-8deg);opacity:0}70%{transform:scale(1.06) rotate(2deg);opacity:1}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.bd-cele .bd-big{animation:none}.bd-page{transition:none}}
+
+.mstack{display:flex;justify-content:center}
+.mstack .med{width:96px}
+.mstack2 .med,.mstack3 .med{width:74px}
+.mstack .med+.med{margin-right:-34px}
+.bd-mw{position:relative;display:block}
+.bd-mw em{position:absolute;bottom:2px;left:-6px;background:var(--primary);color:#fff;font-style:normal;font-size:11px;font-weight:700;border-radius:999px;padding:1px 6px;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -809,8 +816,8 @@ html[data-mode="dark"] .bd-top h2{color:#f3c57c}html[data-mode="dark"] .bd-top p
   </button>
   <div class="tsb-row"><button type="button" class="tsb-add" id="tsbAdd" onclick="tsbCommit()">أضيفي للمجموعة</button><a class="tsb-reset" onclick="tsbReset()">تصفير</a></div>
   <div class="ip-out">
-    <div class="q">استغفرتِ برّا البرنامج؟</div>
-    <div class="qc"><button type="button" onclick="istAdd(100)">100</button><button type="button" onclick="istAdd(300)">300</button><button type="button" onclick="istAdd(1000)">1000</button><button type="button" onclick="istAskFree()">عدد تاني</button></div>
+    <div class="q">استغفرتِ خارج البرنامج؟</div>
+    <div class="qc"><button type="button" onclick="istAdd(100)">100</button><button type="button" onclick="istAdd(300)">300</button><button type="button" onclick="istAdd(1000)">1000</button><button type="button" onclick="istAskFree()">عدد آخر</button></div>
   </div>
 </div></div>
 <div id="bdPage" class="bd-page" aria-hidden="true">
@@ -839,7 +846,7 @@ html[data-mode="dark"] .bd-top h2{color:#f3c57c}html[data-mode="dark"] .bd-top p
   <p id="iaP">كم مرة استغفرتِ اليوم؟ بينضاف لعدّاد المجموعة</p>
   <div class="chips" id="iaChips"></div>
   <div class="cust"><input id="iaInp" type="text" inputmode="numeric" placeholder="مثلاً 250" onkeydown="if(event.key==='Enter')istAskCustom()"><button type="button" onclick="istAskCustom()">أضيفي</button></div>
-  <a class="ia-skip" id="iaSkip" role="button" tabindex="0" onclick="istAskClose()">مش هلّا</a>
+  <a class="ia-skip" id="iaSkip" role="button" tabindex="0" onclick="istAskClose()">لاحقاً</a>
 </div></div>
 <div id="istCele" class="ist-cele"><div><span>🎉</span><b id="celeT"></b></div></div>
 <div class="rj-notif" id="rjNotif"><img src="icon.png" alt=""><div class="nt"><b>برنامج عبادة 🌙</b>لسا ما سجّلتي عبادة اليوم.. رجب شهر الزرع، لا يفوتك<br><small>الآن</small></div></div>
@@ -1532,7 +1539,7 @@ function rjSet(k,v){try{_ls.setItem(k,JSON.stringify(v));}catch(e){}}
 const arN=n=>String(n);
 // صيغة العدد بالعربي: 1 / 2 / 3-10 / 11+
 function arPl(n,one,two,few,many){return n===1?one:n===2?two:(n>=3&&n<=10)?n+' '+few:n+' '+many;}
-function rjDaysLeft(n){return n===1?'باقي يوم واحد على رمضان':n===2?'باقي يومين على رمضان':'باقي '+n+' '+((n>=3&&n<=10)?'أيام':'يوم')+' على رمضان';}
+function rjDaysLeft(n){return n===1?'باقي يوم واحد على رمضان':n===2?'باقي يومين على رمضان':'باقي '+n+' '+((n>=3&&n<=10)?'أيام':'يوماً')+' على رمضان';}
 function istMine(){return rjGet('rj_ist_mine',0);}
 function istPct(tot){return Math.min(100,tot/RJ.goal*100);}
 function istRender(){
@@ -1613,7 +1620,7 @@ function tsbReset(){const n=rjGet('rj_tsb',0);if(!n)return;rjConfirm('تصفير
 let iaDay=0;
 function istAsk(ri,d){
   iaDay=d;
-  if(rjGet('rj_ist_auto',0)){const g=(typeof getGoalVal==='function'&&getGoalVal(ri))||200;istAskPick.ok=1;istAskPick(g);istAskPick.ok=0;showToast('انضاف '+rjFmt(g)+' (كميتك) لعدّاد المجموعة');return;}document.getElementById('iaT').textContent='تقبّل الله ✓';document.getElementById('iaP').textContent='كم مرة استغفرتِ اليوم؟ بينضاف لعدّاد المجموعة';document.getElementById('iaChips').style.display='';document.getElementById('iaSkip').textContent='مش هلّا';const g=(typeof getGoalVal==='function'&&getGoalVal(ri))||200;
+  if(rjGet('rj_ist_auto',0)){const g=(typeof getGoalVal==='function'&&getGoalVal(ri))||200;istAskPick.ok=1;istAskPick(g);istAskPick.ok=0;showToast('انضاف '+rjFmt(g)+' (كميتك) لعدّاد المجموعة');return;}document.getElementById('iaT').textContent='تقبّل الله ✓';document.getElementById('iaP').textContent='كم مرة استغفرتِ اليوم؟ بينضاف لعدّاد المجموعة';document.getElementById('iaChips').style.display='';document.getElementById('iaSkip').textContent='لاحقاً';const g=(typeof getGoalVal==='function'&&getGoalVal(ri))||200;
   const opts=[g].concat([100,300,600].filter(x=>x!==g));
   document.getElementById('iaChips').innerHTML=opts.map((v,i)=>'<button type="button" class="'+(i?'':'on')+'" onclick="istAskPick('+v+')">'+arN(v)+(i?'':'<small>كميتك</small>')+'</button>').join('');
   document.getElementById('iaInp').value='';document.getElementById('iaAuto').style.display='';
@@ -1636,18 +1643,22 @@ function istDayRemoved(d){const days=rjGet('rj_ist_days',{});const old=days[d]||
 // ===== تحدّيات الآنسة = أوسمة (تجريبي) =====
 // كل تحدّي: يوم واحد لآخر اليوم، بدون نقاط. عملته = وسام، ما عملته/ما ردّت = فاتني
 const MED_COLORS=['#1a6b3c','#24407a','#6b3d8f','#8b2d3a','#1f6f78','#a8662a','#3d5a2a','#7a2d6b'];
-function medSVG(color,missed){const i=Math.max(0,MED_COLORS.indexOf(color))%8;return '<img class="med'+(missed?' miss':'')+'" src="files/medals/medal-'+(missed?'missed':i)+'.webp" alt="" width="240" height="320" loading="lazy">';}
+function medSVG(color,missed){const i=0;return '<img class="med'+(missed?' miss':'')+'" src="files/medals/medal-'+(missed?'missed':i)+'.webp" alt="" width="240" height="320" loading="lazy">';}
+
+function medN(n){return n===1?'عليه وسام':n===2?'عليه وسامان':'عليه '+n+' أوسمة';}
+function medStack(c,missed){let h='<span class="mstack mstack'+Math.min(3,c.n)+'">';for(let k=0;k<Math.min(3,c.n);k++)h+=medSVG('',missed);return h+'</span>';}
 function chToday(){return rjKeyDay(rjToday());}
 function chAll(){
   let a=rjGet('rj_ch',null);
   if(!a){ // تحدّيات وهمية للتجربة
     const t=rjToday(),d=n=>{const x=new Date(t);x.setDate(x.getDate()-n);return rjKeyDay(x);};
-    a=[{id:1,day:d(0),t:'صلّي الضحى اليوم',st:''},{id:2,day:d(0),t:'اقرئي سورة الملك قبل النوم',st:''},
-       {id:3,day:d(1),t:'تصدّقي ولو بشي بسيط',st:'done'},{id:4,day:d(2),t:'برّي أهلك بعمل لطيف',st:'done'},
-       {id:5,day:d(3),t:'صلاة على النبي ﷺ ١٠٠ مرة',st:'miss'},{id:6,day:d(4),t:'ركعتين قيام',st:'done'},
+    a=[{id:1,day:d(0),t:'صلّي الضحى اليوم',st:'',n:1},{id:2,day:d(0),t:'اقرئي سورة الملك قبل النوم',st:'',n:2},
+       {id:3,day:d(1),t:'تصدّقي ولو بشي بسيط',st:'done',n:2},{id:4,day:d(2),t:'برّي أهلك بعمل لطيف',st:'done'},
+       {id:5,day:d(3),t:'صلاة على النبي ﷺ ١٠٠ مرة',st:'miss'},{id:6,day:d(4),t:'ركعتين قيام',st:'done',n:3},
        {id:7,day:d(6),t:'حفظ حديث جديد',st:''},{id:8,day:d(7),t:'دعاء لأخت بظهر الغيب',st:'done'}];
     rjSet('rj_ch',a);
   }
+  a.forEach(c=>{if(!c.n)c.n=1;});
   // اللي فات يومه بدون رد = فاتني
   const today=chToday();let ch=false;a.forEach(c=>{if(!c.st&&c.day<today){c.st='miss';ch=true;}});if(ch)rjSet('rj_ch',a);
   return a;
@@ -1655,13 +1666,13 @@ function chAll(){
 function chColor(c){return MED_COLORS[c.id%MED_COLORS.length];}
 function chRender(){
   const a=chAll(),today=chToday(),open=a.filter(c=>c.day===today&&!c.st);
-  document.getElementById('chBox').innerHTML=open.map(c=>'<div class="ch-card" id="ch'+c.id+'"><div class="ch-m">'+medSVG(chColor(c))+'</div><div class="ch-b"><small>تحدّي من الآنسة · لآخر اليوم</small><b>'+c.t+'</b><div class="ch-btns"><button type="button" class="y" onclick="chAns('+c.id+',1)">عملته ✓</button><button type="button" class="n" onclick="chAns('+c.id+',0)">ما عملته</button></div></div></div>').join('');
-  const got=a.filter(c=>c.st==='done').length;document.getElementById('bdPill').textContent=got;
+  document.getElementById('chBox').innerHTML=open.map(c=>'<div class="ch-card" id="ch'+c.id+'"><div class="ch-m">'+medSVG(chColor(c))+'</div><div class="ch-b"><small>تحدّي من الآنسة · لآخر اليوم · '+medN(c.n)+'</small><b>'+c.t+'</b><div class="ch-btns"><button type="button" class="y" onclick="chAns('+c.id+',1)">عملته ✓</button><button type="button" class="n" onclick="chAns('+c.id+',0)">ما عملته</button></div></div></div>').join('');
+  const got=a.filter(c=>c.st==='done').reduce((x,c)=>x+c.n,0);document.getElementById('bdPill').textContent=got;
 }
 function chAns(id,done){
   const a=chAll(),c=a.find(x=>x.id===id);if(!c)return;c.st=done?'done':'miss';rjSet('rj_ch',a);
   const el=document.getElementById('ch'+id);if(el){el.classList.add('out');setTimeout(chRender,260);}else chRender();
-  if(done){document.getElementById('bdBig').innerHTML=medSVG(chColor(c));document.getElementById('bdCeleT').textContent=c.t;
+  if(done){document.getElementById('bdBig').innerHTML=medStack(c);document.getElementById('bdCeleT').textContent=c.t+(c.n>1?' · '+(c.n===2?'وسامان':c.n+' أوسمة'):'');
     setTimeout(()=>document.getElementById('bdCele').classList.add('show'),180);try{navigator.vibrate&&navigator.vibrate([30,40,30]);}catch(e){}}
   else showToast('ولا يهمك، في تحدّيات جاية إن شاء الله');
   bdRender();
@@ -1670,13 +1681,13 @@ let bdTabN=1;
 function bdFmtDay(k){const p=k.split('-');return (+p[2])+'/'+(+p[1]);}
 function bdRender(){
   const a=chAll(),done=a.filter(c=>c.st==='done'),miss=a.filter(c=>c.st==='miss'),closed=done.length+miss.length;
-  document.getElementById('bdSum').textContent=done.length?('جمعتِ '+done.length+' من '+closed+' '+(closed>=3&&closed<=10?'تحدّيات':'تحدّي')):'لسا ما جمعتِ أوسمة، أول تحدّي جاي';
+  const medals=done.reduce((x,c)=>x+c.n,0);document.getElementById('bdSum').textContent=medals?('جمعتِ '+medals+' '+(medals>=3&&medals<=10?'أوسمة':'وساماً')+' من '+closed+' '+(closed>=3&&closed<=10?'تحدّيات':'تحدّياً')):'لسا ما جمعتِ أوسمة، أول تحدّي جاي';
   const list=bdTabN===1?done:miss;
-  document.getElementById('bdShelf').innerHTML=list.length?list.slice().reverse().map(c=>'<button type="button" class="bd-it" onclick="bdInfo('+c.id+')">'+medSVG(chColor(c),c.st==='miss')+'<b>'+c.t+'</b><small>'+bdFmtDay(c.day)+'</small></button>').join(''):'<p class="bd-empty">'+(bdTabN===1?'لسا ما في أوسمة':'ما فاتك ولا تحدّي، ما شاء الله')+'</p>';
+  document.getElementById('bdShelf').innerHTML=list.length?list.slice().reverse().map(c=>'<button type="button" class="bd-it" onclick="bdInfo('+c.id+')"><span class="bd-mw">'+medSVG(chColor(c),c.st==='miss')+(c.n>1?'<em>×'+c.n+'</em>':'')+'</span><b>'+c.t+'</b><small>'+bdFmtDay(c.day)+'</small></button>').join(''):'<p class="bd-empty">'+(bdTabN===1?'لسا ما في أوسمة':'ما فاتك ولا تحدّي، ما شاء الله')+'</p>';
 }
 function bdTab(n){bdTabN=n;document.getElementById('bdT1').classList.toggle('on',n===1);document.getElementById('bdT2').classList.toggle('on',n===2);bdRender();}
 function bdInfo(id){const c=chAll().find(x=>x.id===id);if(!c)return;document.getElementById('bdInfoM').innerHTML=medSVG(chColor(c),c.st==='miss');
-  document.getElementById('bdInfoT').textContent=c.t;document.getElementById('bdInfoP').textContent=(c.st==='done'?'عملتيه يوم ':'فاتك يوم ')+bdFmtDay(c.day);document.getElementById('bdInfo').classList.add('show');}
+  document.getElementById('bdInfoT').textContent=c.t;document.getElementById('bdInfoP').textContent=(c.st==='done'?'عملتيه يوم ':'فاتك يوم ')+bdFmtDay(c.day)+' · '+medN(c.n).replace('عليه ','');document.getElementById('bdInfo').classList.add('show');}
 function bdOpen(){bdRender();const pg=document.getElementById('bdPage');pg.classList.add('show');pg.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';try{history.pushState({bd:1},'');}catch(e){}}
 function bdHide(){const pg=document.getElementById('bdPage');pg.classList.remove('show');pg.setAttribute('aria-hidden','true');document.body.style.overflow='';}
 function bdClose(){if(history.state&&history.state.bd)history.back();else bdHide();}
@@ -1712,7 +1723,7 @@ async function rjNotifDemo(){
     const r=await fetch(SB_URL+'/functions/v1/push-demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sub:sub.toJSON(),delay:10})});
     const j=await r.json();
     if(!j.ok)throw new Error(j.error||'failed');
-    showToast('سكّري البرنامج هلّا 🔔 بعد ١٠ ثواني بيوصلك الإشعار');
+    showToast('سكّري البرنامج الآن 🔔 بعد ١٠ ثواني بيوصلك الإشعار');
   }catch(e){console.error(e);showToast('ما زبط الإشعار — هاد شكله');rjMock();}
   finally{btn.disabled=false;btn.style.opacity='';}
 }
