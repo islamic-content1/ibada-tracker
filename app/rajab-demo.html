@@ -695,6 +695,10 @@ html[data-mode="dark"] .bd-row::before{background-image:url(files/rajab/shelf-ni
 .bd-row .bd-it{position:relative;z-index:1;padding:0}
 .bd-row .bd-mw{width:62%;margin:0 auto}
 .bd-row .bd-it .med{width:100%}
+.bd-page{display:flex;flex-direction:column}
+.bd-shelf{flex:0 0 auto;width:100%}
+.bd-foot{margin-top:auto;width:100%;max-width:560px;margin-left:auto;margin-right:auto;aspect-ratio:1290/380;background:url(files/rajab/medals-foot-day.webp) center bottom/100% 100% no-repeat;flex:0 0 auto;pointer-events:none}
+html[data-mode="dark"] .bd-foot{background-image:url(files/rajab/medals-foot-night.webp)}
 .bd-row .bd-cap{display:flex;flex-direction:column;align-items:center;margin-top:calc(11.5cqw)}
 </style>
 </head>
@@ -849,6 +853,7 @@ html[data-mode="dark"] .bd-row::before{background-image:url(files/rajab/shelf-ni
   </div>
   <div class="bd-tabs" role="tablist"><button type="button" class="on" id="bdT1" onclick="bdTab(1)">أوسمتي</button><button type="button" id="bdT2" onclick="bdTab(2)">فاتني</button></div>
   <div class="bd-shelf" id="bdShelf"></div>
+  <div class="bd-foot" aria-hidden="true"></div>
 </div>
 <div id="bdCele" class="ia-ov" onclick="if(event.target===this)this.classList.remove('show')"><div class="ia-box bd-cele">
   <div class="bd-big" id="bdBig"></div>
