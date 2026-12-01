@@ -500,7 +500,7 @@ function rjChRender(){
    +'<div class="rjc-sec">تحدّيات اليوم</div>'
    +(today.length?today.map(c=>{const n=CHS.indexOf(c),o=cnt(n),open=chOpen===n;return '<div class="rjc-it'+(open?' open':'')+'" onclick="chOpen='+(open?-1:n)+';rjChRender()" role="button" aria-expanded="'+open+'"><div class="rjc-row1"><div class="rjc-m">'+medSVG()+(c.n>1?'<em>×'+c.n+'</em>':'')+'</div><div class="rjc-b"><b>'+esc(c.t)+'</b><div class="rjc-st"><span class="d">تم ✓ '+o.done.length+'</span><span class="m">لم يتم ✗ '+o.miss.length+'</span><span class="n">لم يُحدَّد '+o.none.length+'</span></div></div></div>'
      +(open?'<div class="rjc-names"><p><b>تم:</b> '+(o.done.map(esc).join('، ')||'—')+'</p><p><b>لم يتم:</b> '+(o.miss.map(esc).join('، ')||'—')+'</p><p><b>لم يُحدَّد:</b> '+(o.none.map(esc).join('، ')||'—')+'</p></div>':'')+'</div>';}).join(''):'<p class="rjc-empty">ما في تحدّي اليوم.</p>')
-   +'<button type="button" class="rjc-sec rjc-tg'+(chBoard?' on':'')+'" onclick="chBoard=!chBoard;rjChRender()" aria-expanded="'+chBoard+'"><span>الأكثر أوسمة</span><small>يظهر لكِ فقط</small></button>'
+   +'<button type="button" class="rjc-sec rjc-tg'+(chBoard?' on':'')+'" onclick="chBoard=!chBoard;rjChRender()" aria-expanded="'+chBoard+'"><span>الأكثر أوسمة</span></button>'
    +(chBoard?'<div class="rjc-board">'+board.map((g,i)=>'<div class="rjc-row'+(i<3?' r'+(i+1):'')+'"><span class="rk">'+(i+1)+'</span><b>'+esc(g.n)+'</b><span class="cnt">'+medSVG()+g.c+'</span></div>').join('')+'</div>':'');
 }
 // بالتجربة: التحدّي بينحفظ بالجهاز، وصفحة البنات التجريبية ع نفس الجهاز بتستلمه، ومعه إشعار إذا الجرس مفعّل هناك
