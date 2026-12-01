@@ -623,6 +623,52 @@ button:focus-visible,select:focus-visible,a:focus-visible,td:focus-visible,[role
 .ig-i{flex:none;width:34px;height:34px;border-radius:10px;background:var(--primary-light);color:#0a7aff;display:flex;align-items:center;justify-content:center}
 .ig-ok{display:block;width:100%;margin-top:12px;padding:11px;border:none;border-radius:12px;background:var(--primary);color:#fff;font-size:15px;font-weight:700;cursor:pointer}
 html[data-mode="dark"] .ig-i{background:var(--soft);color:#4ea1ff}
+
+/* ===== التحدّيات والأوسمة ===== */
+.rj-hero .tx .row2{display:flex;gap:1.4cqw;align-items:center;margin-top:1.4cqw}
+.rj-hero .tx .row2 .ip{margin-top:0}
+.rj-hero .bp{position:relative;margin-top:0;display:flex;align-items:center;gap:1cqw;background:rgba(255,255,255,.92);border-radius:999px;padding:.9cqw 2.4cqw;font-size:3.1cqw;font-weight:700;color:var(--mu);box-shadow:0 1px 4px rgba(0,0,0,.12);cursor:pointer;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.rj-hero .bp:active{transform:scale(.97)}
+.rj-hero .bp::after{content:"";position:absolute;inset:-12px -6px}
+.rj-hero .bp b{color:#a8762a;font-variant-numeric:tabular-nums}
+.bp-m{width:3.4cqw;height:4.4cqw;background:linear-gradient(#1a6b3c,#1a6b3c) 30% 0/22% 40% no-repeat,linear-gradient(#24407a,#24407a) 70% 0/22% 40% no-repeat,radial-gradient(circle at 50% 70%,#f2cc6a 0 38%,#b8862a 40% 46%,transparent 48%)}
+html[data-mode="dark"] .rj-hero .bp{background:rgba(20,30,64,.85);color:#cfd6ea}
+html[data-mode="dark"] .rj-hero .bp b{color:#f3c57c}
+.med{display:block;width:100%;height:auto}
+.med.miss{filter:grayscale(1);opacity:.45}
+.ch-card{display:flex;gap:12px;align-items:center;background:var(--sf);border:1.5px solid var(--gold-bd);border-radius:16px;padding:12px;margin-bottom:12px;box-shadow:var(--sh);transition:opacity .25s,transform .25s cubic-bezier(.23,1,.32,1)}
+.ch-card.out{opacity:0;transform:scale(.96)}
+.ch-m{flex:none;width:46px}
+.ch-b{flex:1;min-width:0}
+.ch-b small{display:block;font-size:12px;color:var(--gold);font-weight:700}
+.ch-b b{display:block;font-size:16px;color:var(--tx);margin:2px 0 8px;line-height:1.5}
+.ch-btns{display:flex;gap:8px}
+.ch-btns button{position:relative;flex:1;padding:9px;border-radius:12px;font-size:14.5px;font-weight:700;font-family:inherit;cursor:pointer;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.ch-btns button:active{transform:scale(.97)}
+.ch-btns .y{border:none;background:var(--primary);color:#fff}
+.ch-btns .n{border:1px solid var(--bd);background:var(--soft);color:var(--mu)}
+.bd-page{position:fixed;inset:0;z-index:9000;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;transform:translateX(-100%);transition:transform 320ms cubic-bezier(.32,.72,0,1)}
+.bd-page.show{transform:none}.bd-page:not(.show){transition-duration:200ms}
+.bd-top{position:relative;text-align:center;padding:calc(58px + env(safe-area-inset-top)) 16px 22px;background:#bde9fb url(files/rajab/sky-rajab.webp) center/cover}
+html[data-mode="dark"] .bd-top{background:#0e1638 url(files/rajab/hdr-rajab-night.webp) left top/220% auto}
+.bd-back{position:absolute;left:14px;top:calc(14px + env(safe-area-inset-top));font-size:14px;padding:6px 14px}
+.bd-top h2{font-size:26px;color:#5d3a12}
+.bd-top p{font-size:14px;color:#6b5a3e;margin-top:2px}
+html[data-mode="dark"] .bd-top h2{color:#f3c57c}html[data-mode="dark"] .bd-top p{color:#d6dcef}
+.bd-tabs{display:flex;gap:4px;background:var(--soft);border-radius:12px;padding:3px;margin:14px 16px 4px;max-width:480px}
+.bd-tabs button{flex:1;border:none;background:none;padding:8px;border-radius:10px;font-size:14px;font-weight:700;font-family:inherit;color:var(--mu);cursor:pointer}
+.bd-tabs .on{background:var(--sf);color:var(--primary);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.bd-shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px;padding:14px 16px 40px;max-width:520px;margin:0 auto}
+.bd-it{display:flex;flex-direction:column;align-items:center;gap:4px;border:none;background:none;cursor:pointer;font-family:inherit;padding:4px;border-radius:12px;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.bd-it:active{transform:scale(.97)}
+.bd-it .med{width:62px}
+.bd-it b{font-size:12.5px;color:var(--tx);line-height:1.45;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bd-it small{font-size:11px;color:var(--mu);font-variant-numeric:tabular-nums}
+.bd-empty{grid-column:1/-1;text-align:center;color:var(--mu);font-size:14px;padding:30px 0}
+.bd-big{width:96px;margin:0 auto 8px}
+.bd-cele .bd-big{animation:bdPop .6s cubic-bezier(.23,1,.32,1)}
+@keyframes bdPop{0%{transform:scale(.6) rotate(-8deg);opacity:0}70%{transform:scale(1.06) rotate(2deg);opacity:1}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.bd-cele .bd-big{animation:none}.bd-page{transition:none}}
 </style>
 </head>
 <body>
@@ -631,10 +677,11 @@ html[data-mode="dark"] .ig-i{background:var(--soft);color:#4ea1ff}
   <div class="rj-hero" id="rjBan" onclick="rjJourney()" role="button">
     <div class="sg"><b id="banT"></b><span id="jrCd"></span></div>
     <div class="tx"><div class="bsm">بسم الله الرحمن الرحيم</div><img class="ay" src="files/rajab/r2.webp" alt="فلا تظلموا فيهن أنفسكم"><img class="qt" src="files/rajab/r1.webp" alt="عش رجباً ترى عجبا">
-      <div class="ip" onclick="event.stopPropagation();istOpen()" role="button"><span class="lb">استغفار المجموعة</span><span class="mb"><i id="istBar2"></i></span><b id="istPill">0%</b></div></div>
+      <div class="row2"><div class="ip" onclick="event.stopPropagation();istOpen()" role="button"><span class="lb">استغفار المجموعة</span><span class="mb"><i id="istBar2"></i></span><b id="istPill">0%</b></div><div class="bp" onclick="event.stopPropagation();bdOpen()" role="button" aria-label="أوسمتي"><span class="bp-m" aria-hidden="true"></span><b id="bdPill">0</b></div></div></div>
   </div>
 
 </div>
+<div id="chBox"></div>
 <div class="ios-guide" id="iosGuide" hidden>
   <div class="ig-h"><b>عشان يوصلك التذكير ع الآيفون</b><button type="button" class="ig-x" onclick="iosGuideClose()" aria-label="سكّري">✕</button></div>
   <p>ضيفي البرنامج ع الشاشة الرئيسية، مرة وحدة بس:</p>
@@ -765,6 +812,27 @@ html[data-mode="dark"] .ig-i{background:var(--soft);color:#4ea1ff}
     <div class="q">استغفرتِ برّا البرنامج؟</div>
     <div class="qc"><button type="button" onclick="istAdd(100)">100</button><button type="button" onclick="istAdd(300)">300</button><button type="button" onclick="istAdd(1000)">1000</button><button type="button" onclick="istAskFree()">عدد تاني</button></div>
   </div>
+</div></div>
+<div id="bdPage" class="bd-page" aria-hidden="true">
+  <div class="bd-top">
+    <button type="button" class="ip-back bd-back" onclick="bdClose()">رجوع ←</button>
+    <h2>أوسمتي</h2>
+    <p id="bdSum"></p>
+  </div>
+  <div class="bd-tabs" role="tablist"><button type="button" class="on" id="bdT1" onclick="bdTab(1)">أوسمتي</button><button type="button" id="bdT2" onclick="bdTab(2)">فاتني</button></div>
+  <div class="bd-shelf" id="bdShelf"></div>
+</div>
+<div id="bdCele" class="ia-ov" onclick="if(event.target===this)this.classList.remove('show')"><div class="ia-box bd-cele">
+  <div class="bd-big" id="bdBig"></div>
+  <b>حصلتِ ع وسام</b>
+  <p id="bdCeleT"></p>
+  <button type="button" class="ig-ok" onclick="document.getElementById('bdCele').classList.remove('show')">الحمد لله</button>
+</div></div>
+<div id="bdInfo" class="ia-ov" onclick="if(event.target===this)this.classList.remove('show')"><div class="ia-box">
+  <div class="bd-big" id="bdInfoM"></div>
+  <b id="bdInfoT"></b>
+  <p id="bdInfoP"></p>
+  <button type="button" class="ig-ok" onclick="document.getElementById('bdInfo').classList.remove('show')">تمام</button>
 </div></div>
 <div id="istAsk" class="ia-ov" onclick="if(event.target===this)istAskClose()"><div class="ia-box">
   <b id="iaT">تقبّل الله ✓</b>
@@ -1456,7 +1524,7 @@ function rjInit(){
   const prog=Math.min(1,Math.max(0,(t-RJ.rajab)/(RJ.ramadan-RJ.rajab)));
   document.getElementById('jrBar').style.width=Math.max(3,prog*100)+'%';
   document.getElementById('istGoal').textContent=rjFmt(RJ.goal);
-  istRender();istFlush();
+  istRender();istFlush();chRender();
 }
 // عداد الاستغفار — بالتجربة بينحفظ عندك بس
 function rjGet(k,d){try{const v=_ls.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}}
@@ -1564,6 +1632,62 @@ function istAskCustom(){const v=parseInt(document.getElementById('iaInp').value,
 function istDayRemoved(d){const days=rjGet('rj_ist_days',{});const old=days[d]||0;if(!old)return;delete days[d];rjSet('rj_ist_days',days);rjSet('rj_ist_mine',Math.max(0,istMine()-old));istTodayAdd(-old);rjSet('rj_ist_last',0);istRender();showToast('شلنا استغفار هداك اليوم من العدّاد');}
 // الجدول والاستغفار منفصلين: ✓ بالجدول ما بتضيف للمجموعة، الإضافة بس من صفحة الاستغفار
 
+
+// ===== تحدّيات الآنسة = أوسمة (تجريبي) =====
+// كل تحدّي: يوم واحد لآخر اليوم، بدون نقاط. عملته = وسام، ما عملته/ما ردّت = فاتني
+const MED_COLORS=['#1a6b3c','#24407a','#6b3d8f','#8b2d3a','#1f6f78','#a8662a','#3d5a2a','#7a2d6b'];
+function medSVG(color,missed){
+  const id='g'+Math.random().toString(36).slice(2,7);
+  return '<svg class="med'+(missed?' miss':'')+'" viewBox="0 0 100 130" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".45" stop-color="#e3b44c"/><stop offset="1" stop-color="#a8761f"/></linearGradient></defs>'
+   +'<path d="M30 0h18l10 42H40z" fill="'+color+'"/><path d="M52 0h18L60 42H42z" fill="'+color+'" opacity=".82"/>'
+   +'<circle cx="50" cy="84" r="36" fill="url(#'+id+')" stroke="#9a6c1c" stroke-width="2.5"/><circle cx="50" cy="84" r="28" fill="none" stroke="#fff6d6" stroke-opacity=".7" stroke-width="2"/>'
+   +'<path d="M50 64l5.6 11.4 12.6 1.8-9.1 8.9 2.1 12.5L50 92.7l-11.2 5.9 2.1-12.5-9.1-8.9 12.6-1.8z" fill="#fff4cf" stroke="#b98a2b" stroke-width="1.2"/></svg>';
+}
+function chToday(){return rjKeyDay(rjToday());}
+function chAll(){
+  let a=rjGet('rj_ch',null);
+  if(!a){ // تحدّيات وهمية للتجربة
+    const t=rjToday(),d=n=>{const x=new Date(t);x.setDate(x.getDate()-n);return rjKeyDay(x);};
+    a=[{id:1,day:d(0),t:'صلّي الضحى اليوم',st:''},{id:2,day:d(0),t:'اقرئي سورة الملك قبل النوم',st:''},
+       {id:3,day:d(1),t:'تصدّقي ولو بشي بسيط',st:'done'},{id:4,day:d(2),t:'برّي أهلك بعمل لطيف',st:'done'},
+       {id:5,day:d(3),t:'صلاة على النبي ﷺ ١٠٠ مرة',st:'miss'},{id:6,day:d(4),t:'ركعتين قيام',st:'done'},
+       {id:7,day:d(6),t:'حفظ حديث جديد',st:''},{id:8,day:d(7),t:'دعاء لأخت بظهر الغيب',st:'done'}];
+    rjSet('rj_ch',a);
+  }
+  // اللي فات يومه بدون رد = فاتني
+  const today=chToday();let ch=false;a.forEach(c=>{if(!c.st&&c.day<today){c.st='miss';ch=true;}});if(ch)rjSet('rj_ch',a);
+  return a;
+}
+function chColor(c){return MED_COLORS[c.id%MED_COLORS.length];}
+function chRender(){
+  const a=chAll(),today=chToday(),open=a.filter(c=>c.day===today&&!c.st);
+  document.getElementById('chBox').innerHTML=open.map(c=>'<div class="ch-card" id="ch'+c.id+'"><div class="ch-m">'+medSVG(chColor(c))+'</div><div class="ch-b"><small>تحدّي من الآنسة · لآخر اليوم</small><b>'+c.t+'</b><div class="ch-btns"><button type="button" class="y" onclick="chAns('+c.id+',1)">عملته ✓</button><button type="button" class="n" onclick="chAns('+c.id+',0)">ما عملته</button></div></div></div>').join('');
+  const got=a.filter(c=>c.st==='done').length;document.getElementById('bdPill').textContent=got;
+}
+function chAns(id,done){
+  const a=chAll(),c=a.find(x=>x.id===id);if(!c)return;c.st=done?'done':'miss';rjSet('rj_ch',a);
+  const el=document.getElementById('ch'+id);if(el){el.classList.add('out');setTimeout(chRender,260);}else chRender();
+  if(done){document.getElementById('bdBig').innerHTML=medSVG(chColor(c));document.getElementById('bdCeleT').textContent=c.t;
+    setTimeout(()=>document.getElementById('bdCele').classList.add('show'),180);try{navigator.vibrate&&navigator.vibrate([30,40,30]);}catch(e){}}
+  else showToast('ولا يهمك، في تحدّيات جاية إن شاء الله');
+  bdRender();
+}
+let bdTabN=1;
+function bdFmtDay(k){const p=k.split('-');return (+p[2])+'/'+(+p[1]);}
+function bdRender(){
+  const a=chAll(),done=a.filter(c=>c.st==='done'),miss=a.filter(c=>c.st==='miss'),closed=done.length+miss.length;
+  document.getElementById('bdSum').textContent=done.length?('جمعتِ '+done.length+' من '+closed+' '+(closed>=3&&closed<=10?'تحدّيات':'تحدّي')):'لسا ما جمعتِ أوسمة، أول تحدّي جاي';
+  const list=bdTabN===1?done:miss;
+  document.getElementById('bdShelf').innerHTML=list.length?list.slice().reverse().map(c=>'<button type="button" class="bd-it" onclick="bdInfo('+c.id+')">'+medSVG(chColor(c),c.st==='miss')+'<b>'+c.t+'</b><small>'+bdFmtDay(c.day)+'</small></button>').join(''):'<p class="bd-empty">'+(bdTabN===1?'لسا ما في أوسمة':'ما فاتك ولا تحدّي، ما شاء الله')+'</p>';
+}
+function bdTab(n){bdTabN=n;document.getElementById('bdT1').classList.toggle('on',n===1);document.getElementById('bdT2').classList.toggle('on',n===2);bdRender();}
+function bdInfo(id){const c=chAll().find(x=>x.id===id);if(!c)return;document.getElementById('bdInfoM').innerHTML=medSVG(chColor(c),c.st==='miss');
+  document.getElementById('bdInfoT').textContent=c.t;document.getElementById('bdInfoP').textContent=(c.st==='done'?'عملتيه يوم ':'فاتك يوم ')+bdFmtDay(c.day);document.getElementById('bdInfo').classList.add('show');}
+function bdOpen(){bdRender();const pg=document.getElementById('bdPage');pg.classList.add('show');pg.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';try{history.pushState({bd:1},'');}catch(e){}}
+function bdHide(){const pg=document.getElementById('bdPage');pg.classList.remove('show');pg.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+function bdClose(){if(history.state&&history.state.bd)history.back();else bdHide();}
+window.addEventListener('popstate',()=>{if(document.getElementById('bdPage').classList.contains('show'))bdHide();});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;['bdCele','bdInfo'].forEach(i=>document.getElementById(i).classList.remove('show'));if(document.getElementById('bdPage').classList.contains('show'))bdClose();});
 // دليل تثبيت الآيفون: بيبين مرة وحدة، بس ع آيفون مش مثبّت (أو ?ios=1 للتجربة)
 function rjIsIOS(){return /iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}
 function rjInstalled(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;}
