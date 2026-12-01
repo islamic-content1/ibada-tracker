@@ -686,6 +686,16 @@ html[data-mode="dark"] .bd-sum{color:#e9dcc0}
 html[data-mode="dark"] .bd-page{background:#181a1c}
 .bd-page{background:#fcf7f1}
 html[data-mode="dark"] .bd-tabs{background:#23272b}html[data-mode="dark"] .bd-tabs .on{background:#2f6f4e;color:#fff}
+
+/* رفوف الأوسمة */
+.bd-shelf{display:block!important;padding:18px 12px 40px!important;max-width:520px;margin:0 auto}
+.bd-row{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:0 6px;margin-bottom:18px;container-type:inline-size}
+.bd-row::before{content:"";position:absolute;left:-2%;right:-2%;top:calc(25cqw * 1.33 * .62 - 2.6cqw);aspect-ratio:900/181;background:url(files/rajab/shelf-day.webp) center/100% 100% no-repeat;z-index:0}
+html[data-mode="dark"] .bd-row::before{background-image:url(files/rajab/shelf-night.webp)}
+.bd-row .bd-it{position:relative;z-index:1;padding:0}
+.bd-row .bd-mw{width:62%;margin:0 auto}
+.bd-row .bd-it .med{width:100%}
+.bd-row .bd-cap{display:flex;flex-direction:column;align-items:center;margin-top:calc(11.5cqw)}
 </style>
 </head>
 <body>
@@ -1694,7 +1704,9 @@ function bdRender(){
   const a=chAll(),done=a.filter(c=>c.st==='done'),miss=a.filter(c=>c.st==='miss'),closed=done.length+miss.length;
   const medals=done.reduce((x,c)=>x+c.n,0);document.getElementById('bdSum').textContent=medals?('جمعتِ '+medals+' '+(medals>=3&&medals<=10?'أوسمة':'وساماً')+' من '+closed+' '+(closed>=3&&closed<=10?'تحدّيات':'تحدّياً')):'لسا ما جمعتِ أوسمة، أول تحدّي جاي';
   const list=bdTabN===1?done:miss;
-  document.getElementById('bdShelf').innerHTML=list.length?list.slice().reverse().map(c=>'<button type="button" class="bd-it" onclick="bdInfo('+c.id+')"><span class="bd-mw">'+medSVG(chColor(c),c.st==='miss')+(c.n>1?'<em>×'+c.n+'</em>':'')+'</span><b>'+c.t+'</b><small>'+bdFmtDay(c.day)+'</small></button>').join(''):'<p class="bd-empty">'+(bdTabN===1?'لسا ما في أوسمة':'ما فاتك ولا تحدّي، ما شاء الله')+'</p>';
+  const itemH=c=>'<button type="button" class="bd-it" onclick="bdInfo('+c.id+')"><span class="bd-mw">'+medSVG(chColor(c),c.st==='miss')+(c.n>1?'<em>×'+c.n+'</em>':'')+'</span><span class="bd-cap"><b>'+c.t+'</b><small>'+bdFmtDay(c.day)+'</small></span></button>';
+  const L=list.slice().reverse(),rows=[];for(let i=0;i<L.length;i+=3)rows.push(L.slice(i,i+3));
+  document.getElementById('bdShelf').innerHTML=L.length?rows.map(r=>'<div class="bd-row">'+r.map(itemH).join('')+'</div>').join(''):'<p class="bd-empty">'+(bdTabN===1?'لسا ما في أوسمة':'ما فاتك ولا تحدّي، ما شاء الله')+'</p>';
 }
 function bdTab(n){bdTabN=n;document.getElementById('bdT1').classList.toggle('on',n===1);document.getElementById('bdT2').classList.toggle('on',n===2);bdRender();}
 function bdInfo(id){const c=chAll().find(x=>x.id===id);if(!c)return;document.getElementById('bdInfoM').innerHTML=medSVG(chColor(c),c.st==='miss');
