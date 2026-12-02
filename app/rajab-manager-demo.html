@@ -474,6 +474,18 @@ const IST=DEMO_GIRLS.map(([n,dil],i)=>({n,tot:Math.round(dil*dil*9000/100)*100,t
 const MED_C=['#1a6b3c','#24407a','#6b3d8f','#8b2d3a','#1f6f78','#a8662a'];
 let CHS=[{t:'صلّي الضحى اليوم',today:true,n:1},{t:'تصدّقي ولو بشي بسيط',n:2},{t:'برّي أهلك بعمل لطيف',n:1},{t:'صلاة على النبي ﷺ ١٠٠ مرة',n:1},{t:'ركعتين قيام',n:3},{t:'حفظ حديث جديد',n:2},{t:'دعاء لأخت بظهر الغيب',n:1}];
 CHS.forEach((c,ci)=>{c.ans={};DEMO_GIRLS.forEach(([n,dil])=>{const x=rnd();c.ans[n]=c.today?(x<dil*0.7?'done':x<dil*0.7+0.15?'miss':''):(x<dil?'done':'miss');});});
+// تحدّيات السيرفر (اللي بعتتها الآنسة) مع أجوبة البنات الحقيقية
+const FAKE_CHS=CHS.slice();let SRV_CHS=[];
+async function rjSrvLoad(){try{
+  const [rows,ans]=await Promise.all([realRpc('demo_ch_list',{}),realRpc('demo_ch_answers_list',{})]);
+  const today=rjDayKey();
+  SRV_CHS=(rows||[]).map(r=>{const a={};DEMO_GIRLS.forEach(([g])=>a[g]='');(ans||[]).filter(x=>x.ch_id===r.id).forEach(x=>{a[x.girl]=x.done?'done':'miss';});
+    return {sid:r.id,t:r.t,n:r.n||1,today:r.day===today,ans:a};});
+  const openSid=chOpen>=0&&CHS[chOpen]?CHS[chOpen].sid:null;
+  CHS=SRV_CHS.concat(FAKE_CHS);if(openSid)chOpen=CHS.findIndex(c=>c.sid===openSid);
+  rjChRender();}catch(e){}}
+setInterval(()=>{if(!document.hidden)rjSrvLoad();},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)rjSrvLoad();});
 let istTab='tot';
 function fmtN(n){return Number(n).toLocaleString('en-US');}
 function plGirls(n){return n===0?'لسا ولا بنت':n===1?'بنت وحدة':n===2?'بنتين':(n<=10?n+' بنات':n+' بنت');}
@@ -492,7 +504,7 @@ function medsTxt(n){return n===1?'وسام':n===2?'وسامان':n+' أوسمة'
 function rjChRender(){
   const today=CHS.filter(c=>c.today);
   const cnt=n=>{const o={done:[],miss:[],none:[]};Object.entries(CHS[n].ans).forEach(([g,v])=>o[v==='done'?'done':v==='miss'?'miss':'none'].push(g));return o;};
-  const board=DEMO_GIRLS.map(([n])=>({n,c:CHS.filter(c=>c.ans[n]==='done').reduce((x,c)=>x+c.n,0)})).sort((a,b)=>b.c-a.c);
+  const names=[...new Set(CHS.flatMap(c=>Object.keys(c.ans)))];const board=names.map(n=>({n,c:CHS.filter(c=>c.ans[n]==='done').reduce((x,c)=>x+c.n,0)})).sort((a,b)=>b.c-a.c);
   document.getElementById('rjCh').innerHTML=
     '<button type="button" class="rjc-addbtn'+(chNew?' on':'')+'" onclick="chNew=!chNew;rjChRender();if(chNew)setTimeout(()=>document.getElementById(\'chInp\').focus(),30)">'+(chNew?'إلغاء':'+ تحدّي جديد')+'</button>'
    +(chNew?'<div class="rjc-newbox"><div class="rjc-new"><input id="chInp" placeholder="اكتبي التحدّي…" maxlength="80" value="'+esc(chDraft)+'" oninput="chDraft=this.value" onkeydown="if(event.key===\'Enter\')rjChSend()"><button type="button" onclick="rjChSend()">إرسال</button></div>'
@@ -512,13 +524,12 @@ async function rjPushChallenge(t){try{
   const r=await fetch(SB_URL+'/functions/v1/push-demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sub:sub.toJSON(),kind:'challenge',text:t,delay:3})});
   const j=await r.json();return j.ok?'ok':'fail';}catch(e){return 'fail';}}
 async function rjChSend(){const i=document.getElementById('chInp'),t=i.value.trim();if(!t){i.focus();return;}
-  const n=chN,ans={};DEMO_GIRLS.forEach(([g])=>ans[g]='');CHS.unshift({t,today:true,ans,n});chOpen=-1;chN=1;chNew=false;chDraft='';rjChRender();
-  try{const ib=JSON.parse(localStorage.getItem('rjdemo_inbox')||'[]');ib.push({id:Date.now(),t,n,day:rjDayKey()});localStorage.setItem('rjdemo_inbox',JSON.stringify(ib.slice(-20)));}catch(e){}
-  try{await realRpc('demo_ch_send',{p_t:t,p_n:n,p_day:rjDayKey()});
+  const n=chN;chOpen=-1;chN=1;chNew=false;chDraft='';
+  let sent=false;try{await realRpc('demo_ch_send',{p_t:t,p_n:n,p_day:rjDayKey()});sent=true;await rjSrvLoad();
     const r=await fetch(SB_URL+'/functions/v1/push-demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'broadcast'})});const j=await r.json();
     showToast(j.sent?'تم إرسال التحدّي ✓ — وصل إشعار لـ'+j.sent+(j.sent===1?' جهاز':' أجهزة'):'تم إرسال التحدّي ✓ — افتحي صفحة البنات التجريبية بتلاقيه');
-  }catch(e){showToast('تم الإرسال بس ع هالجهاز — النت ضعيف');}}
-document.addEventListener("DOMContentLoaded",()=>{rjIstRender();rjChRender();});
+  }catch(e){if(sent){showToast('تم إرسال التحدّي ✓');return;}const ans={};DEMO_GIRLS.forEach(([g])=>ans[g]='');CHS.unshift({t,today:true,ans,n});rjChRender();showToast('ما وصل التحدّي — النت ضعيف، جرّبي كمان مرة');}}
+document.addEventListener("DOMContentLoaded",()=>{rjIstRender();rjChRender();rjSrvLoad();});
 </script>
 </head>
 <body>

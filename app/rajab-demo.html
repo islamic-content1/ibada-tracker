@@ -1702,7 +1702,7 @@ function chRender(){
   const got=a.filter(c=>c.st==='done').reduce((x,c)=>x+c.n,0);document.getElementById('bdPill').textContent=got;
 }
 function chAns(id,done){
-  const a=chAll(),c=a.find(x=>x.id===id);if(!c)return;c.st=done?'done':'miss';rjSet('rj_ch',a);
+  const a=chAll(),c=a.find(x=>x.id===id);if(!c)return;c.st=done?'done':'miss';if(c.id>=1e6)c.sync=0;rjSet('rj_ch',a);chSync();
   const el=document.getElementById('ch'+id);if(el){el.classList.add('out');setTimeout(chRender,260);}else chRender();
   if(done){document.getElementById('bdBig').innerHTML=medStack(c);document.getElementById('bdCeleT').textContent=c.t+(c.n>1?' · '+(c.n===2?'وسامان':c.n+' أوسمة'):'');
     setTimeout(()=>document.getElementById('bdCele').classList.add('show'),180);try{navigator.vibrate&&navigator.vibrate([30,40,30]);}catch(e){}}
@@ -1713,7 +1713,7 @@ let bdTabN=1;
 function bdFmtDay(k){const p=k.split('-');return (+p[2])+'/'+(+p[1]);}
 function bdRender(){
   const a=chAll(),done=a.filter(c=>c.st==='done'),miss=a.filter(c=>c.st==='miss'),closed=done.length+miss.length;
-  const medals=done.reduce((x,c)=>x+c.n,0);document.getElementById('bdSum').textContent=medals?('جمعتِ '+medals+' '+(medals>=3&&medals<=10?'أوسمة':'وساماً')+' من '+closed+' '+(closed>=3&&closed<=10?'تحدّيات':'تحدّياً')):'لسا ما جمعتِ أوسمة، أول تحدّي جاي';
+  const medals=done.reduce((x,c)=>x+c.n,0);document.getElementById('bdSum').textContent=medals?('جمعتِ '+(medals===1?'وسام واحد':medals===2?'وسامين':medals+' '+(medals<=10?'أوسمة':'وساماً'))+' من '+(done.length===1?'تحدّي واحد':done.length===2?'تحدّيين':done.length+' '+(done.length<=10?'تحدّيات':'تحدّياً'))):'لسا ما جمعتِ أوسمة، أول تحدّي جاي';
   const list=bdTabN===1?done:miss;
   const itemH=c=>'<button type="button" class="bd-it" onclick="bdInfo('+c.id+')"><span class="bd-mw">'+medSVG(chColor(c),c.st==='miss')+(c.n>1?'<em>×'+c.n+'</em>':'')+'</span><span class="bd-cap"><b>'+c.t+'</b><small>'+bdFmtDay(c.day)+'</small></span></button>';
   const L=list.slice().reverse(),rows=[];for(let i=0;i<L.length;i+=3)rows.push(L.slice(i,i+3));
@@ -1731,7 +1731,15 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;['bdCele','bd
 // بالتجربة: تحدّيات صفحة الآنسة التجريبية بتوصل هون (نفس الجهاز)
 // من السيرفر (بتشتغل بين جهازين وبين المتصفح والأيقونة)
 let chSrvBusy=false;
-async function chServer(){if(chSrvBusy)return;chSrvBusy=true;try{const rows=await rpc('demo_ch_list',{});if(Array.isArray(rows)&&rows.length){
+// جواب البنت ع تحدّي من الآنسة بينبعت للسيرفر عشان يبين بصفحة الآنسة
+let chSyncBusy=false;
+async function chSync(){if(chSyncBusy)return;chSyncBusy=true;try{
+  const a=chAll(),nm=((document.getElementById('userName')||{}).value||'').trim();
+  for(const c of a.filter(x=>x.id>=1e6&&x.sync===0&&x.st)){
+    try{await rpc('demo_ch_answer',{p_ch:c.id-1e6,p_girl:nm,p_done:c.st==='done'});c.sync=1;}catch(e){if(String(e.message).includes('no challenge'))c.sync=1;}
+  }
+  rjSet('rj_ch',a);}catch(e){}chSyncBusy=false;}
+async function chServer(){chSync();if(chSrvBusy)return;chSrvBusy=true;try{const rows=await rpc('demo_ch_list',{});if(Array.isArray(rows)&&rows.length){
   const a=chAll();let added=0;rows.forEach(r=>{const id=1e6+Number(r.id);if(!a.some(c=>c.id===id)){a.unshift({id,day:r.day,t:r.t,st:'',n:r.n||1});added++;}});
   if(added){rjSet('rj_ch',a);chRender();try{bdRender();}catch(e){}showToast(added===1?'وصلك تحدّي جديد من الآنسة 🏅':'وصلك '+added+' تحدّيات جديدة من الآنسة 🏅');
     const b=document.getElementById('chBox');if(b&&b.firstElementChild)b.firstElementChild.scrollIntoView({behavior:'smooth',block:'center'});}}}catch(e){}chSrvBusy=false;}
