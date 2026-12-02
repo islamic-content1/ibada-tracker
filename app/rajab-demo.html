@@ -680,7 +680,7 @@ html[data-mode="dark"] .bd-top{background-image:url(files/rajab/medals-hdr-night
 .rj-med b{position:absolute;top:-6px;left:-6px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:var(--primary);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;box-shadow:0 0 0 2px var(--bg)}
 
 .bd-sign{position:absolute;left:57.5%;top:27%;width:37.5%;height:36.5%;display:flex;align-items:center;justify-content:center}
-.bd-sign b{color:#f3c57c;font-size:8.6cqw;font-weight:700}
+.bd-sign{flex-direction:column;gap:.8cqw}.bd-sign b{color:#f3c57c;font-size:6.6cqw;font-weight:400;line-height:1.1}.bd-sign i{display:block;font-style:normal;color:#f6ead6;font-size:3.2cqw;font-weight:400}
 .bd-sum{position:absolute;left:4%;width:50%;top:46%;text-align:center;font-size:4cqw;font-weight:700;color:#5d4a2c;line-height:1.6}
 html[data-mode="dark"] .bd-sum{color:#e9dcc0}
 html[data-mode="dark"] .bd-page{background:#0d2948}
@@ -855,7 +855,7 @@ html[data-mode="dark"] .bd-page .bd-it small,html[data-mode="dark"] .bd-page .bd
 <div id="bdPage" class="bd-page" aria-hidden="true">
   <div class="bd-top">
     <button type="button" class="ip-back bd-back" onclick="bdClose()">رجوع ←</button>
-    <div class="bd-sign"><b>أوسمتي</b></div>
+    <div class="bd-sign"><b>أوسمتي</b><i>من تحدّيات رجب</i></div>
     <p class="bd-sum" id="bdSum"></p>
   </div>
   <div class="bd-tabs" role="tablist"><button type="button" class="on" id="bdT1" onclick="bdTab(1)">أوسمتي</button><button type="button" id="bdT2" onclick="bdTab(2)">فاتني</button></div>
