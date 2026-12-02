@@ -519,6 +519,8 @@ body{overflow-x:hidden}
 /* سؤال «كم مرة» بالنص */
 .ia-ov{position:fixed;inset:0;z-index:9500;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;padding:20px}
 .ia-ov.show{display:flex}
+.nm-inp{width:100%;padding:11px 12px;border:1.5px solid var(--bd,#e3dccf);border-radius:12px;font:inherit;font-size:16px;text-align:center;background:var(--sf);color:var(--tx)}
+.nm-inp:focus{outline:none;border-color:var(--primary)}
 .ia-box{background:var(--sf);border-radius:18px;padding:18px 16px;width:min(100%,360px);text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25)}
 .ia-box b{font-size:18px;color:var(--primary)}
 .ia-box p{font-size:13.5px;color:var(--mu);margin:4px 0 12px}
@@ -866,6 +868,12 @@ html[data-mode="dark"] .bd-page .bd-it small,html[data-mode="dark"] .bd-page .bd
   <b>حصلتِ ع وسام</b>
   <p id="bdCeleT"></p>
   <button type="button" class="ig-ok" onclick="document.getElementById('bdCele').classList.remove('show')">الحمد لله</button>
+</div></div>
+<div id="nmAsk" class="ia-ov" onclick="if(event.target===this)nmClose()"><div class="ia-box">
+  <b>اكتبي اسمك</b>
+  <p>عشان يوصل جوابك للآنسة</p>
+  <input type="text" id="nmInp" class="nm-inp" maxlength="40" placeholder="اسمك هنا…" autocomplete="name" onkeydown="if(event.key==='Enter')nmOk()">
+  <button type="button" class="ig-ok" onclick="nmOk()">تم</button>
 </div></div>
 <div id="bdInfo" class="ia-ov" onclick="if(event.target===this)this.classList.remove('show')"><div class="ia-box">
   <div class="bd-big" id="bdInfoM"></div>
@@ -1701,7 +1709,14 @@ function chRender(){
   document.getElementById('chBox').innerHTML=open.map(c=>'<div class="ch-card" id="ch'+c.id+'"><div class="ch-m">'+medSVG(chColor(c))+'</div><div class="ch-b"><small>تحدّي من الآنسة · لآخر اليوم · '+medN(c.n)+'</small><b>'+c.t+'</b><div class="ch-btns"><button type="button" class="y" onclick="chAns('+c.id+',1)">عملته ✓</button><button type="button" class="n" onclick="chAns('+c.id+',0)">ما عملته</button></div></div></div>').join('');
   const got=a.filter(c=>c.st==='done').reduce((x,c)=>x+c.n,0);document.getElementById('bdPill').textContent=got;
 }
+// التحدّي من الآنسة بدّه اسم البنت قبل ما ينحفظ الجواب
+let nmPend=null;
+function myName(){return ((document.getElementById('userName')||{}).value||'').trim();}
+function nmClose(){document.getElementById('nmAsk').classList.remove('show');nmPend=null;}
+function nmOk(){const v=document.getElementById('nmInp').value.trim();if(!v){document.getElementById('nmInp').focus();return;}
+  document.getElementById('userName').value=v;try{save();}catch(e){}const p=nmPend;nmClose();if(p)chAns(p[0],p[1]);}
 function chAns(id,done){
+  if(id>=1e6&&!myName()){nmPend=[id,done];document.getElementById('nmInp').value='';document.getElementById('nmAsk').classList.add('show');setTimeout(()=>document.getElementById('nmInp').focus(),50);return;}
   const a=chAll(),c=a.find(x=>x.id===id);if(!c)return;c.st=done?'done':'miss';if(c.id>=1e6)c.sync=0;rjSet('rj_ch',a);chSync();
   const el=document.getElementById('ch'+id);if(el){el.classList.add('out');setTimeout(chRender,260);}else chRender();
   if(done){document.getElementById('bdBig').innerHTML=medStack(c);document.getElementById('bdCeleT').textContent=c.t+(c.n>1?' · '+(c.n===2?'وسامان':c.n+' أوسمة'):'');
@@ -1726,7 +1741,7 @@ function bdOpen(){bdRender();const pg=document.getElementById('bdPage');pg.class
 function bdHide(){const pg=document.getElementById('bdPage');pg.classList.remove('show');pg.setAttribute('aria-hidden','true');document.body.style.overflow='';}
 function bdClose(){if(history.state&&history.state.bd)history.back();else bdHide();}
 window.addEventListener('popstate',()=>{if(document.getElementById('bdPage').classList.contains('show'))bdHide();});
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;['bdCele','bdInfo'].forEach(i=>document.getElementById(i).classList.remove('show'));if(document.getElementById('bdPage').classList.contains('show'))bdClose();});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(document.getElementById('nmAsk').classList.contains('show'))nmClose();['bdCele','bdInfo'].forEach(i=>document.getElementById(i).classList.remove('show'));if(document.getElementById('bdPage').classList.contains('show'))bdClose();});
 
 // بالتجربة: تحدّيات صفحة الآنسة التجريبية بتوصل هون (نفس الجهاز)
 // من السيرفر (بتشتغل بين جهازين وبين المتصفح والأيقونة)
@@ -1734,7 +1749,7 @@ let chSrvBusy=false;
 // جواب البنت ع تحدّي من الآنسة بينبعت للسيرفر عشان يبين بصفحة الآنسة
 let chSyncBusy=false;
 async function chSync(){if(chSyncBusy)return;chSyncBusy=true;try{
-  const a=chAll(),nm=((document.getElementById('userName')||{}).value||'').trim();
+  const a=chAll(),nm=myName();if(!nm){chSyncBusy=false;return;}
   for(const c of a.filter(x=>x.id>=1e6&&x.sync===0&&x.st)){
     try{await rpc('demo_ch_answer',{p_ch:c.id-1e6,p_girl:nm,p_done:c.st==='done'});c.sync=1;}catch(e){if(String(e.message).includes('no challenge'))c.sync=1;}
   }
