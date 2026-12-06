@@ -730,9 +730,40 @@ html[data-mode="dark"] .bd-page .bd-it b{color:#eef3f8}
 html[data-mode="dark"] .bd-page .bd-it small,html[data-mode="dark"] .bd-page .bd-empty{color:#a9bfd6}
 .bd-row .bd-cap{display:flex;flex-direction:column;align-items:center;margin-top:calc(11.5cqw)}
 </style>
+<style id="hdr2">
+/* هيدر كانفا الجديد: الكلام على لوحة الخشب وتحتها */
+.rj-hero{aspect-ratio:2/1!important;background-image:url(files/rajab/hdr2-day.webp)!important;background-position:center!important}
+.rj-hero .sg{left:4%!important;width:45%!important;top:auto!important;bottom:4.5%!important;height:auto!important;flex-direction:row!important;gap:0!important;z-index:2;justify-content:center!important}
+.rj-hero .sg{background:rgba(255,255,255,.9);border-radius:999px;padding:.9cqw 2.4cqw;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.rj-hero .sg b{font-size:3cqw!important;color:#7a4a26!important;white-space:nowrap;line-height:1.3}
+.rj-hero .sg b::after{content:" · ";color:#b48a5a}
+.rj-hero .sg span{font-size:2.8cqw!important;color:#7a4a26!important;white-space:nowrap;padding:0!important;line-height:1.3}
+.rj-hero .tx{left:30.5%!important;width:39%!important;top:24.5%!important;transform:none!important;gap:.3cqw!important}
+.rj-hero .tx .bsm{font-size:2.4cqw!important}
+.rj-hero .tx img.ay{width:72%!important}
+.rj-hero .tx img.qt{position:absolute;left:5%;width:90%!important;top:12.6cqw}
+.rj-hero .tx .row2{position:absolute;top:30.3cqw;left:20.5cqw;width:44cqw;margin:0!important;justify-content:center}
+.rj-hero .tx .row2 .ip{font-size:2.8cqw!important;padding:.9cqw 2.4cqw!important}
+.bsm-top{text-align:center;font-size:15px;color:#7a5a36;margin:2px 0 6px;letter-spacing:.2px}
+html[data-mode="dark"] .bsm-top{color:#e9dcc0}
+.rj-hero .tx .bsm{display:none}
+.rj-hero .tx{top:27%!important}
+.rj-hero .tx img.ay{width:76%!important}
+.rj-lamp{left:auto!important;right:-2.4%!important}
+.rj-hero .tx img.qt{top:11.1cqw}
+.rj-hero .tx .row2{top:28.8cqw}
+
+/* الليلي مؤقتاً لحد ما تنزل صورة كانفا الليلية */
+html[data-mode="dark"] .rj-hero{background-image:url(files/rajab/hdr2-day.webp)!important}
+html[data-mode="dark"] .rj-hero::before{content:"";position:absolute;inset:0;background:rgba(10,22,60,.55);mix-blend-mode:multiply;pointer-events:none}
+html[data-mode="dark"] .rj-hero .tx img{filter:none!important}
+html[data-mode="dark"] .rj-hero .sg{background:rgba(20,30,64,.85)}
+html[data-mode="dark"] .rj-hero .sg b,html[data-mode="dark"] .rj-hero .sg span{color:#f1dcb4!important}
+</style>
 </head>
 <body>
 <div id="bootMsg" style="position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:18px;color:var(--mu)">جاري تحميل البرنامج…</div>
+<div class="bsm-top">بسم الله الرحمن الرحيم</div>
 <div class="hdr">
   <div class="rj-hero" id="rjBan" onclick="rjJourney()" role="button">
     <button type="button" class="rj-lamp" id="rjLamp" aria-label="تشغيل الوضع الليلي" aria-pressed="false" onclick="event.stopPropagation();if(event.detail===0)lampToggle()">
