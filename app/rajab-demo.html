@@ -731,6 +731,11 @@ html[data-mode="dark"] .bd-page .bd-it small,html[data-mode="dark"] .bd-page .bd
 .bd-row .bd-cap{display:flex;flex-direction:column;align-items:center;margin-top:calc(11.5cqw)}
 </style>
 <style id="hdr2">
+.rj-hero{cursor:default!important}
+.rj-hero .sg{cursor:pointer;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.rj-hero .sg:active{transform:scale(.97)}
+.rj-hero .sg .sg-go{font-style:normal;font-weight:700;font-size:3.6cqw;color:#b07a3e;margin-inline-start:1.4cqw;line-height:1}
+html[data-mode="dark"] .rj-hero .sg .sg-go{color:#f1dcb4}
 /* الرسمة من طرف الشاشة لطرفها */
 .bsm-mid{text-align:center;font-size:14px;color:#2f7a4c;background:#e6f4ea;border:1px solid #cde8d6;border-radius:999px;padding:5px 16px;width:max-content;max-width:100%;margin:2px auto 12px}
 html[data-mode="dark"] .bsm-mid{color:#bfe6cb;background:rgba(92,184,122,.14);border-color:rgba(92,184,122,.3)}
@@ -767,12 +772,12 @@ html[data-mode="dark"] .rj-hero .sg b,html[data-mode="dark"] .rj-hero .sg span{c
 <body>
 <div id="bootMsg" style="position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:18px;color:var(--mu)">جاري تحميل البرنامج…</div>
 <div class="hdr">
-  <div class="rj-hero" id="rjBan" onclick="rjJourney()" role="button">
+  <div class="rj-hero" id="rjBan">
     <button type="button" class="rj-lamp" id="rjLamp" aria-label="تشغيل الوضع الليلي" aria-pressed="false" onclick="event.stopPropagation();if(event.detail===0)lampToggle()">
       <i class="cord"></i>
       <span class="bulb"><svg viewBox="0 0 40 58" aria-hidden="true"><rect x="13" y="0" width="14" height="11" rx="2.5" class="sk"/><path d="M13 4h14M13 7.5h14" class="skl"/><path d="M14 11h12v5c7 3.5 10 9.5 10 16a16 16 0 1 1-32 0c0-6.5 3-12.5 10-16z" class="gl"/><path d="M17 17l1.6 13q1.4 4 2.8 0L23 17" class="fl"/><ellipse cx="12.5" cy="31" rx="2.4" ry="6" class="hl"/></svg></span>
     </button>
-    <div class="sg"><b id="banT"></b><span id="jrCd"></span></div>
+    <div class="sg" role="button" tabindex="0" aria-label="رحلة رجب وشعبان ورمضان" onclick="event.stopPropagation();rjJourney()" onkeydown="if(event.key==='Enter')rjJourney()"><b id="banT"></b><span id="jrCd"></span><i class="sg-go" aria-hidden="true">‹</i></div>
     <div class="tx"><div class="bsm">بسم الله الرحمن الرحيم</div><img class="ay" src="files/rajab/r2.webp" alt="فلا تظلموا فيهن أنفسكم"><img class="qt" src="files/rajab/r1.webp" alt="عش رجباً ترى عجبا">
       <div class="row2 one"><div class="ip" onclick="event.stopPropagation();istOpen()" role="button"><span class="lb">استغفار المجموعة</span><span class="mb"><i id="istBar2"></i></span><b id="istPill">0%</b></div></div></div>
   </div>
