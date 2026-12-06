@@ -528,7 +528,7 @@ body{overflow-x:hidden}
 .tsb-arc{position:absolute;left:0;top:0;width:100%;height:70cqw;pointer-events:none}
 .tsb-arc .str{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .tsb-arc .str path{fill:none;stroke:#8a5a2e;stroke-width:.55;vector-effect:non-scaling-stroke;stroke-width:2px;stroke-linecap:round}
-.tsb-arc .bd{position:absolute;left:0;top:0;width:3.75cqw;height:3.75cqw;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6d39a 0,#d99a52 32%,#a8652a 70%,#7a4419 100%);box-shadow:0 .4cqw .6cqw rgba(70,40,10,.35),inset 0 -.3cqw .5cqw rgba(60,30,5,.35);will-change:transform}
+.tsb-arc .bd{position:absolute;left:0;top:0;width:3.6cqw;height:3.6cqw;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6d39a 0,#d99a52 32%,#a8652a 70%,#7a4419 100%);box-shadow:0 .4cqw .6cqw rgba(70,40,10,.35),inset 0 -.3cqw .5cqw rgba(60,30,5,.35);will-change:transform}
 html[data-mode="dark"] .tsb-arc .str path{stroke:#c9a06a}
 html[data-mode="dark"] .tsb .cy{color:#f1dcb4}
 .tsb .n{font-size:11cqw;font-weight:700;color:var(--primary);line-height:1}
@@ -539,7 +539,7 @@ html[data-mode="dark"] .tsb .cy{color:#f1dcb4}
 .tsb-add{border:none;border-radius:999px;background:var(--primary);color:#fff;font-size:4cqw;font-weight:700;padding:2.2cqw 6cqw;cursor:pointer;box-shadow:0 3px 10px rgba(83,108,25,.3)}
 .tsb-add:disabled{opacity:.5;cursor:default;box-shadow:none}
 .tsb-reset{font-size:3.4cqw;color:#5d4a2c;text-decoration:underline;cursor:pointer}
-.ip-out{position:absolute;top:70.6%;left:7%;right:7%;display:flex;flex-direction:column;align-items:center}
+.ip-out{position:absolute;top:74%;left:7%;right:7%;display:flex;flex-direction:column;align-items:center}
 .ip-out .q{font-size:3.5cqw;font-weight:700;color:#5d4a2c}
 .ip-out .qc{display:flex;gap:2cqw;margin-top:1.4cqw;width:100%}
 .ip-out .qc button{flex:1;border:1px solid rgba(83,108,25,.18);border-radius:999px;background:rgba(255,255,255,.88);color:var(--primary);font-weight:700;font-size:3.7cqw;padding:1.5cqw 0;cursor:pointer}
@@ -1749,20 +1749,26 @@ function tsbTap(){const n=rjGet('rj_tsb',0)+1;rjSet('rj_tsb',n);
   const el=document.getElementById('tsb');el.classList.remove('pop','mile');void el.offsetWidth;el.classList.add(big||mid?'mile':'pop');
   arcStep(n);}
 // ===== مسبحة نص دائرة: 33 خرزة بتنزلق على الخيط =====
-const TSB_N=33,ARC={x0:-3,x1:103,y0:4,D:58,d:3.85,m:7};let arcTapping=false,arcLen=0,arcTab=[],arcS=[],tsbBusy=false,arcRAF=0;
+const TSB_N=33,ARC={x0:-3,x1:103,y0:4,D:58,d:4.05,m:6};let arcTapping=false,arcLen=0,arcTab=[],arcS=[],tsbBusy=false,arcRAF=0;
 function arcPt(t){const c=1-t,cx=50,cy=ARC.y0+2*ARC.D;return [c*c*ARC.x0+2*c*t*cx+t*t*ARC.x1,c*c*ARC.y0+2*c*t*cy+t*t*ARC.y0];}
 function arcInit(){if(arcTab.length)return;let L=0,pr=arcPt(0);for(let i=0;i<=600;i++){const q=arcPt(i/600);L+=Math.hypot(q[0]-pr[0],q[1]-pr[1]);arcTab.push([L,q]);pr=q;}arcLen=L;
   document.getElementById('tsbStr').setAttribute('d','M'+ARC.x0+' '+ARC.y0+' Q50 '+(ARC.y0+2*ARC.D)+' '+ARC.x1+' '+ARC.y0);
   const w=document.getElementById('tsbArc');w.insertAdjacentHTML('beforeend',Array.from({length:TSB_N},(_,i)=>'<i class="bd" id="bd'+i+'"></i>').join(''));}
 function arcAt(sv){let lo=0,hi=arcTab.length-1;while(lo<hi){const mi=(lo+hi)>>1;if(arcTab[mi][0]<sv)lo=mi+1;else hi=mi;}return arcTab[lo][1];}
 function arcTarget(b,k){return b<k?ARC.m+ARC.d/2+b*ARC.d:arcLen-ARC.m-ARC.d/2-(TSB_N-1-b)*ARC.d;}
-function arcSet(b,sv){arcS[b]=sv;const q=arcAt(sv),e=document.getElementById('bd'+b);if(e)e.style.transform='translate('+(q[0]-ARC.d/2)+'cqw,'+(q[1]-ARC.d/2)+'cqw)';}
+function arcSet(b,sv){arcS[b]=sv;const q=arcAt(sv),e=document.getElementById('bd'+b);if(e)e.style.transform='translate('+(q[0]-1.8)+'cqw,'+(q[1]-1.8)+'cqw)';}
 function arcPlace(k){arcInit();for(let b=0;b<TSB_N;b++)arcSet(b,arcTarget(b,k));}
-function arcTween(list,ms,done){cancelAnimationFrame(arcRAF);const red=matchMedia('(prefers-reduced-motion:reduce)').matches;if(red)ms=0;const t0=performance.now();
-  const f=now=>{let p=ms?Math.min(1,(now-t0)/ms):1;const e=1-Math.pow(1-p,3);list.forEach(([b,a,z])=>arcSet(b,a+(z-a)*e));if(p<1)arcRAF=requestAnimationFrame(f);else if(done)done();};arcRAF=requestAnimationFrame(f);}
+// كل خرزة إلها حركتها الخاصة، فالكبس السريع ما بيوقّف خرزة بنص الطريق
+let arcAnims=[];
+function arcTween(list,ms,done){const red=matchMedia('(prefers-reduced-motion:reduce)').matches;if(red)ms=0;const t0=performance.now();
+  const grp={left:list.length,done};list.forEach(([b,a,z])=>{arcAnims=arcAnims.filter(x=>{if(x.b===b){x.grp.left--;return false;}return true;});arcAnims.push({b,a,z,t0,ms,grp});});
+  if(!arcRAF)arcRAF=requestAnimationFrame(arcLoop);}
+function arcLoop(now){arcAnims=arcAnims.filter(x=>{const p=x.ms?Math.min(1,(now-x.t0)/x.ms):1,e=1-Math.pow(1-p,3);arcSet(x.b,x.a+(x.z-x.a)*e);
+    if(p>=1){x.grp.left--;if(x.grp.left<=0&&x.grp.done)x.grp.done();return false;}return true;});
+  arcRAF=arcAnims.length?requestAnimationFrame(arcLoop):0;}
 function arcStep(n){arcInit();const k=n%TSB_N;
-  if(tsbBusy){tsbBusy=false;arcPlace(k);return;}
-  if(k!==0){const b=k-1;arcTween([[b,arcS[b],arcTarget(b,k)]],320);return;}
+  if(tsbBusy){tsbBusy=false;arcAnims=[];arcPlace(k-1<0?0:k-1);if(k>0){const b=k-1;arcTween([[b,arcS[b],arcTarget(b,k)]],320);}return;}
+  if(k!==0){const b=k-1;arcTween([[b,arcS[b],arcTarget(b,k)]],300);return;}
   // اكتملت الدورة: آخر خرزة بتنزل، بعدين كلهم بيرجعوا
   tsbBusy=true;const b=TSB_N-1;arcTween([[b,arcS[b],arcTarget(b,TSB_N)]],320,()=>setTimeout(()=>{if(!tsbBusy)return;
     const L=[];for(let i=0;i<TSB_N;i++)L.push([i,arcS[i],arcTarget(i,0)]);arcTween(L,750,()=>{tsbBusy=false;});},380));}
