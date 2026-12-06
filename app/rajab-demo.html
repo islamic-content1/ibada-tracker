@@ -356,7 +356,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="برنامج عبادة">
-<meta name="theme-color" content="#1a6b3c">
+<meta name="theme-color" content="#7c9c3a">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✓</text></svg>">
 <link rel="apple-touch-icon" href="icon.png">
 
@@ -1005,7 +1005,7 @@ function updateThemeColor(){
   const mode=document.documentElement.dataset.mode==='dark'?'dark':'light';
   const theme=document.documentElement.dataset.theme||'green';
   const meta=document.querySelector('meta[name="theme-color"]');
-  const colors={green:'#1a6b3c',rose:'#a44763',blue:'#376f9b',purple:'#7652a6',beige:'#80654a'};
+  const colors={green:"#7c9c3a",rose:'#a44763',blue:'#376f9b',purple:'#7652a6',beige:'#80654a'};
   const color=mode==='dark'?'#2c3036':(colors[theme]||colors.green);
   if(meta)meta.setAttribute('content',color);
   document.documentElement.style.background=color=== '#2c3036' ? '#2c3036' : getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
