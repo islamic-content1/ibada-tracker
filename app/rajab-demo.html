@@ -731,6 +731,9 @@ html[data-mode="dark"] .bd-page .bd-it small,html[data-mode="dark"] .bd-page .bd
 .bd-row .bd-cap{display:flex;flex-direction:column;align-items:center;margin-top:calc(11.5cqw)}
 </style>
 <style id="hdr2">
+/* الرسمة من طرف الشاشة لطرفها */
+.hdr{margin-left:-.8rem!important;margin-right:-.8rem!important;border-radius:0 0 22px 22px!important;border-left:0!important;border-right:0!important;border-top:0!important}
+.bsm-top{margin-top:-6px}
 /* هيدر كانفا الجديد: الكلام على لوحة الخشب وتحتها */
 .rj-hero{aspect-ratio:2/1!important;background-image:url(files/rajab/hdr2-day.webp)!important;background-position:center!important}
 .rj-hero .sg{left:4%!important;width:45%!important;top:auto!important;bottom:4.5%!important;height:auto!important;flex-direction:row!important;gap:0!important;z-index:2;justify-content:center!important}
@@ -747,16 +750,16 @@ html[data-mode="dark"] .bd-page .bd-it small,html[data-mode="dark"] .bd-page .bd
 .bsm-top{text-align:center;font-size:15px;color:#7a5a36;margin:2px 0 6px;letter-spacing:.2px}
 html[data-mode="dark"] .bsm-top{color:#e9dcc0}
 .rj-hero .tx .bsm{display:none}
-.rj-hero .tx{top:27%!important}
+.rj-hero .tx{top:30.5%!important}
 .rj-hero .tx img.ay{width:76%!important}
-.rj-lamp{left:auto!important;right:-2.4%!important}
-.rj-hero .tx img.qt{top:11.1cqw}
-.rj-hero .tx .row2{top:28.8cqw}
+.rj-lamp{left:auto!important;right:.6%!important}
+.rj-hero .tx img.qt{top:9.4cqw}
+.rj-hero .tx .row2{top:27.1cqw}
 
-/* الليلي مؤقتاً لحد ما تنزل صورة كانفا الليلية */
-html[data-mode="dark"] .rj-hero{background-image:url(files/rajab/hdr2-day.webp)!important}
-html[data-mode="dark"] .rj-hero::before{content:"";position:absolute;inset:0;background:rgba(10,22,60,.55);mix-blend-mode:multiply;pointer-events:none}
-html[data-mode="dark"] .rj-hero .tx img{filter:none!important}
+/* الليلي: صورة كانفا الليلية */
+html[data-mode="dark"] .rj-hero{background-image:url(files/rajab/hdr2-night.webp)!important}
+html[data-mode="dark"] .rj-hero .tx img.qt{filter:none!important}
+html[data-mode="dark"] .rj-hero .tx img.ay{filter:brightness(0) invert(1) sepia(.35) saturate(1.4) brightness(.98)!important}
 html[data-mode="dark"] .rj-hero .sg{background:rgba(20,30,64,.85)}
 html[data-mode="dark"] .rj-hero .sg b,html[data-mode="dark"] .rj-hero .sg span{color:#f1dcb4!important}
 </style>
