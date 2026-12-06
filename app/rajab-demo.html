@@ -468,22 +468,22 @@ html[data-mode="dark"] .rj-ist{background:var(--soft)}
 /* الهيدر: السما واللوحة */
 .hdr{padding:0!important;overflow:hidden;border-color:#a9d3ea!important;background:#bde9fb!important}
 /* لمبة الوضع الليلي: تنسحب لتحت وتتمرجح */
-.rj-lamp{position:absolute;left:56.2%;top:4.6cqw;z-index:3;width:10cqw;padding:0;border:0;background:none;display:flex;flex-direction:column;align-items:center;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent;transform-origin:50% 0;--pull:0px}
+.rj-lamp{position:absolute;left:.6%;top:0;z-index:3;width:10cqw;padding:0;border:0;background:none;display:flex;flex-direction:column;align-items:center;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent;transform-origin:50% 0;--pull:0px}
 .rj-lamp:focus-visible{outline:2px solid var(--gold,#c9a24a);outline-offset:2px;border-radius:8px}
-.rj-lamp .cord{display:block;width:1.6px;height:calc(2.6cqw + var(--pull));background:#3d2c1e;border-radius:1px}
+.rj-lamp .cord{display:block;width:1.6px;height:calc(6.2cqw + var(--pull));background:#7a4a26;border-radius:1px}
 .rj-lamp.drag .cord{transition:none}
 .rj-lamp:not(.drag) .cord{transition:height .45s cubic-bezier(.3,1.6,.5,1)}
 .rj-lamp .bulb{position:relative;display:block;width:5.2cqw;margin-top:-.2cqw}
-.rj-lamp .bulb::before{content:"";position:absolute;left:50%;top:62%;width:34cqw;height:34cqw;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,206,110,.55) 0,rgba(255,190,80,.22) 35%,rgba(255,180,60,0) 68%);opacity:0;transition:opacity .5s ease;pointer-events:none}
+.rj-lamp .bulb::before{content:"";position:absolute;left:50%;top:62%;width:34cqw;height:34cqw;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,196,92,.75) 0,rgba(255,168,48,.38) 26%,rgba(245,140,30,.14) 46%,rgba(240,130,20,0) 68%);opacity:0;transition:opacity .5s ease;pointer-events:none}
 .rj-lamp svg{position:relative;display:block;width:100%;height:auto;overflow:visible}
-.rj-lamp .sk{fill:#4a3a2c}.rj-lamp .skl{stroke:#2d2219;stroke-width:1.1;fill:none}
+.rj-lamp .sk{fill:#8a5a32}.rj-lamp .skl{stroke:#5e3a1c;stroke-width:1.1;fill:none}
 .rj-lamp .gl{fill:rgba(255,255,255,.55);stroke:rgba(110,85,60,.55);stroke-width:1.2;transition:fill .45s ease}
 .rj-lamp .fl{fill:none;stroke:#8c7a66;stroke-width:1.3;stroke-linecap:round;transition:stroke .45s ease}
 .rj-lamp .hl{fill:rgba(255,255,255,.7)}
-html[data-mode="dark"] .rj-lamp .gl{fill:#ffe7a3;stroke:#f2c24f}
+html[data-mode="dark"] .rj-lamp .gl{fill:#ffd27a;stroke:#f5a623;filter:drop-shadow(0 0 1.2cqw rgba(255,170,50,.9))}
 html[data-mode="dark"] .rj-lamp .fl{stroke:#ff8a1f}
 html[data-mode="dark"] .rj-lamp .bulb::before{opacity:1}
-html[data-mode="dark"] .rj-lamp .cord{background:#c9b48d}
+html[data-mode="dark"] .rj-lamp .cord{background:#a8703f}
 .rj-lamp.swing{animation:rjSwing 1.2s cubic-bezier(.36,.07,.19,.97)}
 @keyframes rjSwing{0%{transform:rotate(0)}18%{transform:rotate(10deg)}38%{transform:rotate(-7deg)}58%{transform:rotate(4deg)}78%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
 @media (prefers-reduced-motion:reduce){.rj-lamp.swing{animation:none}.rj-lamp:not(.drag) .cord{transition:none}}
