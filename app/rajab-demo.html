@@ -521,18 +521,25 @@ body{overflow-x:hidden}
 .ip-grp .rj-bar i{background:linear-gradient(270deg,#9cb85c,#536c19)}
 .ip-grp .gn{font-size:3.2cqw;margin-top:1.4cqw;text-align:center;color:#6b5a3e}
 .ip-grp .gn a{color:var(--rD);text-decoration:underline;cursor:pointer}
-.tsb{position:absolute;left:29.5%;width:41%;top:35.2%;border:none;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none}
+.tsb{position:absolute;left:0;width:100%;height:70cqw;top:33%;border:none;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none}
 .tsb img{display:block;width:100%;height:auto;pointer-events:none}
-.tsb .in{position:absolute;left:0;right:0;top:35.5%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center}
+.tsb .in{position:absolute;left:0;right:0;top:20cqw;transform:translateY(-50%);z-index:1;display:flex;flex-direction:column;align-items:center}
+.tsb .cy{font-size:3.2cqw;color:#7a4a26;font-weight:700;margin-top:1cqw;min-height:4cqw}
+.tsb-arc{position:absolute;left:0;top:0;width:100%;height:70cqw;pointer-events:none}
+.tsb-arc .str{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tsb-arc .str path{fill:none;stroke:#8a5a2e;stroke-width:.55;vector-effect:non-scaling-stroke;stroke-width:2px;stroke-linecap:round}
+.tsb-arc .bd{position:absolute;left:0;top:0;width:3.75cqw;height:3.75cqw;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6d39a 0,#d99a52 32%,#a8652a 70%,#7a4419 100%);box-shadow:0 .4cqw .6cqw rgba(70,40,10,.35),inset 0 -.3cqw .5cqw rgba(60,30,5,.35);will-change:transform}
+html[data-mode="dark"] .tsb-arc .str path{stroke:#c9a06a}
+html[data-mode="dark"] .tsb .cy{color:#f1dcb4}
 .tsb .n{font-size:11cqw;font-weight:700;color:var(--primary);line-height:1}
 .tsb .l{font-size:3.6cqw;color:#8b5a1e;font-weight:700;margin-top:1cqw}
 .tsb.pop img{animation:tsbPop .18s ease}
 @keyframes tsbPop{50%{transform:scale(.97)}}
-.tsb-row{position:absolute;top:62.4%;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:3cqw}
+.tsb-row{position:absolute;top:65.4%;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:3cqw}
 .tsb-add{border:none;border-radius:999px;background:var(--primary);color:#fff;font-size:4cqw;font-weight:700;padding:2.2cqw 6cqw;cursor:pointer;box-shadow:0 3px 10px rgba(83,108,25,.3)}
 .tsb-add:disabled{opacity:.5;cursor:default;box-shadow:none}
 .tsb-reset{font-size:3.4cqw;color:#5d4a2c;text-decoration:underline;cursor:pointer}
-.ip-out{position:absolute;top:67.6%;left:7%;right:7%;display:flex;flex-direction:column;align-items:center}
+.ip-out{position:absolute;top:70.6%;left:7%;right:7%;display:flex;flex-direction:column;align-items:center}
 .ip-out .q{font-size:3.5cqw;font-weight:700;color:#5d4a2c}
 .ip-out .qc{display:flex;gap:2cqw;margin-top:1.4cqw;width:100%}
 .ip-out .qc button{flex:1;border:1px solid rgba(83,108,25,.18);border-radius:999px;background:rgba(255,255,255,.88);color:var(--primary);font-weight:700;font-size:3.7cqw;padding:1.5cqw 0;cursor:pointer}
@@ -920,8 +927,8 @@ html[data-mode="dark"] .ip-sign span,html[data-mode="dark"] .ip-sign b{color:#f1
     <div class="gt" id="istToday"></div>
   </div>
   <button type="button" class="tsb" id="tsb" onclick="tsbTap()" aria-label="اضغطي مع كل استغفار">
-    <img id="tsbImg" data-src="files/rajab/beads.webp" alt="" width="880" height="1184">
-    <span class="in"><span class="n" id="tsbN">0</span><span class="l">أستغفر الله</span></span>
+    <span class="in"><span class="n" id="tsbN">0</span><span class="l">أستغفر الله</span><span class="cy" id="tsbCy"></span></span>
+    <span class="tsb-arc" id="tsbArc" aria-hidden="true"><svg class="str" viewBox="0 0 100 70" preserveAspectRatio="none"><path id="tsbStr" d=""/></svg></span>
   </button>
   <div class="tsb-row"><button type="button" class="tsb-add" id="tsbAdd" onclick="tsbCommit()">أضيفي للمجموعة</button><a class="tsb-reset" onclick="tsbReset()">تصفير</a></div>
   <div class="ip-out">
@@ -1724,7 +1731,7 @@ function istAdd(n,silent,ok){
 function istUndo(){const l=rjGet('rj_ist_last',0);if(!l)return;rjSet('rj_ist_mine',Math.max(0,istMine()-l));rjSet('rj_ist_last',0);istTodayAdd(-l);istRender();}
 function istCele(t){const c=document.getElementById('istCele');document.getElementById('celeT').textContent=t;c.classList.add('show');setTimeout(()=>c.classList.remove('show'),2800);}
 // الصفحة الكاملة (بترجع بزر الرجوع تبع الموبايل كمان)
-function istOpen(){const pg=document.getElementById('istPage');pg.querySelector('.ip-scene').classList.add('rjld');const bi=document.getElementById('tsbImg');if(!bi.src)bi.src=bi.dataset.src;istAutoRender();pg.classList.add('show');pg.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';try{history.pushState({ist:1},'');}catch(e){}tsbRender();}
+function istOpen(){const pg=document.getElementById('istPage');pg.querySelector('.ip-scene').classList.add('rjld');istAutoRender();pg.classList.add('show');pg.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';try{history.pushState({ist:1},'');}catch(e){}tsbRender();}
 function istHide(){const pg=document.getElementById('istPage');pg.classList.remove('show');pg.setAttribute('aria-hidden','true');document.body.style.overflow='';}
 function istLeft(){const n=rjGet('rj_tsb',0);if(n>0)rjConfirm('عندك '+rjFmt(n)+' استغفار','ما أضفتيهم للمجموعة لسا. بدك تضيفيهم؟','أضيفيهم','بعدين (بيضلوا محفوظين)',()=>tsbCommit());}
 function istClose(){if(history.state&&history.state.ist)history.back();else{istHide();istLeft();}}
@@ -1732,12 +1739,33 @@ window.addEventListener('popstate',()=>{if(document.getElementById('istPage').cl
 // المسبحة
 function tsbRender(){
   const n=rjGet('rj_tsb',0);document.getElementById('tsbN').textContent=rjFmt(n);
+  const cy=Math.floor(n/TSB_N);document.getElementById('tsbCy').textContent=cy?'دورة '+cy+' ✓':'';
+  if(!tsbBusy&&!arcTapping)arcPlace(n%TSB_N);
   const b=document.getElementById('tsbAdd');b.disabled=!n;b.textContent=n?'أضيفي '+rjFmt(n)+' للمجموعة':'أضيفي للمجموعة';
 }
 function tsbTap(){const n=rjGet('rj_tsb',0)+1;rjSet('rj_tsb',n);
   const big=n%100===0,mid=!big&&n%33===0;
-  try{navigator.vibrate&&navigator.vibrate(big?[60,60,60,60,60]:mid?[35,50,35]:8);}catch(e){}tsbRender();
-  const el=document.getElementById('tsb');el.classList.remove('pop','mile');void el.offsetWidth;el.classList.add(big||mid?'mile':'pop');}
+  try{navigator.vibrate&&navigator.vibrate(big?[60,60,60,60,60]:mid?[35,50,35]:8);}catch(e){}arcTapping=true;tsbRender();arcTapping=false;
+  const el=document.getElementById('tsb');el.classList.remove('pop','mile');void el.offsetWidth;el.classList.add(big||mid?'mile':'pop');
+  arcStep(n);}
+// ===== مسبحة نص دائرة: 33 خرزة بتنزلق على الخيط =====
+const TSB_N=33,ARC={x0:-3,x1:103,y0:4,D:58,d:3.85,m:7};let arcTapping=false,arcLen=0,arcTab=[],arcS=[],tsbBusy=false,arcRAF=0;
+function arcPt(t){const c=1-t,cx=50,cy=ARC.y0+2*ARC.D;return [c*c*ARC.x0+2*c*t*cx+t*t*ARC.x1,c*c*ARC.y0+2*c*t*cy+t*t*ARC.y0];}
+function arcInit(){if(arcTab.length)return;let L=0,pr=arcPt(0);for(let i=0;i<=600;i++){const q=arcPt(i/600);L+=Math.hypot(q[0]-pr[0],q[1]-pr[1]);arcTab.push([L,q]);pr=q;}arcLen=L;
+  document.getElementById('tsbStr').setAttribute('d','M'+ARC.x0+' '+ARC.y0+' Q50 '+(ARC.y0+2*ARC.D)+' '+ARC.x1+' '+ARC.y0);
+  const w=document.getElementById('tsbArc');w.insertAdjacentHTML('beforeend',Array.from({length:TSB_N},(_,i)=>'<i class="bd" id="bd'+i+'"></i>').join(''));}
+function arcAt(sv){let lo=0,hi=arcTab.length-1;while(lo<hi){const mi=(lo+hi)>>1;if(arcTab[mi][0]<sv)lo=mi+1;else hi=mi;}return arcTab[lo][1];}
+function arcTarget(b,k){return b<k?ARC.m+ARC.d/2+b*ARC.d:arcLen-ARC.m-ARC.d/2-(TSB_N-1-b)*ARC.d;}
+function arcSet(b,sv){arcS[b]=sv;const q=arcAt(sv),e=document.getElementById('bd'+b);if(e)e.style.transform='translate('+(q[0]-ARC.d/2)+'cqw,'+(q[1]-ARC.d/2)+'cqw)';}
+function arcPlace(k){arcInit();for(let b=0;b<TSB_N;b++)arcSet(b,arcTarget(b,k));}
+function arcTween(list,ms,done){cancelAnimationFrame(arcRAF);const red=matchMedia('(prefers-reduced-motion:reduce)').matches;if(red)ms=0;const t0=performance.now();
+  const f=now=>{let p=ms?Math.min(1,(now-t0)/ms):1;const e=1-Math.pow(1-p,3);list.forEach(([b,a,z])=>arcSet(b,a+(z-a)*e));if(p<1)arcRAF=requestAnimationFrame(f);else if(done)done();};arcRAF=requestAnimationFrame(f);}
+function arcStep(n){arcInit();const k=n%TSB_N;
+  if(tsbBusy){tsbBusy=false;arcPlace(k);return;}
+  if(k!==0){const b=k-1;arcTween([[b,arcS[b],arcTarget(b,k)]],320);return;}
+  // اكتملت الدورة: آخر خرزة بتنزل، بعدين كلهم بيرجعوا
+  tsbBusy=true;const b=TSB_N-1;arcTween([[b,arcS[b],arcTarget(b,TSB_N)]],320,()=>setTimeout(()=>{if(!tsbBusy)return;
+    const L=[];for(let i=0;i<TSB_N;i++)L.push([i,arcS[i],arcTarget(i,0)]);arcTween(L,750,()=>{tsbBusy=false;});},380));}
 function tsbCommit(){const n=rjGet('rj_tsb',0);if(!n)return;if(n>=IST_ASK){rjConfirm('متأكدة؟','بدك تضيفي '+rjFmt(n)+' استغفار للمجموعة؟','أضيفي '+rjFmt(n),'لا',()=>{if(istAdd(n,false,true)===true){rjSet('rj_tsb',0);tsbRender();}});return;}if(istAdd(n)===true){rjSet('rj_tsb',0);tsbRender();}}
 function tsbReset(){const n=rjGet('rj_tsb',0);if(!n)return;rjConfirm('تصفير المسبحة؟','رح ينمسح العدد ('+rjFmt(n)+') وما بينضاف للمجموعة.','صفّري','لا',()=>{rjSet('rj_tsb',0);tsbRender();});}
 // ربط سطر «استغفار» بالجدول: لما تحط ✓ بنسألها كم مرة
