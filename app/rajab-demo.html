@@ -1802,14 +1802,14 @@ function tsbTap(){const n=rjGet('rj_tsb',0)+1;rjSet('rj_tsb',n);
   const el=document.getElementById('tsb');el.classList.remove('pop','mile');void el.offsetWidth;el.classList.add(big||mid?'mile':'pop');
   arcStep(n);}
 // ===== مسبحة نص دائرة: 33 خرزة بتنزلق على الخيط =====
-const TSB_N=33,ARC={x0:-3,x1:103,y0:4,D:58,d:4.05,m:6};let arcTapping=false,arcLen=0,arcTab=[],arcS=[],tsbBusy=false,arcRAF=0;
+const TSB_N=33,ARC={x0:3,x1:97,y0:4,D:58,d:4.05,m:6};let arcTapping=false,arcLen=0,arcTab=[],arcS=[],tsbBusy=false,arcRAF=0;
 function arcPt(t){const c=1-t,cx=50,cy=ARC.y0+2*ARC.D;return [c*c*ARC.x0+2*c*t*cx+t*t*ARC.x1,c*c*ARC.y0+2*c*t*cy+t*t*ARC.y0];}
 function arcInit(){if(arcTab.length)return;let L=0,pr=arcPt(0);for(let i=0;i<=600;i++){const q=arcPt(i/600);L+=Math.hypot(q[0]-pr[0],q[1]-pr[1]);arcTab.push([L,q]);pr=q;}arcLen=L;
   document.getElementById('tsbStr').setAttribute('d','M'+ARC.x0+' '+ARC.y0+' Q50 '+(ARC.y0+2*ARC.D)+' '+ARC.x1+' '+ARC.y0);
-  const w=document.getElementById('tsbArc');w.insertAdjacentHTML('beforeend',Array.from({length:TSB_N},(_,i)=>'<i class="bd" id="bd'+i+'"></i>').join(''));}
+  const w=document.getElementById('tsbArc');w.insertAdjacentHTML('beforeend',Array.from({length:TSB_N},(_,i)=>'<i class="bd" id="tb'+i+'"></i>').join(''));}
 function arcAt(sv){let lo=0,hi=arcTab.length-1;while(lo<hi){const mi=(lo+hi)>>1;if(arcTab[mi][0]<sv)lo=mi+1;else hi=mi;}return arcTab[lo][1];}
 function arcTarget(b,k){return b<k?ARC.m+ARC.d/2+b*ARC.d:arcLen-ARC.m-ARC.d/2-(TSB_N-1-b)*ARC.d;}
-function arcSet(b,sv){arcS[b]=sv;const q=arcAt(sv),e=document.getElementById('bd'+b);if(e)e.style.transform='translate('+(q[0]-1.8)+'cqw,'+(q[1]-1.8)+'cqw)';}
+function arcSet(b,sv){arcS[b]=sv;const q=arcAt(sv),e=document.getElementById('tb'+b);if(e)e.style.transform='translate('+(q[0]-1.8).toFixed(3)+'cqw,'+(q[1]-1.8).toFixed(3)+'cqw)';}
 function arcPlace(k){arcInit();for(let b=0;b<TSB_N;b++)arcSet(b,arcTarget(b,k));}
 // كل خرزة إلها حركتها الخاصة، فالكبس السريع ما بيوقّف خرزة بنص الطريق
 let arcAnims=[];
