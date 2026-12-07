@@ -1817,7 +1817,7 @@ function tsbTap(){const n=rjGet('rj_tsb',0)+1;rjSet('rj_tsb',n);
   const el=document.getElementById('tsb');el.classList.remove('pop','mile');void el.offsetWidth;el.classList.add(big||mid?'mile':'pop');
   arcStep(n);}
 // ===== مسبحة نص دائرة: 33 خرزة بتنزلق على الخيط =====
-const TSB_N=33,ARC={x0:3,x1:97,y0:4,D:58,d:4.05,m:6};let arcTapping=false,arcLen=0,arcTab=[],arcS=[],tsbBusy=false,arcRAF=0;
+const TSB_N=33,ARC={x0:-4,x1:104,y0:4,D:58,d:4.05,m:6};let arcTapping=false,arcLen=0,arcTab=[],arcS=[],tsbBusy=false,arcRAF=0;
 function arcPt(t){const c=1-t,cx=50,cy=ARC.y0+2*ARC.D;return [c*c*ARC.x0+2*c*t*cx+t*t*ARC.x1,c*c*ARC.y0+2*c*t*cy+t*t*ARC.y0];}
 function arcInit(){if(arcTab.length)return;let L=0,pr=arcPt(0);for(let i=0;i<=600;i++){const q=arcPt(i/600);L+=Math.hypot(q[0]-pr[0],q[1]-pr[1]);arcTab.push([L,q]);pr=q;}arcLen=L;
   document.getElementById('tsbStr').setAttribute('d','M'+ARC.x0+' '+ARC.y0+' Q50 '+(ARC.y0+2*ARC.D)+' '+ARC.x1+' '+ARC.y0);
