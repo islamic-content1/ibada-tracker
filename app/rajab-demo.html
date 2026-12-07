@@ -842,6 +842,14 @@ html[data-mode="dark"] .bd-row::before{background-image:url(files/rajab/shelf2.w
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 22px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 22px,#000 calc(100% - 18px),transparent 100%);
   padding-bottom:calc(60px + env(safe-area-inset-bottom))!important}
 </style>
+<style id="hj">
+/* التاريخ الهجري فوق الجدول */
+.hj-date{display:flex;justify-content:center;align-items:center;gap:6px;width:max-content;max-width:100%;margin:-2px auto 10px;padding:5px 14px;border-radius:999px;background:#eef3e2;border:1px solid #d6e2bd;color:#4d5f20;font-size:14px;font-weight:700}
+.hj-date:empty{display:none}
+.hj-date span{font-weight:400;color:#6b7a45}
+html[data-mode="dark"] .hj-date{background:rgba(124,156,58,.16);border-color:rgba(124,156,58,.35);color:#d5e3b0}
+html[data-mode="dark"] .hj-date span{color:#b6c48f}
+</style>
 </head>
 <body>
 <div id="bootMsg" style="position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:18px;color:var(--mu)">جاري تحميل البرنامج…</div>
@@ -899,6 +907,7 @@ html[data-mode="dark"] .bd-row::before{background-image:url(files/rajab/shelf2.w
   <button class="day-page-btn" type="button" onclick="setDayPage(1)">الأيام 11–20</button>
   <button class="day-page-btn" type="button" onclick="setDayPage(2)">الأيام 21–30</button>
 </div>
+<div class="hj-date" id="hjDate" aria-live="polite"></div>
 <div class="tw"><table>
   <thead><tr id="tableHead"></tr></thead>
   <tbody id="tbody"></tbody>
@@ -1672,6 +1681,12 @@ const RJ_MONTHS=[
 ];
 let rjNow=0;
 function rjFmt(n){return Number(n).toLocaleString('en-US');}
+// التاريخ الهجري من تقويم الجوال (أم القرى)
+function hjRender(){const el=document.getElementById('hjDate');if(!el)return;try{
+  const d=rjToday();const f=(o)=>new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',o).format(d);
+  const day=f({day:'numeric'}),mon=f({month:'long'}),yr=f({year:'numeric'}).replace(/\s*هـ$/,''),wd=new Intl.DateTimeFormat('ar',{weekday:'long'}).format(d);
+  el.innerHTML='اليوم: '+day+' '+mon+' '+yr+' هـ <span>· '+wd+'</span>';}catch(e){el.textContent='';}}
+document.addEventListener('DOMContentLoaded',hjRender);
 function rjToday(){let d=new Date();const q=new URLSearchParams(location.search).get('rjdate');if(q&&/^\d{4}-\d{2}-\d{2}$/.test(q)){const a=q.split('-');d=new Date(+a[0],+a[1]-1,+a[2]);}d.setHours(0,0,0,0);return d;}
 function rjKeyDay(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 // أيام مميزة: بيتغيّر السطر ع اللوحة (النص قابل للتعديل)
