@@ -843,12 +843,10 @@ html[data-mode="dark"] .bd-row::before{background-image:url(files/rajab/shelf2.w
   padding-bottom:calc(60px + env(safe-area-inset-bottom))!important}
 </style>
 <style id="hj">
-/* التاريخ الهجري فوق الجدول */
-.hj-date{display:flex;justify-content:center;align-items:center;gap:6px;width:max-content;max-width:100%;margin:-2px auto 10px;padding:5px 14px;border-radius:999px;background:#eef3e2;border:1px solid #d6e2bd;color:#4d5f20;font-size:14px;font-weight:700}
-.hj-date:empty{display:none}
-.hj-date span{font-weight:400;color:#6b7a45}
-html[data-mode="dark"] .hj-date{background:rgba(124,156,58,.16);border-color:rgba(124,156,58,.35);color:#d5e3b0}
-html[data-mode="dark"] .hj-date span{color:#b6c48f}
+/* التاريخ الهجري جوّا خانة العبادة بعنوان الجدول */
+.hj-th{display:block;margin-top:2px;font-size:11px;font-weight:700;color:#5c7022;white-space:nowrap;letter-spacing:0}
+.hj-th:empty{display:none}
+html[data-mode="dark"] .hj-th{color:#c8d99a}
 </style>
 </head>
 <body>
@@ -907,7 +905,6 @@ html[data-mode="dark"] .hj-date span{color:#b6c48f}
   <button class="day-page-btn" type="button" onclick="setDayPage(1)">الأيام 11–20</button>
   <button class="day-page-btn" type="button" onclick="setDayPage(2)">الأيام 21–30</button>
 </div>
-<div class="hj-date" id="hjDate" aria-live="polite"></div>
 <div class="tw"><table>
   <thead><tr id="tableHead"></tr></thead>
   <tbody id="tbody"></tbody>
@@ -1315,7 +1312,7 @@ function build(){
   const bb=document.getElementById('bonusBody');if(bb)bb.innerHTML='';
   const days=visibleDays();
   const dayHeads=days.map(d=>'<th class="td">'+d+'</th>').join('');
-  const head=document.getElementById('tableHead');if(head)head.innerHTML='<th class="tc">الفئة</th><th class="ti">العبادة</th><th class="tp">نقاط</th>'+dayHeads;
+  const head=document.getElementById('tableHead');if(head)head.innerHTML='<th class="tc">الفئة</th><th class="ti">العبادة<small class="hj-th" id="hjDate"></small></th><th class="tp">نقاط</th>'+dayHeads;hjRender();
   const bHead=document.getElementById('bonusHead');if(bHead)bHead.innerHTML='<th class="ti" colspan="2">العبادة</th><th class="tp">نقاط</th>'+dayHeads;
   // الصفوف المعروضة بالجدول الأساسي: بدون البونص، والأذكار الثلاثة بصف واحد
   const mainRows=ROWS.map((r,ri)=>ri).filter(ri=>!ROWS[ri].hidden&&!ROWS[ri].bonus&&!(AZKAR_TRIO&&(ri===1||ri===2)));
@@ -1685,7 +1682,7 @@ function rjFmt(n){return Number(n).toLocaleString('en-US');}
 function hjRender(){const el=document.getElementById('hjDate');if(!el)return;try{
   const d=rjToday();const f=(o)=>new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',o).format(d);
   const day=f({day:'numeric'}),mon=f({month:'long'}),yr=f({year:'numeric'}).replace(/\s*هـ$/,''),wd=new Intl.DateTimeFormat('ar',{weekday:'long'}).format(d);
-  el.innerHTML='اليوم: '+day+' '+mon+' '+yr+' هـ <span>· '+wd+'</span>';}catch(e){el.textContent='';}}
+  el.textContent=day+' '+mon+' '+yr+' هـ';el.title=wd;}catch(e){el.textContent='';}}
 document.addEventListener('DOMContentLoaded',hjRender);
 function rjToday(){let d=new Date();const q=new URLSearchParams(location.search).get('rjdate');if(q&&/^\d{4}-\d{2}-\d{2}$/.test(q)){const a=q.split('-');d=new Date(+a[0],+a[1]-1,+a[2]);}d.setHours(0,0,0,0);return d;}
 function rjKeyDay(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
