@@ -844,6 +844,7 @@ html[data-mode="dark"] .bd-row::before{background-image:url(files/rajab/shelf2.w
 </style>
 <style id="hj">
 /* التاريخ الهجري جوّا خانة العبادة بعنوان الجدول */
+.rj-hero .sg b{white-space:nowrap}
 .hj-th{display:block;margin-top:2px;font-size:11px;font-weight:700;color:#5c7022;white-space:nowrap;letter-spacing:0}
 .hj-th:empty{display:none}
 html[data-mode="dark"] .hj-th{color:#c8d99a}
@@ -1312,7 +1313,7 @@ function build(){
   const bb=document.getElementById('bonusBody');if(bb)bb.innerHTML='';
   const days=visibleDays();
   const dayHeads=days.map(d=>'<th class="td">'+d+'</th>').join('');
-  const head=document.getElementById('tableHead');if(head)head.innerHTML='<th class="tc">الفئة</th><th class="ti">العبادة<small class="hj-th" id="hjDate"></small></th><th class="tp">نقاط</th>'+dayHeads;hjRender();
+  const head=document.getElementById('tableHead');if(head)head.innerHTML='<th class="tc">الفئة</th><th class="ti">العبادة</th><th class="tp">نقاط</th>'+dayHeads;
   const bHead=document.getElementById('bonusHead');if(bHead)bHead.innerHTML='<th class="ti" colspan="2">العبادة</th><th class="tp">نقاط</th>'+dayHeads;
   // الصفوف المعروضة بالجدول الأساسي: بدون البونص، والأذكار الثلاثة بصف واحد
   const mainRows=ROWS.map((r,ri)=>ri).filter(ri=>!ROWS[ri].hidden&&!ROWS[ri].bonus&&!(AZKAR_TRIO&&(ri===1||ri===2)));
@@ -1717,7 +1718,7 @@ function rjInit(){
   const BAN=['files/rajab/hdr-rajab.webp','files/rajab/hdr-rajab.webp','files/rajab/hdr-rajab.webp'];
   const GR=['شهر الزرع','شهر السقي','شهر الحصاد'];
   document.getElementById('rjBan').style.backgroundImage='url('+BAN[rjNow]+')';
-  document.getElementById('banT').textContent=RJ_MONTHS[rjNow].t;
+  document.getElementById('banT').textContent=RJ_MONTHS[rjNow].t;try{document.getElementById('banT').textContent=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long'}).format(rjToday());}catch(e){}
   const left=Math.max(0,Math.round((RJ.ramadan-t)/day));
   const cd=left>0?'🌙 باقي '+left+' يوم':'🌙 رمضان مبارك';
   const sp=RJ_SPECIAL[rjKeyDay(t)];
