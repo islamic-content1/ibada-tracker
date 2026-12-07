@@ -834,6 +834,14 @@ html[data-mode="dark"] .bd-sign{left:30.5%!important;width:42.75%!important;top:
 html[data-mode="dark"] .bd-row::before{background-image:url(files/rajab/shelf2.webp)!important;filter:brightness(.82) saturate(.9)}
 .bd-row .bd-cap{margin-top:14.5cqw!important}
 </style>
+<style id="bd4">
+/* الرسمة والعنوان والأزرار ثابتين، والرفوف بس بتتحرك */
+.bd-page{overflow:hidden!important;display:flex!important;flex-direction:column!important}
+.bd-top,.bd-tabs{flex:0 0 auto}
+.bd-shelf{flex:1 1 auto!important;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 22px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 22px,#000 calc(100% - 18px),transparent 100%);
+  padding-bottom:calc(60px + env(safe-area-inset-bottom))!important}
+</style>
 </head>
 <body>
 <div id="bootMsg" style="position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:18px;color:var(--mu)">جاري تحميل البرنامج…</div>
