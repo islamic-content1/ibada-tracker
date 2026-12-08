@@ -3,6 +3,7 @@
   
 <head>
 <meta charset="UTF-8">
+<meta name="demo-revision" content="2026-12-08-girls-1">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -945,6 +946,7 @@ html[data-mode="dark"] .rj-hero .tx .hj-sign{background:#5a3412}
   <button class="appearance-btn rj-med" type="button" onclick="bdOpen()" aria-label="أوسمتي"><img src="files/medals/medal-0.webp" alt="" class="med-img"><b id="bdPill">0</b></button>
   <button class="appearance-btn rj-bell" id="rjBtn" type="button" onclick="bellTap()" aria-label="الإشعارات: مش مفعّلة"><img src="files/icons/bell-off.webp" alt="" class="bell-img"></button>
 </div>
+<button type="button" id="demoRefreshBtn" onclick="refreshDemoApp()" aria-label="تحديث التطبيق إلى أحدث نسخة" style="display:block;width:100%;margin:0 0 8px;padding:8px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--sf);color:var(--primary);font-size:13px;font-weight:700;cursor:pointer">↻ تحديث التطبيق</button>
 <div class="how-box" id="goalsBox">
   <div class="how-hdr" onclick="toggleGoals()"><span>🎯 حددي كميتك من هذه العبادات</span><span id="goalsArr">▼</span></div>
   <div class="how-body" id="goalsBody" style="padding:14px">
@@ -2171,6 +2173,43 @@ function usePastedLink(param,store){
   try{localStorage.setItem(store,v);}catch(e){}
   location.replace(location.pathname+'?'+param+'='+encodeURIComponent(v));
 }
+</script>
+<script>
+// Rajab girls demo only. Bump demo-revision whenever publishing a new revision.
+(function(){
+  const revision=document.querySelector('meta[name="demo-revision"]').content;
+  const btn=document.getElementById('demoRefreshBtn');
+  let busy=false;
+  function freshUrl(){
+    const u=new URL(location.href);
+    u.searchParams.set('_app_refresh',String(Date.now()));
+    return u;
+  }
+  window.refreshDemoApp=function(){
+    if(!navigator.onLine){showToast('تأكدي من اتصال الإنترنت أولاً');return;}
+    // Existing name, results, appearance and all localStorage keys stay untouched.
+    btn.textContent='جاري تحديث التطبيق…';btn.disabled=true;
+    location.replace(freshUrl().href);
+  };
+  async function checkDemoUpdate(){
+    if(document.hidden||busy||!navigator.onLine||new URLSearchParams(location.search).has('gardenPreview'))return;
+    busy=true;
+    try{
+      const res=await fetch(freshUrl().href,{cache:'no-store'});
+      if(!res.ok)return;
+      const html=await res.text();
+      const latest=new DOMParser().parseFromString(html,'text/html').querySelector('meta[name="demo-revision"]');
+      if(latest&&latest.content!==revision){
+        btn.textContent='يتوفر تحديث جديد — اضغطي للتحديث ↻';
+        btn.style.background='var(--primary-light)';
+      }
+    }catch(e){}finally{busy=false;}
+  }
+  addEventListener('pageshow',()=>{btn.disabled=false;btn.textContent='↻ تحديث التطبيق';checkDemoUpdate();});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDemoUpdate();});
+  addEventListener('online',checkDemoUpdate);
+  setInterval(checkDemoUpdate,60000);
+})();
 </script>
 </body>
 </html>
