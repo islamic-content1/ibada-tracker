@@ -865,11 +865,8 @@ html[data-mode="dark"] .hj-th{color:#c8d99a}
 /* ===== البذور ===== */
 .rj-seed{position:relative;padding:0!important}
 .rj-seed .sd-img{width:28px;height:28px;display:block;margin:auto;object-fit:contain}
-.rj-seed b{position:absolute;top:-7px;left:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#5c7022;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg,#fcf7f1)}
 .rj-seed.pulse{animation:sdPulse .5s cubic-bezier(.34,1.56,.64,1)}
 @keyframes sdPulse{0%{transform:scale(1)}40%{transform:scale(1.22)}100%{transform:scale(1)}}
-.rj-seed b.tick{animation:sdTick .45s ease}
-@keyframes sdTick{0%{transform:translateY(0)}35%{transform:translateY(-6px) scale(1.15)}100%{transform:none}}
 .sd-fly{position:fixed;left:0;top:0;width:30px;height:30px;z-index:9999;pointer-events:none;will-change:transform}
 .sd-fly img{width:100%;height:100%;object-fit:contain;display:block}
 .sd-fx{position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden}
@@ -898,7 +895,7 @@ html[data-mode="dark"] .sd-sum{color:#cfdcea}
 html[data-mode="dark"] .sd-plot small{color:#cfdcea}
 .sd-empty{grid-column:1/-1;text-align:center;padding:24px 10px;color:#3f5a70;font-size:14px;line-height:1.8}
 html[data-mode="dark"] .sd-empty{color:#cfdcea}
-@media (prefers-reduced-motion:reduce){.rj-seed.pulse,.rj-seed b.tick,.sd-plot.new img{animation:none}}
+@media (prefers-reduced-motion:reduce){.rj-seed.pulse,.sd-plot.new img{animation:none}}
 .rj-hero .tx img.qt{width:74%!important;left:13%!important;top:9.6cqw!important}
 .rj-hero .tx .hj-sign{position:absolute;left:50%;transform:translateX(-50%);top:22.4cqw;padding:.35cqw 2.2cqw .45cqw;border-radius:999px;background:#6b3f17;color:#fff3dc;font-size:2.8cqw;font-weight:800;white-space:nowrap;line-height:1.35;box-shadow:0 .2cqw .5cqw rgba(60,30,5,.3)}
 html[data-mode="dark"] .rj-hero .tx .hj-sign{background:#5a3412}
@@ -914,8 +911,6 @@ html[data-mode="dark"] .sd-page.sd-art .sd-scene{background-image:url(files/raja
 .sd-sign{left:28%;width:44%;top:48.5%;height:32%;gap:1cqw}
 .sd-sign b{font-size:6.2cqw}
 .sd-sign i{font-size:3.2cqw}
-.sd-sum{position:absolute;top:30%;left:0;right:0;margin:0;text-shadow:0 1px 3px rgba(255,255,255,.6);font-size:4cqw;color:#3c5631}
-html[data-mode="dark"] .sd-sum{color:#f5e9c9;text-shadow:0 1px 3px #07172e}
 .sd-garden{position:absolute;inset:36% 4% 3%;display:grid;grid-template-columns:repeat(5,1fr);align-content:start;gap:2cqw;padding:0;width:auto;max-width:none;overflow:visible;mask-image:none;-webkit-mask-image:none}
 .sd-plot{position:relative;display:block;aspect-ratio:1;min-width:0}
 .sd-hole{position:absolute;inset:0;display:block;aspect-ratio:1}
@@ -928,7 +923,6 @@ html[data-mode="dark"] .sd-sum{color:#f5e9c9;text-shadow:0 1px 3px #07172e}
 .sd-page.sd-art .sd-plot{position:absolute;left:var(--dx);top:var(--dy);width:var(--sz);transform:translate(-50%,-70%);filter:drop-shadow(0 1px 1px rgba(40,30,18,.22))}
 html[data-mode="dark"] .sd-page.sd-art .sd-plot{left:var(--nx);top:var(--ny);filter:brightness(.8) drop-shadow(0 1px 1px rgba(0,0,0,.25))}
 .sd-page.sd-art .sd-sign{top:48.5%}
-.sd-page.sd-art .sd-sum{top:29%}
 .sd-plot.new .sd-s{animation:none}
 </style>
 </head>
@@ -972,7 +966,7 @@ html[data-mode="dark"] .sd-page.sd-art .sd-plot{left:var(--nx);top:var(--ny);fil
   <select class="theme-select" id="themeSelect" onchange="setTheme(this.value)" aria-label="اختيار الثيم">
     <option value="green">أخضر</option><option value="rose">وردي</option><option value="blue">أزرق</option><option value="purple">بنفسجي</option><option value="beige">بيج</option>
   </select>
-  <button class="appearance-btn rj-seed" id="sdBtn" type="button" onclick="sdOpen()" aria-label="بستاني"><img src="files/rajab/sprout.webp" alt="" class="sd-img"><b id="sdPill">0</b></button>
+  <button class="appearance-btn rj-seed" id="sdBtn" type="button" onclick="sdOpen()" aria-label="بستاني"><img src="files/rajab/sprout.webp" alt="" class="sd-img"></button>
   <button class="appearance-btn rj-med" type="button" onclick="bdOpen()" aria-label="أوسمتي"><img src="files/medals/medal-0.webp" alt="" class="med-img"><b id="bdPill">0</b></button>
   <button class="appearance-btn rj-bell" id="rjBtn" type="button" onclick="bellTap()" aria-label="الإشعارات: مش مفعّلة"><img src="files/icons/bell-off.webp" alt="" class="bell-img"></button>
 </div>
@@ -1094,7 +1088,6 @@ html[data-mode="dark"] .sd-page.sd-art .sd-plot{left:var(--nx);top:var(--ny);fil
       <button type="button" class="ip-back bd-back" onclick="sdClose()">رجوع ←</button>
       <div class="sd-sign"><b>بستاني</b><i>رجب شهر البذر</i></div>
     </div>
-    <p class="sd-sum" id="sdSum" aria-live="polite"></p>
     <div class="sd-garden" id="sdGarden" role="list" aria-label="بذور رجب"></div>
   </div>
 </div>
@@ -1598,7 +1591,7 @@ async function sendToManager(){
 
   try{
     // نرسل للداتابيس
-    btn.textContent='☁️ إرسال نتائجي';btn.disabled=false;if(grand>0)sdAward(name);else showToast('عبّي برنامج اليوم أول، وبعدين ابعتي عشان تاخدي بذرة');return;
+    btn.textContent='☁️ إرسال نتائجي';btn.disabled=false;const todayNo=rjToday().getDate(),todayTotal=dayTotals[todayNo-1]||0;if(todayTotal>0)sdAward(name);else showToast('عبّي برنامج اليوم أول، وبعدين ابعتي عشان تاخدي بذرة');return;
     try{_ls.removeItem('ibada_fresh_start');}catch(e){}
 
     const bar=document.getElementById('statusBar');
@@ -2018,13 +2011,12 @@ function bdInfo(id){const c=chAll().find(x=>x.id===id);if(!c)return;document.get
 // ===== البذور: بذرة لكل يوم بتبعت فيه البنت قبل ما يخلص اليوم =====
 function sdKey(){return rjKeyDay(rjToday());}
 function sdList(){const a=rjGet('rj_seeds',[]);return Array.isArray(a)?a:[];}
-function sdPaint(){const el=document.getElementById('sdPill');if(el)el.textContent=sdList().length;}
-function sdAward(name){const day=sdKey(),a=sdList();
-  if(a.length>=30){showToast('اكتمل بستانك 🌱');return;}
+function sdAward(name){const day=sdKey(),a=[...new Set(sdList())];
   if(a.includes(day)){showToast('أخذتِ بذرة اليوم ✓');return;}
+  if(a.length>=30){showToast('اكتمل بستانك 🌱');return;}
   a.push(day);rjSet('rj_seeds',a);try{rpc('demo_seed_add',{p_girl:name,p_day:day}).catch(()=>{});}catch(e){}
-  sdFly(()=>{sdPaint();const b=document.getElementById('sdBtn'),p=document.getElementById('sdPill');
-    b.classList.remove('pulse');p.classList.remove('tick');void b.offsetWidth;b.classList.add('pulse');p.classList.add('tick');
+  sdFly(()=>{const b=document.getElementById('sdBtn');
+    b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse');
     try{navigator.vibrate&&navigator.vibrate(15);}catch(e){}
     showToast('زرعتِ بذرة اليوم 🌱');if([10,20,30].includes(a.length))sdLeaves();});}
 function sdFly(done){const from=document.getElementById('sendBtn').getBoundingClientRect(),to=document.getElementById('sdBtn').getBoundingClientRect();
@@ -2045,8 +2037,7 @@ function sdLoadArt(){
   if(!sdArtCheck)sdArtCheck=Promise.all(['garden-day-realesrgan.webp','garden-night-realesrgan.webp','pot-empty-realesrgan.webp'].map(f=>new Promise(resolve=>{const i=new Image();i.onload=()=>resolve(true);i.onerror=()=>resolve(false);i.src='files/rajab/'+f;}))).then(ok=>{sdArtReady=ok.every(Boolean);document.getElementById('sdPage').classList.toggle('sd-art',sdArtReady);if(document.getElementById('sdPage').classList.contains('show'))sdRender();if(!sdArtReady)sdArtCheck=null;});
 }
 function sdRender(){
-  const a=[...new Set(sdList())].sort().slice(0,30),g=document.getElementById('sdGarden'),n=a.length;
-  document.getElementById('sdSum').textContent=n?('زرعتِ '+(n===1?'بذرة واحدة':n===2?'بذرتين':n+' '+(n<=10?'بذور':'بذرة'))+' من 30'):'0 من 30 بذرة';
+  const a=[...new Set(sdList())].sort().slice(0,30),g=document.getElementById('sdGarden');
   g.innerHTML=Array.from({length:30},(_,i)=>{
     const k=a[i],d=SD_DAY[i],nt=SD_NIGHT[i],sz=8+i*.115;
     const st='--dx:'+d[0]/4.4+'%;--dy:'+d[1]/7.8+'%;--nx:'+nt[0]/4.4+'%;--ny:'+nt[1]/7.8+'%;--sz:'+sz+'%';
@@ -2059,7 +2050,6 @@ function sdOpen(){sdRender();const pg=document.getElementById('sdPage');pg.class
 function sdHide(){const pg=document.getElementById('sdPage');pg.classList.remove('show');pg.setAttribute('aria-hidden','true');document.body.style.overflow='';}
 function sdClose(){if(history.state&&history.state.sd)history.back();else sdHide();}
 window.addEventListener('popstate',()=>{if(document.getElementById('sdPage').classList.contains('show'))sdHide();});
-document.addEventListener('DOMContentLoaded',sdPaint);
 function bdOpen(){bdRender();const pg=document.getElementById('bdPage');pg.classList.add('show');pg.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';try{history.pushState({bd:1},'');}catch(e){}}
 function bdHide(){const pg=document.getElementById('bdPage');pg.classList.remove('show');pg.setAttribute('aria-hidden','true');document.body.style.overflow='';}
 function bdClose(){if(history.state&&history.state.bd)history.back();else bdHide();}
