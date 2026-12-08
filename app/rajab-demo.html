@@ -3,7 +3,7 @@
   
 <head>
 <meta charset="UTF-8">
-<meta name="demo-revision" content="2026-12-08-girls-7">
+<meta name="demo-revision" content="2026-12-08-girls-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -909,6 +909,14 @@ html[data-mode="dark"] .sd-empty{color:#cfdcea}
 .rj-hero .tx .hj-sign{position:absolute;left:50%;transform:translateX(-50%);top:22.4cqw;padding:.35cqw 2.2cqw .45cqw;border-radius:999px;background:#6b3f17;color:#fff3dc;font-size:2.8cqw;font-weight:800;white-space:nowrap;line-height:1.35;box-shadow:0 .2cqw .5cqw rgba(60,30,5,.3)}
 html[data-mode="dark"] .rj-hero .tx .hj-sign{background:#5a3412}
 
+.ip-grp{top:21.5%!important}
+.ip-grp .gp{font-size:4.8cqw!important;font-weight:800!important}.ip-grp .gp b{font-size:8cqw!important;line-height:1}
+.ip-grp .rj-bar{height:3cqw!important;margin-top:1.4cqw!important}
+.ip-grp .gn{font-size:4.1cqw!important;font-weight:700;margin-top:1.8cqw!important;color:#5d4a2c!important}
+.ip-grp .gn span span,.ip-grp #istGoalLine span{font-size:5.2cqw;font-weight:800;color:var(--primary)}
+.ip-grp .gt{font-size:3.9cqw!important;margin-top:1.2cqw!important}.ip-grp .gt .gdi{font-size:3cqw;opacity:.8}.ip-grp .gt b{font-size:4.6cqw}
+.ip-grp .gd{font-size:3.9cqw!important;margin-top:1.2cqw!important;text-align:center}.ip-grp .gd b{font-size:4.8cqw}
+html[data-mode="dark"] .ip-grp .gn{color:#efe4cc!important}html[data-mode="dark"] .ip-grp #istGoalLine span,html[data-mode="dark"] .ip-grp .gd b{color:#c2d88f}html[data-mode="dark"] .ip-grp .gd{color:#e6dac2}
 </style>
 </head>
 <body>
@@ -1048,7 +1056,6 @@ html[data-mode="dark"] .rj-hero .tx .hj-sign{background:#5a3412}
     <div class="rj-bar"><i id="istBar"></i></div>
     <div class="gn"><span id="istGoalLine"></span> · <span id="istMine"></span><span id="istTot" hidden></span><span id="istGoal" hidden></span></div>
     <div class="gt" id="istToday"></div>
-    <div class="gd">الورد اليومي المقترح: <b>2,500</b></div>
   </div>
   <button type="button" class="tsb" id="tsb" onclick="tsbTap()" aria-label="اضغطي مع كل استغفار">
     <span class="in"><span class="n" id="tsbN">0</span><span class="l">أستغفر الله</span><span class="cy" id="tsbCy"></span></span>
@@ -1852,7 +1859,7 @@ function istRender(){
   const td=istTodayN(),girls=RJ.demoGirls+(td>0?1:0);
   document.getElementById('istMine').textContent='';document.getElementById('istMine').previousSibling&&(document.getElementById('istMine').previousSibling.textContent='');
   const q=rjGet('rj_ist_q',[]);
-  document.getElementById('istToday').innerHTML=q.length?'<span class="wq">⏳ '+arPl(q.length,'إضافة وحدة بتستنى النت','إضافتين بيستنوا النت','إضافات بيستنوا النت','إضافة بيستنوا النت')+'</span>':'أضفتِ اليوم: <b>'+rjFmt(td)+'</b>'+(last?' <a onclick="istUndo()">تراجعي</a>':'');
+  document.getElementById('istToday').innerHTML=q.length?'<span class="wq">⏳ '+arPl(q.length,'إضافة وحدة بتستنى النت','إضافتين بيستنوا النت','إضافات بيستنوا النت','إضافة بيستنوا النت')+'</span>':'اليوم: <b>'+rjFmt(td)+'</b> من <b>'+rjFmt(RJ.daily)+'</b> <small class="gdi">(الورد المقترح)</small>'+(last?' <a onclick="istUndo()">تراجعي</a>':'');
 }
 // كم أضافت اليوم
 function istTodayN(){const o=rjGet('rj_ist_today',{});return o.d===rjKeyDay(rjToday())?(o.n||0):0;}
