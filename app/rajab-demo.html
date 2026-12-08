@@ -3,7 +3,7 @@
   
 <head>
 <meta charset="UTF-8">
-<meta name="demo-revision" content="2026-12-08-girls-3">
+<meta name="demo-revision" content="2026-12-08-girls-4">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -712,7 +712,7 @@ html[data-mode="dark"] .bd-top{background-image:url(files/rajab/medals-hdr-night
 
 .rj-med{position:relative;padding:0!important;display:flex;align-items:center;justify-content:center}
 .rj-med .med-img{width:20px;height:auto;display:block}
-.rj-med b{position:absolute;top:-6px;left:-6px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:var(--primary);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;box-shadow:0 0 0 2px var(--bg)}
+.rj-med b,.rj-seed b{position:absolute;top:-6px;left:-6px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:var(--primary);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;box-shadow:0 0 0 2px var(--bg)}
 
 .bd-sign{position:absolute;left:57.5%;top:27%;width:37.5%;height:36.5%;display:flex;align-items:center;justify-content:center}
 .bd-sign{flex-direction:column;gap:.8cqw}.bd-sign b{color:#f3c57c;font-size:6.6cqw;font-weight:400;line-height:1.1}.bd-sign i{display:block;font-style:normal;color:#f6ead6;font-size:3.2cqw;font-weight:400}
@@ -947,7 +947,7 @@ html[data-mode="dark"] .rj-hero .tx .hj-sign{background:#5a3412}
   <select class="theme-select" id="themeSelect" onchange="setTheme(this.value)" aria-label="اختيار الثيم">
     <option value="green">أخضر</option><option value="rose">وردي</option><option value="blue">أزرق</option><option value="purple">بنفسجي</option><option value="beige">بيج</option>
   </select>
-  <button class="appearance-btn rj-seed" id="sdBtn" type="button" onclick="sdOpen()" aria-label="بستاني"><img src="files/rajab/sprout.webp" alt="" class="sd-img"></button>
+  <button class="appearance-btn rj-seed" id="sdBtn" type="button" onclick="sdOpen()" aria-label="بستاني"><img src="files/rajab/sprout.webp" alt="" class="sd-img"><b id="sdPill">0</b></button>
   <button class="appearance-btn rj-med" type="button" onclick="bdOpen()" aria-label="أوسمتي"><img src="files/medals/medal-0.webp" alt="" class="med-img"><b id="bdPill">0</b></button>
   <button class="appearance-btn rj-bell" id="rjBtn" type="button" onclick="bellTap()" aria-label="الإشعارات: مش مفعّلة"><img src="files/icons/bell-off.webp" alt="" class="bell-img"></button>
 </div>
@@ -1782,6 +1782,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;
   if(document.getElementById('istPage').classList.contains('show')){istClose();}});
 (function(){const t=document.getElementById('toast');if(t){t.setAttribute('role','status');t.setAttribute('aria-live','polite');}})();
 function rjInit(){
+  sdPaint();
   const t=rjToday(),day=864e5;
   rjNow=t<RJ.shaban?0:(t<RJ.ramadan?1:2);
   [1,2,3].forEach(k=>{
@@ -2000,10 +2001,12 @@ function bdInfo(id){const c=chAll().find(x=>x.id===id);if(!c)return;document.get
 // ===== البذور: بذرة لكل يوم بتبعت فيه البنت قبل ما يخلص اليوم =====
 function sdKey(){return rjKeyDay(rjToday());}
 function sdList(){const a=rjGet('rj_seeds',[]);return Array.isArray(a)?a:[];}
+function sdPaint(){const n=Math.min(30,new Set(sdList()).size),p=document.getElementById('sdPill');if(p){p.textContent=n;p.parentElement.setAttribute('aria-label','بستاني: '+n+' بذرة');}}
 function sdAward(name){const day=sdKey(),a=[...new Set(sdList())];
+  sdPaint();
   if(a.includes(day)){showToast('أخذتِ بذرة اليوم ✓');return;}
   if(a.length>=30){showToast('اكتمل بستانك 🌱');return;}
-  a.push(day);rjSet('rj_seeds',a);try{rpc('demo_seed_add',{p_girl:name,p_day:day}).catch(()=>{});}catch(e){}
+  a.push(day);rjSet('rj_seeds',a);sdPaint();try{rpc('demo_seed_add',{p_girl:name,p_day:day}).catch(()=>{});}catch(e){}
   sdFly(()=>{const b=document.getElementById('sdBtn');
     b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse');
     try{navigator.vibrate&&navigator.vibrate(15);}catch(e){}
@@ -2027,6 +2030,7 @@ function sdHijri(k){
   try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long'}).format(d);}catch(e){return k.slice(5);}
 }
 function sdRender(){
+  sdPaint();
   const today=sdKey(),g=document.getElementById('sdGarden');
   const a=sdPreviewCount?Array.from({length:sdPreviewCount},(_,i)=>{const d=new Date(RJ.rajab);d.setDate(d.getDate()+i);return rjKeyDay(d);}):[...new Set(sdList())].filter(k=>typeof k==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(k)).sort().slice(0,30);
   const n=a.length,active=sdPreviewCount?a[n-1]:today;
@@ -2135,6 +2139,8 @@ document.addEventListener('input',function(e){
   if(nv!==v){el.value=nv;}
 },true);
 
+window.addEventListener("pageshow",sdPaint);
+window.addEventListener("storage",e=>{if(e.key==="rj_seeds")sdPaint();});
 if(sdPreviewCount){document.getElementById('bootMsg')?.remove();loadAppearance();sdOpen();}else boot();
 
 </script>
