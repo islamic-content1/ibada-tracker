@@ -3,7 +3,7 @@
   
 <head>
 <meta charset="UTF-8">
-<meta name="demo-revision" content="2026-12-08-girls-1">
+<meta name="demo-revision" content="2026-12-08-girls-2">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -889,7 +889,12 @@ html[data-mode="dark"] .sd-sum{color:#cfdcea}
 .sd-plot{display:flex;flex-direction:column;align-items:center;gap:3px}
 .sd-hole{position:relative;width:100%;aspect-ratio:1/1;display:flex;align-items:flex-end;justify-content:center}
 .sd-hole img{display:block;width:64%;height:64%;object-fit:contain;align-self:center}.sd-plot.new img{transform-origin:50% 100%}
+.sd-plot.past img{opacity:.72;filter:brightness(1.12) saturate(.72)}
 .sd-plot.new img{animation:sdWiggle 1.6s ease-in-out 3}
+.sd-plot small{direction:rtl;line-height:1.4}
+.sd-sum{font-size:15px;margin:4px 16px 10px}
+.sd-sum b{color:#536c19;font-size:18px}
+html[data-mode="dark"] .sd-sum b{color:#d0df9d}
 @keyframes sdWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
 .sd-plot small{font-size:11px;font-weight:700;color:#3f5a70;white-space:nowrap}
 html[data-mode="dark"] .sd-plot small{color:#cfdcea}
@@ -1064,6 +1069,7 @@ html[data-mode="dark"] .rj-hero .tx .hj-sign{background:#5a3412}
     <button type="button" class="ip-back bd-back" onclick="sdClose()">رجوع ←</button>
     <div class="sd-sign"><b>بستاني</b><i>بذرة لكل يوم</i></div>
   </div>
+  <p class="sd-sum" id="sdSum" aria-live="polite"></p>
   <div class="sd-garden" id="sdGarden" role="list" aria-label="بذور رجب"></div>
 </div>
 <div class="sd-fx" id="sdFx" aria-hidden="true"></div>
@@ -2008,9 +2014,18 @@ function sdLeaves(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)ret
     l.style.setProperty('--dx',((Math.random()-.5)*120)+'px');l.style.setProperty('--rot',((Math.random()-.5)*720)+'deg');fx.appendChild(l);setTimeout(()=>l.remove(),5200);}}
 // Read-only garden preview, never writes seeds to storage or server.
 const sdPreviewCount=(()=>{const n=new URLSearchParams(location.search).get('gardenPreview');return ['10','20','30'].includes(n)?Number(n):0;})();
+function sdHijri(k){
+  const d=new Date(k+'T12:00:00');
+  try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long'}).format(d);}catch(e){return k.slice(5);}
+}
 function sdRender(){
-  const a=[...new Set(sdList())].sort().slice(0,30),g=document.getElementById('sdGarden'),n=sdPreviewCount||a.length;
-  g.innerHTML=n?Array.from({length:n},(_,i)=>'<div class="sd-plot'+(i===n-1?' new':'')+'" role="listitem" aria-label="بذرة"><div class="sd-hole"><img src="files/rajab/seed.webp" alt=""></div></div>').join(''):'<p class="sd-empty">لسا ما زرعتِ ولا بذرة.<br>عبّي برنامجك وابعتيه قبل ما يخلص اليوم، وبتنزرع أول بذرة هون.</p>';
+  const today=sdKey(),g=document.getElementById('sdGarden');
+  const a=sdPreviewCount?Array.from({length:sdPreviewCount},(_,i)=>{const d=new Date(RJ.rajab);d.setDate(d.getDate()+i);return rjKeyDay(d);}):[...new Set(sdList())].filter(k=>typeof k==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(k)).sort().slice(0,30);
+  const n=a.length,active=sdPreviewCount?a[n-1]:today;
+  document.getElementById('sdSum').innerHTML='جمعتِ <b>'+n+'</b> من <b>30</b> بذرة';
+  g.innerHTML=n?a.map(k=>{const isToday=k===active,date=sdHijri(k);
+    return '<div class="sd-plot '+(isToday?'new':'past')+'" role="listitem"><div class="sd-hole"><img src="files/rajab/seed.webp" alt="'+(isToday?'بذرة اليوم':'بذرة سابقة')+'"></div><small>'+date+'</small></div>';
+  }).join(''):'<p class="sd-empty">لسا ما زرعتِ ولا بذرة.<br>عبّي برنامجك وابعتيه قبل ما يخلص اليوم، وبتنزرع أول بذرة هون.</p>';
 }
 function sdOpen(){sdRender();const pg=document.getElementById('sdPage');pg.classList.add('show');pg.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';if(!history.state?.sd){try{history.pushState({sd:1},'');}catch(e){}}if(sdPreviewCount)setTimeout(sdLeaves,350);}
 function sdHide(){const pg=document.getElementById('sdPage');pg.classList.remove('show');pg.setAttribute('aria-hidden','true');document.body.style.overflow='';}
