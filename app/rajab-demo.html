@@ -3,7 +3,7 @@
   
 <head>
 <meta charset="UTF-8">
-<meta name="demo-revision" content="2026-12-08-girls-6">
+<meta name="demo-revision" content="2026-12-08-girls-7">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -2080,12 +2080,16 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(document.g
 let chSrvBusy=false;
 // جواب البنت ع تحدّي من الآنسة بينبعت للسيرفر عشان يبين بصفحة الآنسة
 let chSyncBusy=false;
-async function chSync(){if(chSyncBusy)return;chSyncBusy=true;try{
-  const a=chAll(),nm=myName();if(!nm){chSyncBusy=false;return;}
-  for(const c of a.filter(x=>x.id>=1e6&&x.sync===0&&x.st)){
-    try{await rpc('demo_ch_answer',{p_ch:c.id-1e6,p_girl:nm,p_done:c.st==='done'});c.sync=1;}catch(e){if(String(e.message).includes('no challenge'))c.sync=1;}
+let chSyncAgain=false;
+async function chSync(){if(chSyncBusy){chSyncAgain=true;return;}chSyncBusy=true;try{
+  const nm=myName();if(!nm)return;
+  // كل رد بنبعته لحاله، وبعد ما ينبعت بنعلّم عليه بالنسخة الجديدة من الجهاز (عشان ما نمسح رد انضاف بالنص)
+  const todo=chAll().filter(x=>x.id>=1e6&&x.sync===0&&x.st).map(x=>({id:x.id,st:x.st}));
+  for(const c of todo){
+    let ok=false;try{await rpc('demo_ch_answer',{p_ch:c.id-1e6,p_girl:nm,p_done:c.st==='done'});ok=true;}catch(e){if(String(e.message).includes('no challenge'))ok=true;}
+    if(ok){const f=chAll(),x=f.find(y=>y.id===c.id);if(x&&x.st===c.st){x.sync=1;rjSet('rj_ch',f);}}
   }
-  rjSet('rj_ch',a);}catch(e){}chSyncBusy=false;}
+}catch(e){}finally{chSyncBusy=false;if(chSyncAgain){chSyncAgain=false;setTimeout(chSync,50);}}}
 async function chServer(){chSync();if(chSrvBusy)return;chSrvBusy=true;try{const rows=await rpc('demo_ch_list',{});if(Array.isArray(rows)&&rows.length){
   const a=chAll();let added=0;rows.forEach(r=>{const id=1e6+Number(r.id);if(!a.some(c=>c.id===id)){a.unshift({id,day:r.day,t:r.t,st:'',n:r.n||1});added++;}});
   if(added){rjSet('rj_ch',a);chRender();try{bdRender();}catch(e){}showToast(added===1?'وصلك تحدّي جديد من الآنسة 🏅':'وصلك '+added+' تحدّيات جديدة من الآنسة 🏅');
