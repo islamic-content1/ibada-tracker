@@ -902,6 +902,34 @@ html[data-mode="dark"] .sd-empty{color:#cfdcea}
 .rj-hero .tx img.qt{width:74%!important;left:13%!important;top:9.6cqw!important}
 .rj-hero .tx .hj-sign{position:absolute;left:50%;transform:translateX(-50%);top:22.4cqw;padding:.35cqw 2.2cqw .45cqw;border-radius:999px;background:#6b3f17;color:#fff3dc;font-size:2.8cqw;font-weight:800;white-space:nowrap;line-height:1.35;box-shadow:0 .2cqw .5cqw rgba(60,30,5,.3)}
 html[data-mode="dark"] .rj-hero .tx .hj-sign{background:#5a3412}
+
+/* Garden scene: artwork and pots are independent, responsive layers. */
+.sd-page{overflow:auto;overscroll-behavior:contain;background:#bce0fd;align-items:center}
+html[data-mode="dark"] .sd-page{background:#00081d}
+.sd-scene{position:relative;width:100%;max-width:560px;flex:none;aspect-ratio:1882/3344;container-type:inline-size;background:url(files/rajab/medals-bg-day.webp) center top/100% 100% no-repeat}
+html[data-mode="dark"] .sd-scene{background-image:url(files/rajab/medals-bg-night.webp)}
+.sd-page.sd-art .sd-scene{background-image:url(files/rajab/garden-day-realesrgan.webp)}
+html[data-mode="dark"] .sd-page.sd-art .sd-scene{background-image:url(files/rajab/garden-night-realesrgan.webp)}
+.sd-top{position:absolute;inset:0 0 auto;width:100%;max-width:none;aspect-ratio:auto;height:31%;container-type:inline-size}
+.sd-sign{left:28%;width:44%;top:48.5%;height:32%;gap:1cqw}
+.sd-sign b{font-size:6.2cqw}
+.sd-sign i{font-size:3.2cqw}
+.sd-sum{position:absolute;top:30%;left:0;right:0;margin:0;text-shadow:0 1px 3px rgba(255,255,255,.6);font-size:4cqw;color:#3c5631}
+html[data-mode="dark"] .sd-sum{color:#f5e9c9;text-shadow:0 1px 3px #07172e}
+.sd-garden{position:absolute;inset:36% 4% 3%;display:grid;grid-template-columns:repeat(5,1fr);align-content:start;gap:2cqw;padding:0;width:auto;max-width:none;overflow:visible;mask-image:none;-webkit-mask-image:none}
+.sd-plot{position:relative;display:block;aspect-ratio:1;min-width:0}
+.sd-hole{position:absolute;inset:0;display:block;aspect-ratio:1}
+.sd-hole::before{display:none}
+.sd-pot{position:absolute!important;inset:0;width:100%;height:100%!important;object-fit:contain}
+.sd-hole .sd-s{position:absolute;left:39%;top:19%;width:22%;height:auto;margin:0;transform:rotate(-18deg)}
+.sd-pot-fallback{position:absolute;left:13%;top:24%;width:74%;height:60%;border-radius:12% 12% 33% 33%;background:linear-gradient(100deg,#b56b39,#e4a06a 48%,#ba7748);box-shadow:inset 0 2px 2px #ffd1a3}
+.sd-pot-fallback:before{content:"";position:absolute;left:-3%;top:-14%;width:106%;height:32%;border-radius:50%;background:#805237;border:2px solid #e4a06a}
+.sd-page.sd-art .sd-garden{inset:0;display:block;pointer-events:none}
+.sd-page.sd-art .sd-plot{position:absolute;left:var(--dx);top:var(--dy);width:var(--sz);transform:translate(-50%,-70%);filter:drop-shadow(0 1px 1px rgba(40,30,18,.22))}
+html[data-mode="dark"] .sd-page.sd-art .sd-plot{left:var(--nx);top:var(--ny);filter:brightness(.8) drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.sd-page.sd-art .sd-sign{top:48.5%}
+.sd-page.sd-art .sd-sum{top:29%}
+.sd-plot.new .sd-s{animation:none}
 </style>
 </head>
 <body>
@@ -1061,12 +1089,14 @@ html[data-mode="dark"] .rj-hero .tx .hj-sign{background:#5a3412}
   <div class="bd-shelf" id="bdShelf"></div>
 </div>
 <div id="sdPage" class="sd-page" aria-hidden="true">
-  <div class="sd-top">
-    <button type="button" class="ip-back bd-back" onclick="sdClose()">رجوع ←</button>
-    <div class="sd-sign"><b>بستاني</b><i>بذرة لكل يوم</i></div>
+  <div class="sd-scene">
+    <div class="sd-top">
+      <button type="button" class="ip-back bd-back" onclick="sdClose()">رجوع ←</button>
+      <div class="sd-sign"><b>بستاني</b><i>رجب شهر البذر</i></div>
+    </div>
+    <p class="sd-sum" id="sdSum" aria-live="polite"></p>
+    <div class="sd-garden" id="sdGarden" role="list" aria-label="بذور رجب"></div>
   </div>
-  <p class="sd-sum" id="sdSum"></p>
-  <div class="sd-garden" id="sdGarden"></div>
 </div>
 <div class="sd-fx" id="sdFx" aria-hidden="true"></div>
 <div id="bdCele" class="ia-ov" onclick="if(event.target===this)this.classList.remove('show')"><div class="ia-box bd-cele">
@@ -1990,6 +2020,7 @@ function sdKey(){return rjKeyDay(rjToday());}
 function sdList(){const a=rjGet('rj_seeds',[]);return Array.isArray(a)?a:[];}
 function sdPaint(){const el=document.getElementById('sdPill');if(el)el.textContent=sdList().length;}
 function sdAward(name){const day=sdKey(),a=sdList();
+  if(a.length>=30){showToast('اكتمل بستانك 🌱');return;}
   if(a.includes(day)){showToast('أخذتِ بذرة اليوم ✓');return;}
   a.push(day);rjSet('rj_seeds',a);try{rpc('demo_seed_add',{p_girl:name,p_day:day}).catch(()=>{});}catch(e){}
   sdFly(()=>{sdPaint();const b=document.getElementById('sdBtn'),p=document.getElementById('sdPill');
@@ -2008,12 +2039,23 @@ function sdFly(done){const from=document.getElementById('sendBtn').getBoundingCl
 function sdLeaves(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const fx=document.getElementById('sdFx');
   for(let i=0;i<14;i++){const l=document.createElement('i');l.className='sd-leaf';l.style.left=(Math.random()*100)+'vw';l.style.animationDuration=(2.4+Math.random()*1.8)+'s';l.style.animationDelay=(Math.random()*.6)+'s';
     l.style.setProperty('--dx',((Math.random()-.5)*120)+'px');l.style.setProperty('--rot',((Math.random()-.5)*720)+'deg');fx.appendChild(l);setTimeout(()=>l.remove(),5200);}}
-function sdRender(){const a=sdList().slice().sort(),g=document.getElementById('sdGarden'),n=a.length;
-  document.getElementById('sdSum').textContent=n?('زرعتِ '+(n===1?'بذرة واحدة':n===2?'بذرتين':n+' '+(n<=10?'بذور':'بذرة'))):'';
-  if(!n){g.innerHTML='<p class="sd-empty">لسا ما زرعتِ ولا بذرة.<br>عبّي برنامجك وابعتيه قبل ما يخلص اليوم، وبتنزرع أول بذرة هون.</p>';return;}
-  const fmt=k=>{const d=new Date(k+'T00:00:00');try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'short'}).format(d);}catch(e){return k.slice(5);}};
-  g.innerHTML=a.map((k,i)=>'<div class="sd-plot'+(i===n-1?' new':'')+'"><div class="sd-hole"><img src="files/rajab/'+(k===sdKey()?'seed':'sprout')+'.webp" class="'+(k===sdKey()?'sd-s':'sd-p')+'" alt=""></div><small>'+fmt(k)+'</small></div>').join('');}
-function sdOpen(){sdRender();const pg=document.getElementById('sdPage');pg.classList.add('show');pg.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';try{history.pushState({sd:1},'');}catch(e){}}
+const SD_DAY=[[220,300],[170,307],[118,321],[92,335],[143,343],[198,353],[253,364],[306,378],[329,391],[283,406],[229,421],[174,435],[119,450],[70,466],[90,487],[144,504],[199,518],[254,532],[309,548],[365,568],[365,598],[318,621],[265,640],[211,650],[158,664],[103,683],[56,711],[110,735],[168,748],[228,758]],SD_NIGHT=[[220,290],[170,299],[120,307],[90,319],[144,334],[198,344],[253,355],[306,368],[330,383],[280,397],[224,407],[168,418],[112,429],[76,444],[110,459],[165,475],[220,489],[275,503],[330,520],[365,540],[333,562],[275,577],[218,587],[160,603],[105,622],[62,642],[109,666],[168,690],[235,715],[298,746]];
+let sdArtReady=false,sdArtCheck=null;
+function sdLoadArt(){
+  if(!sdArtCheck)sdArtCheck=Promise.all(['garden-day-realesrgan.webp','garden-night-realesrgan.webp','pot-empty-realesrgan.webp'].map(f=>new Promise(resolve=>{const i=new Image();i.onload=()=>resolve(true);i.onerror=()=>resolve(false);i.src='files/rajab/'+f;}))).then(ok=>{sdArtReady=ok.every(Boolean);document.getElementById('sdPage').classList.toggle('sd-art',sdArtReady);if(document.getElementById('sdPage').classList.contains('show'))sdRender();if(!sdArtReady)sdArtCheck=null;});
+}
+function sdRender(){
+  const a=[...new Set(sdList())].sort().slice(0,30),g=document.getElementById('sdGarden'),n=a.length;
+  document.getElementById('sdSum').textContent=n?('زرعتِ '+(n===1?'بذرة واحدة':n===2?'بذرتين':n+' '+(n<=10?'بذور':'بذرة'))+' من 30'):'0 من 30 بذرة';
+  g.innerHTML=Array.from({length:30},(_,i)=>{
+    const k=a[i],d=SD_DAY[i],nt=SD_NIGHT[i],sz=8+i*.115;
+    const st='--dx:'+d[0]/4.4+'%;--dy:'+d[1]/7.8+'%;--nx:'+nt[0]/4.4+'%;--ny:'+nt[1]/7.8+'%;--sz:'+sz+'%';
+    const pot=sdArtReady?'<img class="sd-pot" src="files/rajab/pot-empty-realesrgan.webp" alt="">':'<span class="sd-pot-fallback" aria-hidden="true"></span>';
+    const seed=k?'<img class="sd-s" src="files/rajab/seed.webp" alt="">':'';
+    return '<div class="sd-plot" role="listitem" aria-label="'+(k?'بذرة مزروعة':'أصيص فارغ')+'" style="'+st+'"><div class="sd-hole">'+pot+seed+'</div></div>';
+  }).join('');
+}
+function sdOpen(){sdRender();const pg=document.getElementById('sdPage');pg.classList.add('show');pg.setAttribute('aria-hidden','false');pg.scrollTop=0;document.body.style.overflow='hidden';sdLoadArt();try{history.pushState({sd:1},'');}catch(e){}}
 function sdHide(){const pg=document.getElementById('sdPage');pg.classList.remove('show');pg.setAttribute('aria-hidden','true');document.body.style.overflow='';}
 function sdClose(){if(history.state&&history.state.sd)history.back();else sdHide();}
 window.addEventListener('popstate',()=>{if(document.getElementById('sdPage').classList.contains('show'))sdHide();});
