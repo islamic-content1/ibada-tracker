@@ -464,7 +464,16 @@ html[data-mode="dark"] .rj-ist{background:var(--soft)}
 .rj-ban .bg{position:absolute;left:5%;bottom:1.5%;width:30%;text-align:center;color:#fff;font-weight:700;font-size:4.6cqw;text-shadow:0 1px 2px rgba(0,0,0,.4)}
 .rj-ban .bc{position:absolute;left:31%;top:56%;transform:translateX(-50%);background:rgba(255,255,255,.88);color:var(--primary);border-radius:999px;padding:.6cqw 2.6cqw;font-size:3.6cqw;font-weight:700;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.08)}
 .rj-ban .bc{left:auto;right:44%;top:52%;transform:none}
-.rj-bell .bell-img{width:26px;height:26px;display:block;margin:auto}
+.rj-bell .bell-img{width:26px;height:26px;display:block;margin:auto;transition:filter .25s,opacity .25s}
+/* حالات الجرس: مش مفعّل (خط) · مفعّل · مكتوم (z) */
+.rj-bell{position:relative}
+.rj-bell.b-off .bell-img{filter:grayscale(1);opacity:.5}
+.rj-bell.b-off::after{content:"";position:absolute;left:50%;top:50%;width:30px;height:2.5px;border-radius:2px;background:#8a7a64;transform:translate(-50%,-50%) rotate(-45deg);box-shadow:0 0 0 1.5px var(--sf,#fff)}
+.rj-bell.b-mute .bell-img{filter:grayscale(.6);opacity:.6}
+.rj-bell.b-mute::after{content:"z";position:absolute;top:3px;right:6px;font-size:12px;font-weight:800;color:#7a6a52;line-height:1}
+.rj-bell.b-ring .bell-img{animation:bellRing .7s cubic-bezier(.36,.07,.19,.97)}
+@keyframes bellRing{0%,100%{transform:rotate(0)}20%{transform:rotate(16deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}}
+@media (prefers-reduced-motion:reduce){.rj-bell.b-ring .bell-img{animation:none}}
 /* الهيدر: السما واللوحة */
 .hdr{padding:0!important;overflow:hidden;border-color:#a9d3ea!important;background:#bde9fb!important}
 /* لمبة الوضع الليلي: تنسحب لتحت وتتمرجح */
@@ -899,7 +908,7 @@ html[data-mode="dark"] .hj-th{color:#c8d99a}
     <option value="green">أخضر</option><option value="rose">وردي</option><option value="blue">أزرق</option><option value="purple">بنفسجي</option><option value="beige">بيج</option>
   </select>
   <button class="appearance-btn rj-med" type="button" onclick="bdOpen()" aria-label="أوسمتي"><img src="files/medals/medal-0.webp" alt="" class="med-img"><b id="bdPill">0</b></button>
-  <button class="appearance-btn rj-bell" id="rjBtn" type="button" onclick="rjNotifDemo()" aria-label="تذكير يومي"><img src="files/icons/bell.png" alt="" class="bell-img"></button>
+  <button class="appearance-btn rj-bell" id="rjBtn" type="button" onclick="bellTap()" aria-label="الإشعارات: مش مفعّلة"><img src="files/icons/bell.png" alt="" class="bell-img"></button>
 </div>
 <div class="how-box" id="goalsBox">
   <div class="how-hdr" onclick="toggleGoals()"><span>🎯 حددي كميتك من هذه العبادات</span><span id="goalsArr">▼</span></div>
@@ -1951,7 +1960,7 @@ async function chServer(){chSync();if(chSrvBusy)return;chSrvBusy=true;try{const 
   if(added){rjSet('rj_ch',a);chRender();try{bdRender();}catch(e){}showToast(added===1?'وصلك تحدّي جديد من الآنسة 🏅':'وصلك '+added+' تحدّيات جديدة من الآنسة 🏅');
     const b=document.getElementById('chBox');if(b&&b.firstElementChild)b.firstElementChild.scrollIntoView({behavior:'smooth',block:'center'});}}}catch(e){}chSrvBusy=false;}
 // إذا الجرس مفعّل من قبل، بنحفظ الاشتراك عشان يوصله إشعار التحدّي
-(async function(){try{if(!('serviceWorker' in navigator))return;const reg=await navigator.serviceWorker.getRegistration('rajab-demo.html');if(!reg)return;const sub=await reg.pushManager.getSubscription();if(sub)rpc('demo_sub_save',{p_sub:sub.toJSON()}).catch(()=>{});}catch(e){}})();
+(async function(){try{if(!('serviceWorker' in navigator))return;const reg=await navigator.serviceWorker.getRegistration('rajab-demo.html');if(!reg)return;const sub=await reg.pushManager.getSubscription();if(sub&&rjGet('rj_bell','off')!=='mute'){rpc('demo_sub_save',{p_sub:sub.toJSON()}).catch(()=>{});if(rjGet('rj_bell','off')==='off'&&Notification.permission==='granted'){rjSet('rj_bell','on');bellPaint();}}else if(!sub&&rjGet('rj_bell','off')==='on'){rjSet('rj_bell','off');bellPaint();}}catch(e){}})();
 setInterval(()=>{if(!document.hidden)chServer();},30000);
 function chInbox(){chServer();let ib=[];try{ib=JSON.parse(localStorage.getItem('rjdemo_inbox')||'[]');}catch(e){}if(!ib.length)return;
   const a=chAll();let added=0;ib.forEach(x=>{if(!a.some(c=>c.id===x.id)){a.unshift({id:x.id,day:x.day,t:x.t,st:'',n:x.n||1});added++;}});
@@ -1971,6 +1980,28 @@ function iosGuideClose(){const g=document.getElementById('iosGuide');g.hidden=tr
 const RJ_VAPID='BGYT-aQUcMg6gegltsdm-m-vPoaQwdIgFDyKhTDAIX-mdIxap2eGZ7kfw9pfTeTNxem1uR9DasFcJMkvFUE7Wj8';
 function rjMock(){const el=document.getElementById('rjNotif');el.classList.add('show');setTimeout(()=>el.classList.remove('show'),4000);}
 function rjKey(b){const p='='.repeat((4-b.length%4)%4),r=atob((b+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0));}
+// ===== جرس الإشعارات: off → on → mute → on =====
+function bellState(){return rjGet('rj_bell','off');}
+function bellPaint(){const b=document.getElementById('rjBtn');if(!b)return;let st=bellState();
+  if('Notification' in window&&Notification.permission==='denied')st='off';
+  b.classList.toggle('b-off',st==='off');b.classList.toggle('b-mute',st==='mute');
+  b.setAttribute('aria-label',st==='on'?'الإشعارات مفعّلة — اكبسي لكتمها':st==='mute'?'الإشعارات مكتومة — اكبسي لتفعيلها':'الإشعارات مش مفعّلة — اكبسي لتفعيلها');}
+async function bellSub(){const reg=await navigator.serviceWorker.register('rajab-sw.js',{scope:'rajab-demo.html'});
+  if(!reg.active)await new Promise(r=>{const w=reg.installing||reg.waiting;if(!w)return r();w.addEventListener('statechange',()=>{if(w.state==='activated')r();});});
+  let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:rjKey(RJ_VAPID)});
+  await rpc('demo_sub_save',{p_sub:sub.toJSON()}).catch(()=>{});return sub;}
+async function bellTap(){const b=document.getElementById('rjBtn');const st=bellState();
+  if(st==='off'){
+    if('Notification' in window&&Notification.permission==='denied'){showToast('الإشعارات مسكّرة من إعدادات الجوال — فعّليها من الإعدادات وارجعي');return;}
+    return rjNotifDemo();}
+  b.disabled=true;
+  try{
+    if(st==='on'){const reg=await navigator.serviceWorker.getRegistration('rajab-demo.html');const sub=reg&&await reg.pushManager.getSubscription();if(sub)await sub.unsubscribe();
+      rjSet('rj_bell','mute');showToast('الإشعارات مكتومة');}
+    else{await bellSub();rjSet('rj_bell','on');showToast('رجعت الإشعارات ✓');b.classList.remove('b-ring');void b.offsetWidth;b.classList.add('b-ring');}
+  }catch(e){showToast('ما زبطت — جرّبي كمان مرة');}
+  finally{b.disabled=false;bellPaint();}}
+document.addEventListener('DOMContentLoaded',bellPaint);
 async function rjNotifDemo(){
   const iOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   const inst=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -1982,7 +2013,7 @@ async function rjNotifDemo(){
   const btn=document.getElementById('rjBtn');btn.disabled=true;btn.style.opacity='.5';
   try{
     const perm=await Notification.requestPermission();
-    if(perm!=='granted'){showToast('لازم توافقي ع الإشعارات');return;}
+    if(perm!=='granted'){showToast('لازم توافقي ع الإشعارات');bellPaint();return;}
     const reg=await navigator.serviceWorker.register('rajab-sw.js',{scope:'rajab-demo.html'});
     if(!reg.active)await new Promise(r=>{const w=reg.installing||reg.waiting;if(!w)return r();w.addEventListener('statechange',()=>{if(w.state==='activated')r();});});
     let sub=await reg.pushManager.getSubscription();
@@ -1991,7 +2022,8 @@ async function rjNotifDemo(){
     const r=await fetch(SB_URL+'/functions/v1/push-demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sub:sub.toJSON(),delay:10})});
     const j=await r.json();
     if(!j.ok)throw new Error(j.error||'failed');
-    showToast('سكّري البرنامج الآن 🔔 بعد ١٠ ثواني بيوصلك الإشعار');
+    rjSet('rj_bell','on');bellPaint();btn.classList.remove('b-ring');void btn.offsetWidth;btn.classList.add('b-ring');
+    showToast('تم تفعيل الإشعارات ✓ — بعد ١٠ ثواني بيوصلك إشعار تجربة');
   }catch(e){console.error(e);showToast('ما زبط الإشعار — هاد شكله');rjMock();}
   finally{btn.disabled=false;btn.style.opacity='';}
 }
