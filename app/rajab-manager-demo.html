@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="demo-revision" content="2026-12-08-3">
+<meta name="demo-revision" content="2026-12-08-4">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>صفحة الآنسة — تجريبي</title>
 <script>
@@ -48,6 +48,7 @@ html[data-mode="dark"] .rjm-top{background-image:url(files/rajab/medals-hdr2-nig
 html[data-mode="dark"] .rjm-sign{left:31.8%;top:52.5%;width:39%;height:28%}html[data-mode="dark"] .rjm-sign b{font-size:7cqw}html[data-mode="dark"] .rjm-sign span{font-size:2.25cqw}
 .rjm-sign{position:absolute;left:27.5%;top:53.4%;width:44.5%;height:39.7%;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .rjm-sign b{color:#6b3f17;font-size:8.4cqw;font-weight:800;line-height:1}.rjm-sign span{color:#8a5a2e;font-size:3cqw;font-weight:700;margin-top:.4cqw}
+.rji-goal{display:block;margin-top:4px;font-size:12px;font-weight:700;color:var(--mu)}.rji-goal b{color:var(--primary)}html[data-mode="dark"] .rji-goal b{color:#c2d88f}.rji-sub{display:block;font-size:11px;color:var(--mu);margin-top:2px}
 .rjm-plain{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 14px 4px}.rjm-pt b{font-size:16px;font-weight:800;color:var(--tx)}
 .rjm-pv{display:flex;flex-direction:column;align-items:center;gap:4px}.rjm-pv b{font-size:30px;font-weight:800;color:var(--primary);line-height:1}.rjm-pv span{font-size:11.5px;font-weight:700;color:#4b5e1c;background:#eaf1d8;border-radius:999px;padding:3px 10px;white-space:nowrap}
 html[data-mode="dark"] .rjm-pv b{color:#c2d88f}html[data-mode="dark"] .rjm-pv span{background:rgba(156,184,92,.18);color:#dae6bf}
@@ -476,8 +477,8 @@ async function demoMgrGet(){
   return {config:cfg,group:{id:'demo',name:'مجموعة آ. تمارا'},rows};
 }
 // ===== أقسام رجب بصفحة الآنسة =====
-const RJM={goal:200000};
-const IST=DEMO_GIRLS.map(([n,dil],i)=>({n,tot:Math.round(dil*dil*9000/100)*100,today:rnd()<dil?[100,200,300,400][Math.floor(rnd()*4)]:0,week:Math.round(dil*2400/100)*100}));
+const RJM={goal:70000,daily:2500};
+const IST=DEMO_GIRLS.map(([n,dil],i)=>({n,tot:Math.round(dil*dil*52000/100)*100,today:rnd()<dil?[100,200,300,400][Math.floor(rnd()*4)]:0,week:Math.round(dil*2400/100)*100}));
 const MED_C=['#536c19','#24407a','#6b3d8f','#8b2d3a','#1f6f78','#a8662a'];
 let CHS=[{t:'صلّي الضحى اليوم',today:true,n:1},{t:'تصدّقي ولو بشي بسيط',n:2},{t:'برّي أهلك بعمل لطيف',n:1},{t:'صلاة على النبي ﷺ ١٠٠ مرة',n:1},{t:'ركعتين قيام',n:3},{t:'حفظ حديث جديد',n:2},{t:'دعاء لأخت بظهر الغيب',n:1}];
 CHS.forEach((c,ci)=>{c.ans={};DEMO_GIRLS.forEach(([n,dil])=>{const x=rnd();c.ans[n]=c.today?(x<dil*0.7?'done':x<dil*0.7+0.15?'miss':''):(x<dil?'done':'miss');});});
@@ -511,12 +512,13 @@ function fmtN(n){return Number(n).toLocaleString('en-US');}
 function plGirls(n){return n===0?'لسا ولا بنت':n===1?'بنت وحدة':n===2?'بنتين':(n<=10?n+' بنات':n+' بنت');}
 let istAll=false;
 function rjIstRender(){
-  const tot=IST.reduce((a,g)=>a+g.tot,0)+30000,pct=Math.min(100,Math.floor(tot/RJM.goal*100));
-  const list=IST.filter(g=>g.tot>0).sort((a,b)=>b.tot-a.tot),none=IST.filter(g=>!(g.tot>0)).map(g=>g.n),mx=Math.max(1,...list.map(g=>g.tot));
-  document.getElementById('rjIst').innerHTML='<div class="rjm-plain"><div class="rjm-pt"><b>رجب · شهر الاستغفار</b></div><div class="rjm-pv"><b>'+pct+'%</b><span>من هدف استغفار المجموعة</span></div></div>'
-   +'<div class="rjm-sum"><div class="rjm-bar"><i style="width:'+pct+'%"></i></div><div class="rjm-nums"><span><b>'+fmtN(tot)+'</b> من '+fmtN(RJM.goal)+'</span><span>'+plGirls(list.length)+' شاركن</span></div></div>'
-   +'<div class="rjm-list">'+(istAll?list:list.slice(0,5)).map((g,i)=>'<div class="rjm-row'+(i<3?' r'+(i+1):'')+'"><span class="rk">'+(i+1)+'</span><div class="nm"><b>'+esc(g.n)+'</b><div class="mini"><i style="width:'+Math.round(g.tot/mx*100)+'%"></i></div></div><div class="vl"><b>'+fmtN(g.tot)+'</b></div></div>').join('')+(list.length>5?'<button type="button" class="rjm-all" onclick="istAll=!istAll;rjIstRender()">'+(istAll?'إخفاء':'عرض الكل ('+list.length+')')+'</button>':'')+'</div>'
-   +(none.length?'<div class="rjm-none">لم يُضفن شيئاً بعد: <b>'+none.map(esc).join('، ')+'</b></div>':'');
+  // كل بنت إلها هدف شخصي ٧٠,٠٠٠
+  const list=IST.slice().sort((a,b)=>b.tot-a.tot);
+  const row=(g,i)=>{const p=Math.min(100,Math.floor(g.tot/RJM.goal*100)),left=Math.max(0,RJM.goal-g.tot);
+    return '<div class="rjm-row'+(i<3&&g.tot>0?' r'+(i+1):'')+'"><span class="rk">'+(i+1)+'</span><div class="nm"><b>'+esc(g.n)+'</b><div class="mini"><i style="width:'+p+'%"></i></div><small class="rji-sub">'+(left?'باقي '+fmtN(left):'وصلت الهدف ✓')+'</small></div><div class="vl"><b>'+p+'%</b><small>'+fmtN(g.tot)+'</small></div></div>';};
+  document.getElementById('rjIst').innerHTML='<div class="rjm-plain"><div class="rjm-pt"><b>رجب · شهر الاستغفار</b><small class="rji-goal">هدف كل بنت <b>70,000</b> · الورد اليومي المقترح <b>2,500</b></small></div></div>'
+   +'<div class="rjm-list">'+(istAll?list:list.slice(0,6)).map(row).join('')
+   +(list.length>6?'<button type="button" class="rjm-all" onclick="istAll=!istAll;rjIstRender()">'+(istAll?'إخفاء':'عرض الكل ('+list.length+')')+'</button>':'')+'</div>';
 }
 function medSVG(color,missed){const i=0;return '<img class="med'+(missed?' miss':'')+'" src="files/medals/medal-'+(missed?'missed':i)+'.webp" alt="" width="240" height="320" loading="lazy">';}
 let chOpen=-1,chN=1,chNew=false,chBoard=false,chDraft='';
