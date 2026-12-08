@@ -42,11 +42,12 @@ html[data-mode="dark"] .rjm-tabs .on{background:#5c7022;color:#fff}html[data-mod
 .rjc-m{position:relative}.rjc-m em{position:absolute;bottom:-2px;left:-6px;background:var(--primary);color:#fff;font-style:normal;font-size:10.5px;font-weight:700;border-radius:999px;padding:0 5px}
 .rjc-med{display:block;font-size:12px;color:#a8762a;font-weight:700;margin:-3px 0 6px}
 .rjm-card{background:var(--sf);border:1px solid var(--bd);border-radius:18px;overflow:hidden;box-shadow:0 2px 10px rgba(90,70,40,.06)}
-.rjm-top{position:relative;background:url(files/rajab/medals-hdr2-day.webp) center/100% 100% no-repeat;aspect-ratio:1264/720;container-type:inline-size}
+.rjm-top{position:relative;background:url(files/rajab/medals-hdr2-day.webp) 0 74%/100% auto no-repeat;aspect-ratio:1264/526;container-type:inline-size}
 html[data-mode="dark"] .rjm-top{background-image:url(files/rajab/medals-hdr2-night.webp)}
-html[data-mode="dark"] .rjm-sign{left:31.8%;top:56%;width:39%;height:22%}
-.rjm-sign{position:absolute;left:27.5%;top:59%;width:44.5%;height:29%;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.rjm-sign b{color:#6b3f17;font-size:6.4cqw;font-weight:400;line-height:1.1}.rjm-sign span{color:#8a5a2e;font-size:3.2cqw;font-weight:400}html[data-mode="dark"] .rjm-sign b{color:#5a3412}html[data-mode="dark"] .rjm-sign span{color:#7a4a26}
+html[data-mode="dark"] .rjm-sign{left:31.8%;top:52.5%;width:39%;height:28%}html[data-mode="dark"] .rjm-sign b{font-size:7cqw}html[data-mode="dark"] .rjm-sign span{font-size:2.25cqw}
+.rjm-sign{position:absolute;left:27.5%;top:53.4%;width:44.5%;height:39.7%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rjm-sign b{color:#6b3f17;font-size:8.4cqw;font-weight:800;line-height:1}.rjm-sign span{color:#8a5a2e;font-size:3cqw;font-weight:700;margin-top:.4cqw}
+.rjm-ttl{display:flex;justify-content:space-between;align-items:center;margin:12px 14px 2px;font-size:15px;font-weight:800;color:var(--tx)}html[data-mode="dark"] .rjm-sign b{color:#5a3412}html[data-mode="dark"] .rjm-sign span{color:#7a4a26}
 .rjm-pc{position:absolute;right:3%;top:5%;padding:1.2cqw 2.6cqw;border-radius:2.4cqw;background:rgba(255,255,255,.92);box-shadow:0 1px 4px rgba(60,40,10,.18);text-align:center;color:#5d4a2c}
 .rjm-pc b{display:block;font-size:8cqw;color:var(--primary);line-height:1}.rjm-pc span{font-size:3.6cqw;font-weight:700}
 html[data-mode="dark"] .rjm-pc{color:#e9dcc0;background:rgba(20,30,64,.85)}html[data-mode="dark"] .rjm-pc b{color:#c2d88f}
@@ -508,7 +509,7 @@ let istAll=false;
 function rjIstRender(){
   const tot=IST.reduce((a,g)=>a+g.tot,0)+30000,pct=Math.min(100,Math.floor(tot/RJM.goal*100));
   const list=IST.filter(g=>g.tot>0).sort((a,b)=>b.tot-a.tot),none=IST.filter(g=>!(g.tot>0)).map(g=>g.n),mx=Math.max(1,...list.map(g=>g.tot));
-  document.getElementById('rjIst').innerHTML='<div class="rjm-top"><div class="rjm-sign"><b>رجب</b><span>شهر الاستغفار</span></div><div class="rjm-pc"><b>'+pct+'%</b><span>من هدف استغفار المجموعة</span></div></div>'
+  document.getElementById('rjIst').innerHTML='<div class="rjm-top"><div class="rjm-sign"><b>'+pct+'%</b><span>من هدف استغفار المجموعة</span></div></div><div class="rjm-ttl"><span>رجب · شهر الاستغفار</span></div>'
    +'<div class="rjm-sum"><div class="rjm-bar"><i style="width:'+pct+'%"></i></div><div class="rjm-nums"><span><b>'+fmtN(tot)+'</b> من '+fmtN(RJM.goal)+'</span><span>'+plGirls(list.length)+' شاركن</span></div></div>'
    +'<div class="rjm-list">'+(istAll?list:list.slice(0,5)).map((g,i)=>'<div class="rjm-row'+(i<3?' r'+(i+1):'')+'"><span class="rk">'+(i+1)+'</span><div class="nm"><b>'+esc(g.n)+'</b><div class="mini"><i style="width:'+Math.round(g.tot/mx*100)+'%"></i></div></div><div class="vl"><b>'+fmtN(g.tot)+'</b></div></div>').join('')+(list.length>5?'<button type="button" class="rjm-all" onclick="istAll=!istAll;rjIstRender()">'+(istAll?'إخفاء':'عرض الكل ('+list.length+')')+'</button>':'')+'</div>'
    +(none.length?'<div class="rjm-none">لم يُضفن شيئاً بعد: <b>'+none.map(esc).join('، ')+'</b></div>':'');
@@ -546,13 +547,33 @@ async function rjChSend(){const i=document.getElementById('chInp'),t=i.value.tri
   }catch(e){if(sent){showToast('تم إرسال التحدّي ✓');return;}const ans={};DEMO_GIRLS.forEach(([g])=>ans[g]='');CHS.unshift({t,today:true,ans,n});rjChRender();showToast('ما وصل التحدّي — النت ضعيف، جرّبي كمان مرة');}}
 document.addEventListener("DOMContentLoaded",()=>{rjIstRender();rjChRender();rjSrvLoad();});
 </script>
+<style id="mhero">
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mh-hero{position:relative;width:100%;aspect-ratio:2/1;margin-bottom:.8rem;border-radius:18px;overflow:hidden;border:1px solid #cfe3f3;background:#cfe6f8 url(files/rajab/hdr2-day.webp) center/100% 100% no-repeat;container-type:inline-size}
+html[data-mode="dark"] .mh-hero{border-color:#1b2747;background:#0b1430 url(files/rajab/hdr2-night.webp) center/100% 100% no-repeat}
+.mh-ay{position:absolute;left:35cqw;top:15.5cqw;width:29.5cqw}
+.mh-qt{position:absolute;left:36.6cqw;top:22.6cqw;width:26.8cqw}
+.mh-hj{position:absolute;left:0;right:0;top:31.2cqw;text-align:center;font-size:3.1cqw;font-weight:800;color:#6b3f17;white-space:nowrap;text-shadow:0 0 .6cqw rgba(255,236,190,.7)}
+html[data-mode="dark"] .mh-hj{color:#5a3412;text-shadow:none}
+html[data-mode="dark"] .mh-qt{filter:brightness(0) invert(1) drop-shadow(0 .3cqw .5cqw rgba(60,30,5,.55))}
+html[data-mode="dark"] .mh-ay{filter:brightness(0) invert(1) sepia(.35) saturate(1.4) brightness(.98)}
+.mh-pill{position:absolute;bottom:2.6cqw;padding:1.3cqw 3.2cqw;border-radius:999px;background:rgba(255,255,255,.9);font-size:3.3cqw;font-weight:800;color:#5d4a2c;box-shadow:0 1px 4px rgba(60,40,10,.12);white-space:nowrap}
+.mh-t{right:2.6cqw;color:#5c7022;font-size:3.8cqw}.mh-cd{left:2.6cqw}
+html[data-mode="dark"] .mh-pill{background:rgba(20,30,64,.82);color:#e9dcc0}html[data-mode="dark"] .mh-t{color:#c8d99a}
+</style>
 </head>
 <body>
 <div id="authOv" class="auth-ov"><div class="auth-box">
   <h2>🌙 النتائج</h2>
   <div id="authMsg" class="auth-msg ok">جاري التحميل...</div>
 </div></div>
-<div class="hdr"><div class="bsm">بسم الله الرحمن الرحيم</div><h1>🌙 النتائج</h1></div>
+<div class="mh-hero"><h1 class="vh">النتائج</h1>
+  <img class="mh-ay" src="files/rajab/r2.webp" alt="فلا تظلموا فيهن أنفسكم"><img class="mh-qt" src="files/rajab/r1.webp" alt="عش رجباً ترى عجبا">
+  <div class="mh-hj" id="mhHj"></div>
+  <div class="mh-pill mh-t">النتائج</div><div class="mh-pill mh-cd" id="mhCd"></div>
+</div>
+<script>(function(){try{const t=new Date();t.setHours(0,0,0,0);const F=o=>new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',o).format(t);document.getElementById('mhHj').textContent=F({day:'numeric'})+' '+F({month:'long'});
+const n=Math.max(0,Math.round((new Date(2027,1,8)-t)/864e5));document.getElementById('mhCd').textContent=n===0?'🌙 رمضان مبارك':n===1?'باقي يوم واحد على رمضان':n===2?'باقي يومين على رمضان':'باقي '+n+' '+(n<=10?'أيام':'يوماً')+' على رمضان';}catch(e){}})();</script>
 <div class="how-box">
   <button class="how-hdr" onclick="togglePanel('managerHowBody',this)"><span>كيف تُحسب النقاط؟</span><span>▼</span></button>
   <div class="how-body" id="managerHowBody"></div>
