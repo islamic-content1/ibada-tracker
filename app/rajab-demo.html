@@ -3,7 +3,7 @@
   
 <head>
 <meta charset="UTF-8">
-<meta name="demo-revision" content="2026-12-08-girls-8">
+<meta name="demo-revision" content="2026-12-08-girls-9">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -1589,11 +1589,16 @@ async function sendToManager(){
     const today=rjToday(),start=RJ.rajab;
     const dayNo=Math.round((Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())-Date.UTC(start.getFullYear(),start.getMonth(),start.getDate()))/86400000)+1;
     const todayFilled=dayNo>=1&&dayNo<=DAYS&&today<RJ.shaban&&ROWS.some((r,ri)=>!r.hidden&&[1,2].includes(Number(state[sk(ri,dayNo)]||0)));
-    if(!filled){showToast('عبّي يوم من البرنامج أول، وبعدين ابعتي');return;}
+    const done=()=>{btn.textContent='☁️ إرسال نتائجي';btn.disabled=false;};
+    if(!filled){done();showToast('عبّي يوم من البرنامج أول، وبعدين ابعتي');return;}
+    // بالتجربة: النتائج بتروح لصفحة الآنسة التجريبية بس
+    try{await rpc('demo_result_save',{p_girl:name,p_payload:{state,editedPts,counter:counterVal,personalGoals}});}catch(e){done();showToast('ما انبعتت النتائج، تأكدي من النت');return;}
+    try{rpc('demo_ist_save',{p_girl:name,p_ist:istMine()}).catch(()=>{});}catch(e){}
+    done();
     // Before Rajab, allow one seed per actual date for the demo trial.
     if(today<start||todayFilled){sdAward(name);return;}
-    if(dayNo>=1&&dayNo<=DAYS&&today<RJ.shaban){showToast('عبّيتي أيام ثانية؛ بذرة اليوم بتكون بعد تعبئة يوم '+dayNo+' من رجب');return;}
-    showToast('انتهت فترة بذور رجب');return;
+    if(dayNo>=1&&dayNo<=DAYS&&today<RJ.shaban){showToast('انبعتت نتائجك ✓ — بذرة اليوم بتكون بعد تعبئة يوم '+dayNo+' من رجب');return;}
+    showToast('انبعتت نتائجك ✓');return;
     try{_ls.removeItem('ibada_fresh_start');}catch(e){}
 
     const bar=document.getElementById('statusBar');
@@ -1869,7 +1874,7 @@ function istQueue(n){const q=rjGet('rj_ist_q',[]);q.push({n:n,t:Date.now()});rjS
 let istFlushing=false;
 async function istFlush(){
   if(istFlushing||!navigator.onLine)return;const q=rjGet('rj_ist_q',[]);if(!q.length)return;istFlushing=true;
-  try{await new Promise(r=>setTimeout(r,300)); /* بالتجربة: ما في سيرفر، بنعتبره انبعت */ rjSet('rj_ist_q',[]);}catch(e){}
+  try{const nm=myName();if(nm)await rpc('demo_ist_save',{p_girl:nm,p_ist:istMine()});rjSet('rj_ist_q',[]);}catch(e){}finally{try{istRender();}catch(e){}}
   istFlushing=false;istRender();
 }
 window.addEventListener('online',()=>{istFlush().then(()=>showToast('رجع النت وانبعت الاستغفار ✓'));});

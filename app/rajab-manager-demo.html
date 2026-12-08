@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="demo-revision" content="2026-12-08-4">
+<meta name="demo-revision" content="2026-12-08-5">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>صفحة الآنسة — تجريبي</title>
 <script>
@@ -463,9 +463,24 @@ body{font-size:15px}
 // ===== بيانات وهمية للتجربة =====
 let _seed=7;function rnd(){_seed=(_seed*16807)%2147483647;return (_seed-1)/2147483646;}
 const DEMO_GIRLS=[['آلاء',.92],['مريم',.88],['نور الهدى',.85],['ليان',.8],['تسنيم',.76],['بتول',.72],['هبة',.68],['شهد',.62],['رغد',.58],['يارا',.5],['جنى',.42],['سلمى',.35],['رهف',.25],['ملك',.15]];
+// نفس تعديلات جدول رجب اللي بصفحة البنات التجريبية
+function rjPatchCfg(cfg){
+  cfg=JSON.parse(JSON.stringify(cfg));const R=cfg.ROWS||[];const find=n=>R.findIndex(r=>r&&r.ibada===n);
+  const hj=find('ركعتين حاجة');if(hj>=0)R[hj].ibadaHtml='ركعتين حاجة <b class="rj-yas">بسورة يس</b>';
+  const qy=find('ركعات القيام');if(qy>=0){R[qy].hidden=true;if(cfg.qiyamRow===qy)cfg.qiyamRow=-1;cfg.GOAL_ITEMS=(cfg.GOAL_ITEMS||[]).filter(g=>g.ri!==qy);cfg.VARIABLE_BONUS_ROWS=(cfg.VARIABLE_BONUS_ROWS||[]).filter(i=>i!==qy);}
+  const ts=find('ركعتين تسابيح');if(ts>=0){R[ts].bonus=true;R[ts].cat='بونص';}
+  const sb=find('سبحان الله وبحمده ٢٠٠');if(sb>=0){R[sb].ibada='تسبيح';R[sb].tasbih=true;R[sb].bonus=false;R[sb].cat='الذكر';}
+  cfg.IBADA_NOTES=Object.assign({},cfg.IBADA_NOTES||{});
+  cfg.IBADA_NOTES['تسبيح']='١٠٠ صباحاً و١٠٠ مساءً<br>أيام ١–١٠: سبحان الأحد الصمد<br>أيام ١١–٢٠: سبحان الله الرؤوف<br>أيام ٢١–٣٠: سبحان الحي القيوم';
+  cfg.IBADA_NOTES['ركعتين تسابيح']='تُصلّى وقت القيام';
+  cfg.IBADA_NOTES['قضاء فرض']='تُصلّى وقت القيام — لكل فرض علامتان. اضغطي على الرقم لتكتبي عدد الفروض';
+  R.push({cat:'بونص',ibada:'قضاء فرض',pts:2,bonus:true,perFard:true});
+  R.push({cat:'بونص',ibada:'صيام',pts:10,bonus:true});
+  cfg.ROWS=R;return cfg;
+}
 async function demoMgrGet(){
   const p=await realRpc('get_program',{p_code:'g1-c2b05'});
-  const cfg=(p&&p.config)||p;const rows=[];const filledDays=12;const now=Date.now();
+  const cfg=rjPatchCfg((p&&p.config)||p);const rows=[];const filledDays=12;const now=Date.now();
   DEMO_GIRLS.forEach(([name,dil],gi)=>{
     const state={__schemaVersion:2};
     const days=Math.max(2,Math.round(filledDays*(0.5+dil/2)));
@@ -474,6 +489,12 @@ async function demoMgrGet(){
       state[ri+'-'+d]=x<dil?1:(x<dil+0.15?2:0);});}
     rows.push({girl_name:name,grand:0,avg:'—',filled:days,day_totals:[],payload:{state,editedPts:{},counter:Math.floor(rnd()*4),personalGoals:{}},updated_at:new Date(now-gi*3600e3*(1+rnd()*20)).toISOString()});
   });
+  // البنات اللي بعتن من الصفحة التجريبية: بيطلعن مع الوهميات (وبيحلّن محل الوهمية إذا نفس الاسم)
+  try{const real=(await realRpc('demo_results_list',{}))||[];
+    real.forEach(x=>{
+      if(x.payload&&x.payload.state){const i=rows.findIndex(r=>r.girl_name===x.girl);const e={girl_name:x.girl,grand:0,avg:'—',filled:0,day_totals:[],payload:x.payload,updated_at:x.updated_at,isReal:true};if(i>=0)rows[i]=e;else rows.unshift(e);}
+      if(x.ist>0){const k=IST.find(g=>g.n===x.girl);if(k)k.tot=x.ist;else IST.push({n:x.girl,tot:x.ist,today:0,week:0});}
+    });try{rjIstRender();}catch(e){}}catch(e){}
   return {config:cfg,group:{id:'demo',name:'مجموعة آ. تمارا'},rows};
 }
 // ===== أقسام رجب بصفحة الآنسة =====
