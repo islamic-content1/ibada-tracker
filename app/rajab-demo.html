@@ -3,7 +3,7 @@
   
 <head>
 <meta charset="UTF-8">
-<meta name="demo-revision" content="2026-12-08-girls-10">
+<meta name="demo-revision" content="2026-12-08-girls-11">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -1314,7 +1314,7 @@ function confirmReset(){
 
 function getPts(ri,d){
   const key=ri+'_'+d;
-  if(ROWS[ri].perFard){const c=editedPts[key]!==undefined?Math.max(1,Math.min(20,Number(editedPts[key])||1)):1;return c*ROWS[ri].pts;}
+  if(ROWS[ri].perFard){return editedPts[key]!==undefined?Math.max(0,Math.min(40,Number(editedPts[key])||0)):ROWS[ri].pts;}
   if(EDITABLE_BASIC_ROWS.has(ri))return editedPts[key]!==undefined?Math.max(0,Math.min(Number(editedPts[key])||0,ROWS[ri].pts)):ROWS[ri].pts;
   if(ROWS[ri].fixed||ROWS[ri].bonus||!VARIABLE_BONUS_ROWS.has(ri))return ROWS[ri].pts;
   if(editedPts[key]!==undefined)return DHIKR_ROWS.has(ri)?Math.max(0,Math.min(30,Number(editedPts[key])||0)):editedPts[key];
@@ -1343,7 +1343,7 @@ function applyCell(td,v,ri,d){
     const ptsRow=document.createElement('div');ptsRow.className='pts-row';
     if(isUp||isDown){const arrow=document.createElement('span');arrow.className='cell-arrow '+(isUp?'up':'down');arrow.textContent=isUp?'↑':'↓';ptsRow.appendChild(arrow);}
     const numSpan=document.createElement('span');numSpan.className='cell-pts '+(isFixed?'fixed':isUp?'up':isDown?'down':'eq');numSpan.textContent=curPts;
-    if(!isFixed){numSpan.title='اضغطي لتعديل النقاط';numSpan.onclick=function(e){e.stopPropagation();openInlineEdit(ri,d,numSpan,ROWS[ri].perFard?curPts/ROWS[ri].pts:curPts);};if(ROWS[ri].perFard){numSpan.textContent=(curPts/ROWS[ri].pts)+'×';numSpan.title='عدد الفروض — اضغطي للتعديل';}}
+    if(!isFixed){numSpan.title='اضغطي لتعديل النقاط';numSpan.onclick=function(e){e.stopPropagation();openInlineEdit(ri,d,numSpan,curPts);};}
     ptsRow.appendChild(numSpan);inner.appendChild(ptsRow);td.innerHTML='';td.appendChild(inner);
   }else if(v===2){
     td.classList.add('miss');
@@ -1353,7 +1353,7 @@ function applyCell(td,v,ri,d){
 
 function openInlineEdit(ri,d,numSpan,curPts){
   const input=document.createElement('input');input.type='text';input.inputMode='text';input.className='pts-inline-input';input.value=curPts;input.min=EDITABLE_BASIC_ROWS.has(ri)?0:-99;input.max=EDITABLE_BASIC_ROWS.has(ri)?ROWS[ri].pts:(DHIKR_ROWS.has(ri)?30:999);
-  function commit(){let val=parseInt(input.value);if(!isNaN(val)&&ROWS[ri].perFard){val=Math.max(1,Math.min(20,val));editedPts[ri+'_'+d]=val;saveEditedPts();showToast('✓ '+val+' فرض = '+(val*ROWS[ri].pts)+' نقطة');const td=document.getElementById('cell_'+ri+'_'+d);if(td)applyCell(td,state[sk(ri,d)]||0,ri,d);recalc();return;}if(!isNaN(val)){if(EDITABLE_BASIC_ROWS.has(ri))val=Math.max(0,Math.min(val,ROWS[ri].pts));if(DHIKR_ROWS.has(ri))val=Math.max(0,Math.min(30,val));editedPts[ri+'_'+d]=val;saveEditedPts();const def=ROWS[ri].pts;showToast('✓ تم الحفظ: '+val+' نقطة'+(val>def?' ↑':val<def?' ↓':''));recalc();}const td=document.getElementById('cell_'+ri+'_'+d);if(td)applyCell(td,state[sk(ri,d)]||0,ri,d);}
+  function commit(){let val=parseInt(input.value);if(!isNaN(val)&&ROWS[ri].perFard){val=Math.max(0,Math.min(40,val));editedPts[ri+'_'+d]=val;saveEditedPts();showToast('✓ تم الحفظ: '+val+' نقطة');const td=document.getElementById('cell_'+ri+'_'+d);if(td)applyCell(td,state[sk(ri,d)]||0,ri,d);recalc();return;}if(!isNaN(val)){if(EDITABLE_BASIC_ROWS.has(ri))val=Math.max(0,Math.min(val,ROWS[ri].pts));if(DHIKR_ROWS.has(ri))val=Math.max(0,Math.min(30,val));editedPts[ri+'_'+d]=val;saveEditedPts();const def=ROWS[ri].pts;showToast('✓ تم الحفظ: '+val+' نقطة'+(val>def?' ↑':val<def?' ↓':''));recalc();}const td=document.getElementById('cell_'+ri+'_'+d);if(td)applyCell(td,state[sk(ri,d)]||0,ri,d);}
   input.onblur=commit;
   input.onkeydown=function(e){if(e.key==='Enter')input.blur();if(e.key==='Escape'){const td=document.getElementById('cell_'+ri+'_'+d);if(td)applyCell(td,state[sk(ri,d)]||0,ri,d);}e.stopPropagation();};
   input.onclick=e=>e.stopPropagation();numSpan.replaceWith(input);input.focus();input.select();
@@ -1732,7 +1732,7 @@ function rjPatchCfg(cfg){
   cfg.IBADA_NOTES=Object.assign({},cfg.IBADA_NOTES||{});
   cfg.IBADA_NOTES['تسبيح']='١٠٠ صباحاً و١٠٠ مساءً<br>أيام ١–١٠: سبحان الأحد الصمد<br>أيام ١١–٢٠: سبحان الله الرؤوف<br>أيام ٢١–٣٠: سبحان الحي القيوم';
   cfg.IBADA_NOTES['ركعتين تسابيح']='تُصلّى وقت القيام';
-  cfg.IBADA_NOTES['قضاء فرض']='تُصلّى وقت القيام — لكل فرض علامتان. اضغطي على الرقم لتكتبي عدد الفروض';
+  cfg.IBADA_NOTES['قضاء فرض']='تُصلّى وقت القيام — لكل فرض علامتان، مثلاً فرضين = ٤. حطي ✓ وبعدين اضغطي على الرقم وعدّليه';
   R.push({cat:'بونص',ibada:'قضاء فرض',pts:2,bonus:true,perFard:true});
   R.push({cat:'بونص',ibada:'صيام',pts:10,bonus:true});
   cfg.ROWS=R;return cfg;
