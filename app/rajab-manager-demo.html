@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<meta name="demo-revision" content="2026-12-08-2">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>صفحة الآنسة — تجريبي</title>
 <script>
@@ -590,6 +591,7 @@ const n=Math.max(0,Math.round((new Date(2027,1,8)-t)/864e5));document.getElement
     <button type="button" onclick="closeMenu();togglePairsPanel()">👭 مجموع الثنائيات</button>
     <button type="button" onclick="closeMenu();toggleAdminPanel()">⚙️ إدارة البنات</button>
     <button type="button" onclick="closeMenu();exportExcel()">⬇ تحميل Excel</button>
+    <button type="button" onclick="closeMenu();refreshDemoApp()">↻ تحديث التطبيق</button>
     <button type="button" id="modeBtn" onclick="closeMenu();toggleMode()">🌙 الوضع الليلي</button>
     <button type="button" onclick="closeMenu();resetAllGirls()" style="color:#b4483c">🗑 حذف كل البنات (بداية جديدة)</button>
   </div>
@@ -1342,5 +1344,44 @@ function usePastedLink(param,store){
 }
 </script>
 
+<script>
+// Demo-only app update. Bump demo-revision when publishing a new demo version.
+(function(){
+  const revision=document.querySelector('meta[name="demo-revision"]').content;
+  let busy=false;
+  function freshUrl(){
+    const url=new URL(location.href);
+    url.searchParams.set('_app_refresh',String(Date.now()));
+    return url;
+  }
+  window.refreshDemoApp=function(){
+    location.replace(freshUrl().href);
+  };
+  async function checkDemoUpdate(){
+    if(document.hidden||busy||!navigator.onLine)return;
+    busy=true;
+    try{
+      const response=await fetch(freshUrl().href,{cache:'no-store'});
+      if(!response.ok)return;
+      const html=await response.text();
+      const latest=new DOMParser().parseFromString(html,'text/html').querySelector('meta[name="demo-revision"]');
+      if(latest&&latest.content!==revision&&!document.getElementById('demoUpdateNotice')){
+        const notice=document.createElement('button');
+        notice.id='demoUpdateNotice';
+        notice.type='button';
+        notice.className='appearance-btn';
+        notice.style.cssText='display:block;width:100%;margin:0 0 10px;color:var(--gD)';
+        notice.textContent='يتوفر تحديث جديد — اضغطي للتحديث ↻';
+        notice.onclick=window.refreshDemoApp;
+        document.querySelector('.mh-hero').before(notice);
+      }
+    }catch(e){/* Offline: keep the current page available. */}
+    finally{busy=false;}
+  }
+  addEventListener('pageshow',checkDemoUpdate);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDemoUpdate();});
+  addEventListener('online',checkDemoUpdate);
+})();
+</script>
 </body>
 </html>
