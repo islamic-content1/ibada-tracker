@@ -454,7 +454,7 @@ input,select,textarea{font-size:16px!important}
 .ex-box.ist{text-align:center}
 .ex-box.ist .ex-head b{color:var(--gold)}
 .jr-box .ex-head b{color:var(--gold)}
-.appearance-bar{grid-template-columns:1fr 42px 42px!important}
+.appearance-bar{grid-template-columns:1fr 42px 42px 42px!important}
 .rj-bell{padding:0!important;font-size:18px!important}
 html[data-mode="dark"] .rj-strip{background:var(--soft);border-color:var(--bd)}
 html[data-mode="dark"] .rj-ist{background:var(--soft)}
@@ -464,13 +464,9 @@ html[data-mode="dark"] .rj-ist{background:var(--soft)}
 .rj-ban .bg{position:absolute;left:5%;bottom:1.5%;width:30%;text-align:center;color:#fff;font-weight:700;font-size:4.6cqw;text-shadow:0 1px 2px rgba(0,0,0,.4)}
 .rj-ban .bc{position:absolute;left:31%;top:56%;transform:translateX(-50%);background:rgba(255,255,255,.88);color:var(--primary);border-radius:999px;padding:.6cqw 2.6cqw;font-size:3.6cqw;font-weight:700;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.08)}
 .rj-ban .bc{left:auto;right:44%;top:52%;transform:none}
-.rj-bell .bell-img{width:26px;height:26px;display:block;margin:auto;transition:filter .25s,opacity .25s}
+.rj-bell .bell-img{width:28px;height:28px;object-fit:contain;display:block;margin:auto;transition:filter .25s,opacity .25s}
 /* حالات الجرس: مش مفعّل (خط) · مفعّل · مكتوم (z) */
 .rj-bell{position:relative}
-.rj-bell.b-off .bell-img{filter:grayscale(1);opacity:.5}
-.rj-bell.b-off::after{content:"";position:absolute;left:50%;top:50%;width:30px;height:2.5px;border-radius:2px;background:#8a7a64;transform:translate(-50%,-50%) rotate(-45deg);box-shadow:0 0 0 1.5px var(--sf,#fff)}
-.rj-bell.b-mute .bell-img{filter:grayscale(.6);opacity:.6}
-.rj-bell.b-mute::after{content:"z";position:absolute;top:3px;right:6px;font-size:12px;font-weight:800;color:#7a6a52;line-height:1}
 .rj-bell.b-ring .bell-img{animation:bellRing .7s cubic-bezier(.36,.07,.19,.97)}
 @keyframes bellRing{0%,100%{transform:rotate(0)}20%{transform:rotate(16deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}}
 @media (prefers-reduced-motion:reduce){.rj-bell.b-ring .bell-img{animation:none}}
@@ -865,6 +861,45 @@ html[data-mode="dark"] .hj-badge b{color:#c8d99a}
 .hj-th:empty{display:none}
 html[data-mode="dark"] .hj-th{color:#c8d99a}
 </style>
+<style id="seeds">
+/* ===== البذور ===== */
+.rj-seed{position:relative;padding:0!important}
+.rj-seed .sd-img{width:28px;height:28px;display:block;margin:auto;object-fit:contain}
+.rj-seed b{position:absolute;top:-7px;left:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#5c7022;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg,#fcf7f1)}
+.rj-seed.pulse{animation:sdPulse .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes sdPulse{0%{transform:scale(1)}40%{transform:scale(1.22)}100%{transform:scale(1)}}
+.rj-seed b.tick{animation:sdTick .45s ease}
+@keyframes sdTick{0%{transform:translateY(0)}35%{transform:translateY(-6px) scale(1.15)}100%{transform:none}}
+.sd-fly{position:fixed;left:0;top:0;width:30px;height:30px;z-index:9999;pointer-events:none;will-change:transform}
+.sd-fly img{width:100%;height:100%;object-fit:contain;display:block}
+.sd-fx{position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden}
+.sd-leaf{position:absolute;top:-40px;width:26px;height:26px;background:url(files/rajab/leaf.webp) center/contain no-repeat;animation:sdFall linear forwards}
+@keyframes sdFall{to{transform:translate(var(--dx),110vh) rotate(var(--rot))}}
+.sd-page{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;overflow:hidden;background:#bce0fd url(files/rajab/medals-bg-day.webp) top center/100% auto no-repeat}
+.sd-page.show{display:flex}
+html[data-mode="dark"] .sd-page{background:#00081d url(files/rajab/medals-bg-night.webp) top center/100% auto no-repeat}
+@media (min-width:561px){.sd-page{background-size:560px auto}}
+.sd-top{position:relative;flex:0 0 auto;width:100%;max-width:560px;margin:0 auto;aspect-ratio:2/1;container-type:inline-size}
+.sd-sign{position:absolute;left:30.25%;width:43%;top:52.5%;height:36.5%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6cqw}
+.sd-sign b{font-size:6.6cqw;font-weight:400;color:#6b3f17;line-height:1.1}
+.sd-sign i{font-style:normal;font-size:3.2cqw;color:#8a5a2e}
+html[data-mode="dark"] .sd-sign b{color:#5a3412}html[data-mode="dark"] .sd-sign i{color:#7a4a26}
+.sd-sum{flex:0 0 auto;text-align:center;margin:2px 16px 8px;font-size:15px;font-weight:700;color:#3f5a70}
+html[data-mode="dark"] .sd-sum{color:#cfdcea}
+.sd-garden{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;width:100%;max-width:560px;margin:0 auto;padding:6px 14px calc(70px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);gap:14px 6px;align-content:start;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18px);mask-image:linear-gradient(to bottom,transparent 0,#000 18px)}
+.sd-plot{display:flex;flex-direction:column;align-items:center;gap:3px}
+.sd-hole{position:relative;width:100%;aspect-ratio:1/1;display:flex;align-items:flex-end;justify-content:center}
+.sd-hole::before{content:"";position:absolute;left:6%;right:6%;bottom:4%;height:30%;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#8a5a34 0,#6e4426 60%,rgba(110,68,38,0) 72%)}
+.sd-hole img{position:relative;height:auto}.sd-hole .sd-s{width:50%;margin-bottom:12%}.sd-hole .sd-p{width:86%;margin-bottom:2%}.sd-plot.new img{transform-origin:50% 100%}
+.sd-plot.new img{animation:sdWiggle 1.6s ease-in-out 3}
+@keyframes sdWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.sd-plot small{font-size:11px;font-weight:700;color:#3f5a70;white-space:nowrap}
+html[data-mode="dark"] .sd-plot small{color:#cfdcea}
+.sd-empty{grid-column:1/-1;text-align:center;padding:24px 10px;color:#3f5a70;font-size:14px;line-height:1.8}
+html[data-mode="dark"] .sd-empty{color:#cfdcea}
+@media (prefers-reduced-motion:reduce){.rj-seed.pulse,.rj-seed b.tick,.sd-plot.new img{animation:none}}
+</style>
 </head>
 <body>
 <div id="bootMsg" style="position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:18px;color:var(--mu)">جاري تحميل البرنامج…</div>
@@ -907,8 +942,9 @@ html[data-mode="dark"] .hj-th{color:#c8d99a}
   <select class="theme-select" id="themeSelect" onchange="setTheme(this.value)" aria-label="اختيار الثيم">
     <option value="green">أخضر</option><option value="rose">وردي</option><option value="blue">أزرق</option><option value="purple">بنفسجي</option><option value="beige">بيج</option>
   </select>
+  <button class="appearance-btn rj-seed" id="sdBtn" type="button" onclick="sdOpen()" aria-label="بستاني"><img src="files/rajab/sprout.webp" alt="" class="sd-img"><b id="sdPill">0</b></button>
   <button class="appearance-btn rj-med" type="button" onclick="bdOpen()" aria-label="أوسمتي"><img src="files/medals/medal-0.webp" alt="" class="med-img"><b id="bdPill">0</b></button>
-  <button class="appearance-btn rj-bell" id="rjBtn" type="button" onclick="bellTap()" aria-label="الإشعارات: مش مفعّلة"><img src="files/icons/bell.png" alt="" class="bell-img"></button>
+  <button class="appearance-btn rj-bell" id="rjBtn" type="button" onclick="bellTap()" aria-label="الإشعارات: مش مفعّلة"><img src="files/icons/bell-off.webp" alt="" class="bell-img"></button>
 </div>
 <div class="how-box" id="goalsBox">
   <div class="how-hdr" onclick="toggleGoals()"><span>🎯 حددي كميتك من هذه العبادات</span><span id="goalsArr">▼</span></div>
@@ -1022,6 +1058,15 @@ html[data-mode="dark"] .hj-th{color:#c8d99a}
   <div class="bd-tabs" role="tablist"><button type="button" class="on" id="bdT1" onclick="bdTab(1)">أوسمتي</button><button type="button" id="bdT2" onclick="bdTab(2)">فاتني</button></div>
   <div class="bd-shelf" id="bdShelf"></div>
 </div>
+<div id="sdPage" class="sd-page" aria-hidden="true">
+  <div class="sd-top">
+    <button type="button" class="ip-back bd-back" onclick="sdClose()">رجوع ←</button>
+    <div class="sd-sign"><b>بستاني</b><i>بذرة لكل يوم</i></div>
+  </div>
+  <p class="sd-sum" id="sdSum"></p>
+  <div class="sd-garden" id="sdGarden"></div>
+</div>
+<div class="sd-fx" id="sdFx" aria-hidden="true"></div>
 <div id="bdCele" class="ia-ov" onclick="if(event.target===this)this.classList.remove('show')"><div class="ia-box bd-cele">
   <div class="bd-big" id="bdBig"></div>
   <b>حصلتِ ع وسام</b>
@@ -1521,7 +1566,7 @@ async function sendToManager(){
 
   try{
     // نرسل للداتابيس
-    showToast('صفحة تجريبية — ما انبعت إشي');btn.textContent='إرسال';btn.disabled=false;return;
+    btn.textContent='☁️ إرسال نتائجي';btn.disabled=false;if(grand>0)sdAward(name);else showToast('عبّي برنامج اليوم أول، وبعدين ابعتي عشان تاخدي بذرة');return;
     try{_ls.removeItem('ibada_fresh_start');}catch(e){}
 
     const bar=document.getElementById('statusBar');
@@ -1938,6 +1983,39 @@ function bdRender(){
 function bdTab(n){bdTabN=n;document.getElementById('bdT1').classList.toggle('on',n===1);document.getElementById('bdT2').classList.toggle('on',n===2);bdRender();}
 function bdInfo(id){const c=chAll().find(x=>x.id===id);if(!c)return;document.getElementById('bdInfoM').innerHTML=medSVG(chColor(c),c.st==='miss');
   document.getElementById('bdInfoT').textContent=c.t;document.getElementById('bdInfoP').textContent=(c.st==='done'?'عملتيه يوم ':'فاتك يوم ')+bdFmtDay(c.day)+' · '+medN(c.n).replace('عليه ','');document.getElementById('bdInfo').classList.add('show');}
+// ===== البذور: بذرة لكل يوم بتبعت فيه البنت قبل ما يخلص اليوم =====
+function sdKey(){return rjKeyDay(rjToday());}
+function sdList(){const a=rjGet('rj_seeds',[]);return Array.isArray(a)?a:[];}
+function sdPaint(){const el=document.getElementById('sdPill');if(el)el.textContent=sdList().length;}
+function sdAward(name){const day=sdKey(),a=sdList();
+  if(a.includes(day)){showToast('أخذتِ بذرة اليوم ✓');return;}
+  a.push(day);rjSet('rj_seeds',a);try{rpc('demo_seed_add',{p_girl:name,p_day:day}).catch(()=>{});}catch(e){}
+  sdFly(()=>{sdPaint();const b=document.getElementById('sdBtn'),p=document.getElementById('sdPill');
+    b.classList.remove('pulse');p.classList.remove('tick');void b.offsetWidth;b.classList.add('pulse');p.classList.add('tick');
+    try{navigator.vibrate&&navigator.vibrate(15);}catch(e){}
+    showToast('زرعتِ بذرة اليوم 🌱');if([10,20,30].includes(a.length))sdLeaves();});}
+function sdFly(done){const from=document.getElementById('sendBtn').getBoundingClientRect(),to=document.getElementById('sdBtn').getBoundingClientRect();
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!from.width||!to.width){done();return;}
+  const el=document.createElement('div');el.className='sd-fly';el.innerHTML='<img src="files/rajab/seed.webp" alt="">';document.body.appendChild(el);
+  const x0=from.left+from.width/2-15,y0=from.top+from.height/2-15,x1=to.left+to.width/2-15,y1=to.top+to.height/2-15;
+  const peak=Math.min(y0,y1)-120,t0=performance.now(),D=950;
+  const step=now=>{let t=Math.min(1,(now-t0)/D);const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+    const x=x0+(x1-x0)*e,y=(1-e)*(1-e)*y0+2*(1-e)*e*peak+e*e*y1,sc=1+.35*Math.sin(Math.PI*e)-.25*e;
+    el.style.transform='translate('+x+'px,'+y+'px) rotate('+(e*540)+'deg) scale('+sc+')';
+    if(t<1)requestAnimationFrame(step);else{el.remove();done();}};requestAnimationFrame(step);}
+function sdLeaves(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const fx=document.getElementById('sdFx');
+  for(let i=0;i<14;i++){const l=document.createElement('i');l.className='sd-leaf';l.style.left=(Math.random()*100)+'vw';l.style.animationDuration=(2.4+Math.random()*1.8)+'s';l.style.animationDelay=(Math.random()*.6)+'s';
+    l.style.setProperty('--dx',((Math.random()-.5)*120)+'px');l.style.setProperty('--rot',((Math.random()-.5)*720)+'deg');fx.appendChild(l);setTimeout(()=>l.remove(),5200);}}
+function sdRender(){const a=sdList().slice().sort(),g=document.getElementById('sdGarden'),n=a.length;
+  document.getElementById('sdSum').textContent=n?('زرعتِ '+(n===1?'بذرة واحدة':n===2?'بذرتين':n+' '+(n<=10?'بذور':'بذرة'))):'';
+  if(!n){g.innerHTML='<p class="sd-empty">لسا ما زرعتِ ولا بذرة.<br>عبّي برنامجك وابعتيه قبل ما يخلص اليوم، وبتنزرع أول بذرة هون.</p>';return;}
+  const fmt=k=>{const d=new Date(k+'T00:00:00');try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'short'}).format(d);}catch(e){return k.slice(5);}};
+  g.innerHTML=a.map((k,i)=>'<div class="sd-plot'+(i===n-1?' new':'')+'"><div class="sd-hole"><img src="files/rajab/'+(k===sdKey()?'seed':'sprout')+'.webp" class="'+(k===sdKey()?'sd-s':'sd-p')+'" alt=""></div><small>'+fmt(k)+'</small></div>').join('');}
+function sdOpen(){sdRender();const pg=document.getElementById('sdPage');pg.classList.add('show');pg.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';try{history.pushState({sd:1},'');}catch(e){}}
+function sdHide(){const pg=document.getElementById('sdPage');pg.classList.remove('show');pg.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+function sdClose(){if(history.state&&history.state.sd)history.back();else sdHide();}
+window.addEventListener('popstate',()=>{if(document.getElementById('sdPage').classList.contains('show'))sdHide();});
+document.addEventListener('DOMContentLoaded',sdPaint);
 function bdOpen(){bdRender();const pg=document.getElementById('bdPage');pg.classList.add('show');pg.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';try{history.pushState({bd:1},'');}catch(e){}}
 function bdHide(){const pg=document.getElementById('bdPage');pg.classList.remove('show');pg.setAttribute('aria-hidden','true');document.body.style.overflow='';}
 function bdClose(){if(history.state&&history.state.bd)history.back();else bdHide();}
@@ -1984,7 +2062,7 @@ function rjKey(b){const p='='.repeat((4-b.length%4)%4),r=atob((b+p).replace(/-/g
 function bellState(){return rjGet('rj_bell','off');}
 function bellPaint(){const b=document.getElementById('rjBtn');if(!b)return;let st=bellState();
   if('Notification' in window&&Notification.permission==='denied')st='off';
-  b.classList.toggle('b-off',st==='off');b.classList.toggle('b-mute',st==='mute');
+  b.classList.toggle('b-off',st==='off');b.classList.toggle('b-mute',st==='mute');const im=b.querySelector('.bell-img');if(im)im.src='files/icons/bell-'+st+'.webp';
   b.setAttribute('aria-label',st==='on'?'الإشعارات مفعّلة — اكبسي لكتمها':st==='mute'?'الإشعارات مكتومة — اكبسي لتفعيلها':'الإشعارات مش مفعّلة — اكبسي لتفعيلها');}
 async function bellSub(){const reg=await navigator.serviceWorker.register('rajab-sw.js',{scope:'rajab-demo.html'});
   if(!reg.active)await new Promise(r=>{const w=reg.installing||reg.waiting;if(!w)return r();w.addEventListener('statechange',()=>{if(w.state==='activated')r();});});
