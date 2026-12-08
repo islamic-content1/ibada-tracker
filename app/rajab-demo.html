@@ -3,7 +3,7 @@
   
 <head>
 <meta charset="UTF-8">
-<meta name="demo-revision" content="2026-12-08-girls-2">
+<meta name="demo-revision" content="2026-12-08-girls-3">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -1572,7 +1572,15 @@ async function sendToManager(){
 
   try{
     // نرسل للداتابيس
-    btn.textContent='☁️ إرسال نتائجي';btn.disabled=false;const todayNo=rjToday().getDate(),todayTotal=dayTotals[todayNo-1]||0;if(todayTotal>0)sdAward(name);else showToast('عبّي برنامج اليوم أول، وبعدين ابعتي عشان تاخدي بذرة');return;
+    // Demo only: table columns represent Rajab days, not Gregorian day numbers.
+    const today=rjToday(),start=RJ.rajab;
+    const dayNo=Math.round((Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())-Date.UTC(start.getFullYear(),start.getMonth(),start.getDate()))/86400000)+1;
+    const todayFilled=dayNo>=1&&dayNo<=DAYS&&today<RJ.shaban&&ROWS.some((r,ri)=>!r.hidden&&[1,2].includes(Number(state[sk(ri,dayNo)]||0)));
+    if(!filled){showToast('عبّي يوم من البرنامج أول، وبعدين ابعتي');return;}
+    // Before Rajab, allow one seed per actual date for the demo trial.
+    if(today<start||todayFilled){sdAward(name);return;}
+    if(dayNo>=1&&dayNo<=DAYS&&today<RJ.shaban){showToast('عبّيتي أيام ثانية؛ بذرة اليوم بتكون بعد تعبئة يوم '+dayNo+' من رجب');return;}
+    showToast('انتهت فترة بذور رجب');return;
     try{_ls.removeItem('ibada_fresh_start');}catch(e){}
 
     const bar=document.getElementById('statusBar');
