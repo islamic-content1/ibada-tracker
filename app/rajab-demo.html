@@ -845,6 +845,13 @@ html[data-mode="dark"] .bd-row::before{background-image:url(files/rajab/shelf2.w
 <style id="hj">
 /* التاريخ الهجري جوّا خانة العبادة بعنوان الجدول */
 .rj-hero .sg b{white-space:nowrap}
+/* التاريخ الهجري: ختم صغير بزاوية الرسمة */
+.hj-badge{position:absolute;left:3.2%;top:5%;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:13cqw;padding:1.2cqw 2.2cqw 1.4cqw;border-radius:2.4cqw;background:rgba(255,255,255,.92);box-shadow:0 1px 4px rgba(60,40,10,.18);color:#6b3f17;line-height:1.05;pointer-events:none}
+.hj-badge b{font-size:5.2cqw;font-weight:800;color:#5c7022}
+.hj-badge span{font-size:2.7cqw;font-weight:700;white-space:nowrap;margin-top:.3cqw}
+.hj-badge:empty{display:none}
+html[data-mode="dark"] .hj-badge{background:rgba(20,30,64,.85);color:#f1dcb4}
+html[data-mode="dark"] .hj-badge b{color:#c8d99a}
 .hj-th{display:block;margin-top:2px;font-size:11px;font-weight:700;color:#5c7022;white-space:nowrap;letter-spacing:0}
 .hj-th:empty{display:none}
 html[data-mode="dark"] .hj-th{color:#c8d99a}
@@ -858,7 +865,8 @@ html[data-mode="dark"] .hj-th{color:#c8d99a}
       <i class="cord"></i>
       <span class="bulb"><svg viewBox="0 0 40 58" aria-hidden="true"><rect x="13" y="0" width="14" height="11" rx="2.5" class="sk"/><path d="M13 4h14M13 7.5h14" class="skl"/><path d="M14 11h12v5c7 3.5 10 9.5 10 16a16 16 0 1 1-32 0c0-6.5 3-12.5 10-16z" class="gl"/><path d="M17 17l1.6 13q1.4 4 2.8 0L23 17" class="fl"/><ellipse cx="12.5" cy="31" rx="2.4" ry="6" class="hl"/></svg></span>
     </button>
-    <div class="sg" role="button" tabindex="0" aria-label="رحلة رجب وشعبان ورمضان" onclick="event.stopPropagation();rjJourney()" onkeydown="if(event.key==='Enter')rjJourney()"><b id="banT"></b><span id="jrCd"></span><i class="sg-go" aria-hidden="true">‹</i></div>
+    <div class="hj-badge" id="hjBadge" aria-label="التاريخ الهجري"></div>
+    <div class="sg" role="button" tabindex="0" aria-label="رحلة رجب وشعبان ورمضان" onclick="event.stopPropagation();rjJourney()" onkeydown="if(event.key==='Enter')rjJourney()"><b id="banT" hidden></b><span id="jrCd"></span><i class="sg-go" aria-hidden="true">‹</i></div>
     <div class="tx"><div class="bsm">بسم الله الرحمن الرحيم</div><img class="ay" src="files/rajab/r2.webp" alt="فلا تظلموا فيهن أنفسكم"><img class="qt" src="files/rajab/r1.webp" alt="عش رجباً ترى عجبا">
       <div class="row2 one"><div class="ip" onclick="event.stopPropagation();istOpen()" role="button"><span class="lb">استغفار المجموعة</span><span class="mb"><i id="istBar2"></i></span><b id="istPill">0%</b></div></div></div>
   </div>
@@ -1718,7 +1726,7 @@ function rjInit(){
   const BAN=['files/rajab/hdr-rajab.webp','files/rajab/hdr-rajab.webp','files/rajab/hdr-rajab.webp'];
   const GR=['شهر الزرع','شهر السقي','شهر الحصاد'];
   document.getElementById('rjBan').style.backgroundImage='url('+BAN[rjNow]+')';
-  document.getElementById('banT').textContent=RJ_MONTHS[rjNow].t;try{document.getElementById('banT').textContent=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long'}).format(rjToday());}catch(e){}
+  document.getElementById('banT').textContent=RJ_MONTHS[rjNow].t;try{const hd=rjToday(),F=o=>new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',o).format(hd);document.getElementById('hjBadge').innerHTML='<b>'+F({day:'numeric'})+'</b><span>'+F({month:'long'})+'</span>';}catch(e){}
   const left=Math.max(0,Math.round((RJ.ramadan-t)/day));
   const cd=left>0?'🌙 باقي '+left+' يوم':'🌙 رمضان مبارك';
   const sp=RJ_SPECIAL[rjKeyDay(t)];
