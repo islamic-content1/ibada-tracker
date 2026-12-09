@@ -341,6 +341,12 @@ html[data-mode="dark"] .ic-more{background:rgba(216,180,92,.12);border-color:rgb
 .ex-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:17px;color:var(--tx)}
 .ex-head button{border:none;background:var(--soft);color:var(--mu);width:30px;height:30px;border-radius:50%;font-size:15px;cursor:pointer}
 .ex-body{font-size:15px!important;line-height:1.8}
+#extraSheet .ex-box{max-height:88vh;max-height:88dvh;display:flex;flex-direction:column;overflow:hidden}
+#extraSheet .ex-head{flex-shrink:0}
+#extraSheet .ex-body{overflow-y:auto;overscroll-behavior:contain;min-height:0}
+.rajab-dua-text{border:1px solid var(--bd);background:var(--soft);color:var(--tx);padding:12px 14px;border-radius:12px;text-align:right;line-height:2.05;font-size:16px!important}
+.rajab-dua-text p{margin:0 0 .65em;overflow-wrap:break-word}
+.rajab-dua-text p:last-child{margin-bottom:0}
 .ex-body div{font-size:15px!important;margin-top:6px!important}
 .ex-body .pdf-btn{margin-top:10px!important;font-size:14px!important;padding:8px 14px!important}
 /* ===== عرض الملف ===== */
@@ -375,7 +381,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#384811;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2026.12.09.15";
+window.APP_VERSION = "2026.12.09.16";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1439,7 +1445,9 @@ function build(){
       badilHtml='<div style="color:var(--gold);font-size:10px;line-height:1.4;margin-top:3px">🔄 بديل: القراءة من كتاب "لا يرد القدر إلا الدعاء"</div>'
         +'<button class="pdf-btn" style="margin-top:3px" onclick="openPdf(\'book\',\'لا يرد القدر إلا الدعاء\')">📖 افتحي الكتاب</button>';
     }else if(r.badil){
-      badilHtml='<div style="color:var(--gold);font-size:10px;line-height:1.4;margin-top:2px">🔄 '+r.badil+'</div>';
+      const escapeAlt=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      badilHtml='<div style="color:var(--gold);font-size:10px;line-height:1.4;margin-top:2px">🔄 '+escapeAlt(r.badil)+'</div>';
+      if(Array.isArray(r.badilText)&&r.badilText.length)badilHtml+='<div class="rajab-dua-text" dir="rtl">'+r.badilText.map(p=>'<p>'+escapeAlt(p)+'</p>').join('')+'</div>';
     }
     const pdfHtml=r.pdfLink?'<button class="pdf-btn" onclick="openPdf(\''+r.pdfLink+'\',\''+r.pdfTitle+'\')">📄 افتحي الملف</button>':'';
     const extra=noteHtml+badilHtml+(r.negative?'':pdfHtml);
@@ -1799,6 +1807,9 @@ function rjPatchCfg(cfg){
   });
   // Append after the existing Rajab additions to preserve all saved row indices.
   if(hj>=0&&find('ركعتين توبة')<0)R.push({cat:R[hj].cat||'القيام',ibada:'ركعتين توبة',pts:R[hj].pts,bonus:!!R[hj].bonus});
+  // Rajab-only replacement alternatives. Keep all point values and row indices intact.
+  const alternatives={"ثلث البقرة":{"badil":"صيغ الحوقلة ٣ مرات"},"جزء قرآن":{"badil":"١٠٠ بسملة مع دعائها"},"ركعتين حاجة":{"badil":"دعاء الكرب ١٠ مرات","badilText":["إلهي: كيف أدعوك وأنا أنا وأنت أنت، وكيف أقطع رجائي منك وأنت أنت.","إلهي: إن لم أسألك فتعطني، فمن ذا الذي أسأل فيعطيني.","إلهي: إن لم أدعك فتستجيب لي، فمن ذا الذي أدعوه فيستجيب لي.","إلهي: إن لم أتضرع إليك فترحمني، فمن ذا الذي أتضرع إليه فيرحمني.","إلهي: وكما فرقت البحر لموسى، فنجيته من الغرق، فصل وسلم يا رب على محمد وآل محمد، ونجني مما أنا فيه من كرب بفرج منك عاجل غير آجل وبرحمتك يا أرحم الراحمين."]},"ركعتين توبة":{"badil":"دعاء الكرب ١٠ مرات","badilText":["إلهي: كيف أدعوك وأنا أنا وأنت أنت، وكيف أقطع رجائي منك وأنت أنت.","إلهي: إن لم أسألك فتعطني، فمن ذا الذي أسأل فيعطيني.","إلهي: إن لم أدعك فتستجيب لي، فمن ذا الذي أدعوه فيستجيب لي.","إلهي: إن لم أتضرع إليك فترحمني، فمن ذا الذي أتضرع إليه فيرحمني.","إلهي: وكما فرقت البحر لموسى، فنجيته من الغرق، فصل وسلم يا رب على محمد وآل محمد، ونجني مما أنا فيه من كرب بفرج منك عاجل غير آجل وبرحمتك يا أرحم الراحمين."]},"ركعات ضحى":{"badil":"ورد يا لطيف"},"ركعات أوابين":{"badil":"دعاء الطائف ١٠ مرات","badilText":["اللهم إني أشكو إليك ضعف قوتي وهواني على الناس، أرحم الراحمين أنت أرحم الراحمين، إلى من تكلني؟ إلى عدو يتجهمني أم إلى قريب ملكته أمري؟","إن لم تكن غضبان علي فلا أبالي، غير أن عافيتك أوسع لي، أعوذ بوجهك الذي أشرقت له الظلمات وصلح عليه أمر الدنيا والآخرة أن ينزل بي غضبك أو يحل بي سخطك،","لك العتبى حتى ترضى، ولا حول ولا قوة إلا بالله."]}};
+  R.forEach(r=>{if(Object.prototype.hasOwnProperty.call(alternatives,r.ibada))Object.assign(r,alternatives[r.ibada]);});
   cfg.ROWS=R;return cfg;
 }
 function applyConfig(cfg){
