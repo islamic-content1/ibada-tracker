@@ -375,7 +375,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#384811;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2026.12.09.2";
+window.APP_VERSION = "2026.12.09.3";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1607,8 +1607,8 @@ async function sendToManager(){
 
   try{
     if(!filled&&!istMine()){showToast('عبّي البرنامج أولاً، وبعدين ابعتي');return;}
-    const today=rjToday(),start=RJ.rajab;
-    const dayNo=Math.round((Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())-Date.UTC(start.getFullYear(),start.getMonth(),start.getDate()))/86400000)+1;
+    const today=rjToday();
+    const dayNo=rjDayNumber(today);
     const todayFilled=dayNo>=1&&dayNo<=DAYS&&today<RJ.shaban&&ROWS.some((r,ri)=>!r.hidden&&[1,2].includes(Number(state[sk(ri,dayNo)]||0)));
     const seeds=[...new Set(sdList())],day=sdKey();
     const award=todayFilled&&!seeds.includes(day)&&seeds.length<30;
@@ -1802,7 +1802,7 @@ async function boot(){
 }
 // ===== رجب =====
 // التواريخ تقريبية حسب رؤية الهلال
-const RJ={rajab:new Date(2026,11,11),shaban:new Date(2027,0,10),ramadan:new Date(2027,1,8),goal:70000,daily:2500};
+const RJ={rajab:new Date(2026,11,10),shaban:new Date(2027,0,9),ramadan:new Date(2027,1,8),goal:70000,daily:2500};
 const RJ_MONTHS=[
   {m:'رجب',t:'شهر التخلِّي',p:'بتطهير القلب بالتوبة وكثرة الاستغفار.'},
   {m:'شعبان',t:'شهر التحلِّي',p:'بتزيين القلب بكثرة الأعمال الصالحة سيّما الصلاة على النبي ﷺ'},
@@ -1818,6 +1818,7 @@ function hjRender(){const el=document.getElementById('hjDate');if(!el)return;try
 document.addEventListener('DOMContentLoaded',hjRender);
 function rjToday(){const d=new Date();d.setHours(0,0,0,0);return d;}
 function rjKeyDay(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function rjDayNumber(d){const utc=x=>Date.UTC(x.getFullYear(),x.getMonth(),x.getDate());return Math.round((utc(d)-utc(RJ.rajab))/86400000)+1;}
 // أيام مميزة: بيتغيّر السطر ع اللوحة (النص قابل للتعديل)
 const RJ_SPECIAL={'2027-01-05':'الليلة ليلة الإسراء والمعراج','2027-01-06':'٢٧ رجب · ذكرى الإسراء والمعراج'};
 // الرحلة: شريط بالهيدر، والصورة كاملة بنافذة
@@ -2080,14 +2081,15 @@ function sdLeaves(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)ret
 // Read-only garden preview, never writes seeds to storage or server.
 
 function sdHijri(k){
-  const d=new Date(k+'T12:00:00');
+  const d=new Date(k+'T12:00:00'),n=rjDayNumber(d);
+  if(n>=1&&n<=DAYS)return n+' رجب';
   try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long'}).format(d);}catch(e){return k.slice(5);}
 }
 function sdRender(){
   sdPaint();
   const g=document.getElementById('sdGarden'),today=sdKey(),have=new Set(sdList());
-  // أيام البستان: ٣٠ يوم من أول رجب (وقبل رجب بالتجربة: من أول بذرة أو من اليوم)
-  let start=new Date(RJ.rajab);
+  // The garden follows the same 30 program days as the submission check.
+  const start=new Date(RJ.rajab);
 
   const days=Array.from({length:30},(_,i)=>{const d=new Date(start);d.setDate(d.getDate()+i);return rjKeyDay(d);});
   const got=have;
