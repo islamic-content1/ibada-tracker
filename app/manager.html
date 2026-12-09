@@ -582,7 +582,7 @@ const SB_KEY='sb_publishable_c2srueTIBH9emOH5nODFAQ_4zCFGSWX';
 // الرمز السري للآنسة: من الرابط، أو آخر رمز انفتح على هالجهاز
 const MGR_KEY=(function(){var k=new URLSearchParams(location.search).get('k')||'';try{if(!k)k=localStorage.getItem('ibada_manager_key')||'';}catch(e){}return k;})();
 async function rpc(fn,args){const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args)});if(!r.ok)throw new Error(await r.text());return r.json();}
-let currentGroup=null,configLoaded=false;
+let currentGroup=null,configLoaded=false,tamaraCycleActive=false;
 const DAYS=30;
 
 // ===== ROWS محدّثة تطابق girl.html الجديدة =====
@@ -685,6 +685,7 @@ function calcGoalPts(ri,goalVal){
 }
 
 function calcDayMax(){
+  if(tamaraCycleActive)return ROWS.reduce((s,r)=>s+(!r.hidden&&r.pts>0&&!r.bonus&&!r.negative?r.pts:0),0);
   // الأساسي = كل العبادات بدون bonus وبدون negative، ركعات القيام أساسها 2
   return ROWS.reduce((s,r,ri)=>{
     if(r.hidden||r.bonus||r.negative)return s;
@@ -695,8 +696,8 @@ function calcDayMax(){
 
 function rowEarned(g,ri){let t=0;for(let d=1;d<=DAYS;d++)if(((g.state||{})[sk(ri,d)]||0)===1)t+=getPts(g,ri,d);return t;}
 function counterPoints(g){return (Number(g.counter)||0)*5;}
-function calculatedGrand(g){return ROWS.reduce((sum,r,ri)=>sum+(r.hidden?0:rowEarned(g,ri)),0)+counterPoints(g);}
-function calculatedDayTotal(g,d){let t=0;ROWS.forEach((r,ri)=>{if(!r.hidden&&((g.state||{})[sk(ri,d)]||0)===1)t+=getPts(g,ri,d);});return t;}
+function calculatedGrand(g){if(tamaraCycleActive)return Array.from({length:DAYS},(_,i)=>calculatedDayTotal(g,i+1)).reduce((a,b)=>a+b,0)+counterPoints(g);return ROWS.reduce((sum,r,ri)=>sum+(r.hidden?0:rowEarned(g,ri)),0)+counterPoints(g);}
+function calculatedDayTotal(g,d){if(tamaraCycleActive)return calcGirlDayBase(g,d)+calcGirlDayBonus(g,d);let t=0;ROWS.forEach((r,ri)=>{if(!r.hidden&&((g.state||{})[sk(ri,d)]||0)===1)t+=getPts(g,ri,d);});return t;}
 function rankMedal(rank){return rank===1?'🥇':rank===2?'🥈':rank===3?'🥉':'#'+rank;}
 function rankItemClass(rank){return rank===1?'t1':rank===2?'t2':rank===3?'t3':'';}
 function rankNumClass(rank){return rank===1?'r1':rank===2?'r2':rank===3?'r3':'';}
@@ -839,11 +840,15 @@ async function loadData(){
     const res=await rpc('mgr_get',{p_key:MGR_KEY});
     if(!res)throw new Error('invalid key');
     const rows=res.rows||[];
+    tamaraCycleActive=false;
     applyConfig(res);
     if(currentGroup?.code==='g1-c2b05'){
       const legacy=rows.filter(r=>!r.payload?.rajab?.cycle);
       // Archive before changing the schema or excluding prior-cycle rows.
-      preservePreviousArchive(mapManagerRows(legacy));
+      preservePreviousArchive(mapManagerRows(legacy),rows.some(r=>r.payload?.rajab?.cycle==='tamara-rajab-1448-start'));
+      tamaraCycleActive=true;
+      const rajabPairsKey='manager_pair_groups_v2_'+currentGroup.id+':tamara-rajab-1448-start';
+      if(PAIRS_KEY!==rajabPairsKey){PAIRS_KEY=rajabPairsKey;pairGroupsByPeriod=loadPairGroups();}
       applyConfig({...res,config:tamaraRajabConfig(res.config||{})});
       girlsData=mapManagerRows(rows.filter(r=>r.payload?.rajab?.cycle==='tamara-rajab-1448-start'));
       renderTamaraRajab();
@@ -876,7 +881,7 @@ function makePreviousArchive(girls){
   return {version:1,group:'g1-c2b05',savedAt:new Date().toISOString(),count:girls.length,rankings:[...periods,total]};
 }
 function validPreviousArchive(a){return a?.version===1&&a.group==='g1-c2b05'&&Array.isArray(a.rankings)&&a.rankings.length===4&&a.rankings.every(Array.isArray);}
-function preservePreviousArchive(girls){
+function preservePreviousArchive(girls,hasNewRows=false){
   if(currentGroup?.code!=='g1-c2b05')return;
   document.getElementById('previousArchive').hidden=false;
   try{
@@ -884,12 +889,13 @@ function preservePreviousArchive(girls){
     if(validPreviousArchive(stored))previousArchive=stored;
     else if(girls.length){
       const snapshot=makePreviousArchive(girls);
+      snapshot.possiblyIncomplete=hasNewRows;
       localStorage.setItem(PREVIOUS_ARCHIVE_KEY,JSON.stringify(snapshot));
       previousArchive=snapshot;
     }
   }catch(e){
     // Keep the snapshot exportable even when device storage is unavailable.
-    if(!previousArchive&&girls.length)previousArchive=makePreviousArchive(girls);
+    if(!previousArchive&&girls.length){previousArchive=makePreviousArchive(girls);previousArchive.possiblyIncomplete=hasNewRows;}
   }
   renderPreviousArchive();
 }
@@ -901,7 +907,7 @@ function renderPreviousArchive(){
     list.textContent='';document.getElementById('previousArchiveExport').disabled=true;return;
   }
   let persisted=false;try{persisted=validPreviousArchive(JSON.parse(localStorage.getItem(PREVIOUS_ARCHIVE_KEY)||'null'));}catch(e){}
-  meta.textContent=(persisted?'نسخة محفوظة على هذا الجهاز':'نسخة غير محفوظة على الجهاز — حمّلي Excel الآن')+' · '+previousArchive.count+' بنت · '+new Date(previousArchive.savedAt).toLocaleString('ar')+' — لا تتغير مع النتائج الجديدة.';
+  meta.textContent=(persisted?'نسخة محفوظة على هذا الجهاز':'نسخة غير محفوظة على الجهاز — حمّلي Excel الآن')+' · '+previousArchive.count+' بنت · '+new Date(previousArchive.savedAt).toLocaleString('ar')+' — لا تتغير مع النتائج الجديدة.'+(previousArchive.possiblyIncomplete?' تنبيه: بعض نتائج رجب وصلت قبل حفظ هذه النسخة، لذلك قد تكون ناقصة.':'');
   document.querySelectorAll('#previousArchiveTabs button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===previousArchiveTab)));
   const rows=previousArchive.rankings[previousArchiveTab];
   list.innerHTML=rows.length?rows.map(x=>'<div class="rank-item '+rankItemClass(x.rank)+'"><div class="rnum '+rankNumClass(x.rank)+'">'+rankMedal(x.rank)+'</div><div class="rinfo"><div class="rname">'+esc(x.name)+'</div><div class="rmeta">'+(x.pct===null?'—':x.pct+'%')+' · '+x.days+'/'+(previousArchiveTab===3?30:10)+' أيام</div></div><div class="rpts">'+x.points+' نقطة</div></div>').join(''):'<div class="empty">لا توجد نتائج لهذه الفترة</div>';
