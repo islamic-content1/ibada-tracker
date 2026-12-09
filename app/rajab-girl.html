@@ -375,7 +375,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#384811;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2026.12.09.5";
+window.APP_VERSION = "2026.12.09.6";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1118,7 +1118,7 @@ html[data-mode="dark"] .ip-grp .gn{color:#efe4cc!important}html[data-mode="dark"
   <div class="cust"><input id="iaInp" type="text" inputmode="numeric" placeholder="مثلاً 250" onkeydown="if(event.key==='Enter')istAskCustom()"><button type="button" onclick="istAskCustom()">أضيفي</button></div>
   <a class="ia-skip" id="iaSkip" role="button" tabindex="0" onclick="istAskClose()">لاحقاً</a>
 </div></div>
-<div id="istCele" class="ist-cele"><div><span>🎉</span><b id="celeT"></b></div></div>
+
 <div class="rj-notif" id="rjNotif"><img src="icon.png" alt=""><div class="nt"><b>برنامج عبادة 🌙</b>لسا ما سجّلتي عبادة اليوم.. رجب شهر الزرع، لا يفوتك<br><small>الآن</small></div></div>
 
 <div id="extraSheet" class="ex-ov" onclick="if(event.target===this)closeExtra()"><div class="ex-box"><div class="ex-head"><b id="exTitle"></b><button type="button" onclick="closeExtra()">✕</button></div><div class="ex-body" id="exBody"></div></div></div>
@@ -1921,7 +1921,7 @@ function istPct(tot){return Math.min(100,tot/RJ.goal*100);}
 function istRender(){
   const mine=istMine(),tot=mine,p=istPct(tot);
   document.getElementById('istTot').textContent=rjFmt(tot);
-  document.getElementById('istGoalLine').innerHTML=tot>=RJ.goal?'<b class="over">وصلتِ هدفك، تقبّل الله</b> · '+rjFmt(tot):'<span>'+rjFmt(tot)+'</span> من '+rjFmt(RJ.goal)+' · باقي <span>'+rjFmt(RJ.goal-tot)+'</span>';
+  document.getElementById('istGoalLine').innerHTML=tot>=RJ.goal?'<span>'+rjFmt(tot)+'</span> من '+rjFmt(RJ.goal):'<span>'+rjFmt(tot)+'</span> من '+rjFmt(RJ.goal)+' · باقي <span>'+rjFmt(RJ.goal-tot)+'</span>';
   document.getElementById('istPct').textContent=Math.floor(p)+'%';
   document.getElementById('istPill').textContent=Math.floor(p)+'%';
   document.getElementById('istBar').style.width=p+'%';
@@ -1957,20 +1957,14 @@ function istAdd(n,silent,ok){
   n=parseInt(n,10);if(!(n>0)){showToast('أدخلي عدد صحيح');return false;}
   if(n>IST_MAX){showToast('أعلى رقم بالمرة الوحدة '+rjFmt(IST_MAX));return false;}
   if(n>=IST_ASK&&!ok){rjConfirm('متأكدة؟','بدك تضيفي '+rjFmt(n)+' استغفار لعدّادك؟','أضيفي '+rjFmt(n),'لا، رجعيني',()=>istAdd(n,silent,true));return 'wait';}
-  const before=istPct(istMine());
   rjSet('rj_ist_mine',istMine()+n);rjSet('rj_ist_last',n);istTodayAdd(n);
-  istQueue(n);const off=!navigator.onLine;istFlush();
+  istQueue(n);istFlush();
   istRender();
-  const after=istPct(istMine());
-  const ms=[25,50,75,100].find(m=>before<m&&after>=m);
-  if(ms)istCele(ms===100?'وصلتِ هدفك! ٧٠,٠٠٠ استغفار، تقبّل الله منك':'وصلتِ '+ms+'% من هدفك');
-  else if(off)showToast('انحفظ عندك، ابعتي نتائجك لما يرجع النت');
-  else if(!silent)showToast('تقبّل الله، صرتِ '+Math.floor(after)+'% من هدفك');
+  showToast('تقبّل الله منكِ');
   return true;
 }
 
 function istUndo(){const l=rjGet('rj_ist_last',0);if(!l)return;rjSet('rj_ist_mine',Math.max(0,istMine()-l));rjSet('rj_ist_last',0);istTodayAdd(-l);istQueue(-l);istRender();}
-function istCele(t){const c=document.getElementById('istCele');document.getElementById('celeT').textContent=t;c.classList.add('show');setTimeout(()=>c.classList.remove('show'),2800);}
 // الصفحة الكاملة (بترجع بزر الرجوع تبع الموبايل كمان)
 function istOpen(){const pg=document.getElementById('istPage');pg.querySelector('.ip-scene').classList.add('rjld');istAutoRender();pg.classList.add('show');pg.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';try{history.pushState({ist:1},'');}catch(e){}tsbRender();}
 function istHide(){const pg=document.getElementById('istPage');pg.classList.remove('show');pg.setAttribute('aria-hidden','true');document.body.style.overflow='';}
@@ -2019,7 +2013,7 @@ function tsbReset(){const n=rjGet('rj_tsb',0);if(!n)return;rjConfirm('تصفير
 let iaDay=0;
 function istAsk(ri,d){
   iaDay=d;
-  if(rjGet('rj_ist_auto',0)){const g=(typeof getGoalVal==='function'&&getGoalVal(ri))||200;istAskPick.ok=1;istAskPick(g);istAskPick.ok=0;showToast('انضاف '+rjFmt(g)+' (كميتك) لعدّادك');return;}document.getElementById('iaT').textContent='تقبّل الله ✓';document.getElementById('iaP').textContent='كم مرة استغفرتِ اليوم؟ بينضاف لعدّادك';document.getElementById('iaChips').style.display='';document.getElementById('iaSkip').textContent='لاحقاً';const g=(typeof getGoalVal==='function'&&getGoalVal(ri))||200;
+  if(rjGet('rj_ist_auto',0)){const g=(typeof getGoalVal==='function'&&getGoalVal(ri))||200;istAskPick.ok=1;istAskPick(g);istAskPick.ok=0;return;}document.getElementById('iaT').textContent='تقبّل الله ✓';document.getElementById('iaP').textContent='كم مرة استغفرتِ اليوم؟ بينضاف لعدّادك';document.getElementById('iaChips').style.display='';document.getElementById('iaSkip').textContent='لاحقاً';const g=(typeof getGoalVal==='function'&&getGoalVal(ri))||200;
   const opts=[g].concat([100,300,600].filter(x=>x!==g));
   document.getElementById('iaChips').innerHTML=opts.map((v,i)=>'<button type="button" class="'+(i?'':'on')+'" onclick="istAskPick('+v+')">'+arN(v)+(i?'':'<small>كميتك</small>')+'</button>').join('');
   document.getElementById('iaInp').value='';document.getElementById('iaAuto').style.display='';
@@ -2094,7 +2088,11 @@ function sdAward(name){const day=sdKey(),a=[...new Set(sdList())];
   sdFly(()=>{const b=document.getElementById('sdBtn');
     b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse');
     try{navigator.vibrate&&navigator.vibrate(15);}catch(e){}
-    showToast('زرعتِ بذرة اليوم 🌱');if([10,20,30].includes(a.length))sdLeaves();});}
+    const milestone=[10,20,30].includes(a.length);
+    showToast(milestone?'جمعتِ '+a.length+' بذرة 🌱':'زرعتِ بذرة اليوم 🌱');
+    if(milestone)sdLeaves();
+  });
+}
 function sdFly(done){const from=document.getElementById('sendBtn').getBoundingClientRect(),to=document.getElementById('sdBtn').getBoundingClientRect();
   if(matchMedia('(prefers-reduced-motion:reduce)').matches||!from.width||!to.width){done();return;}
   const el=document.createElement('div');el.className='sd-fly';el.innerHTML='<img src="files/rajab/seed.webp" alt="">';document.body.appendChild(el);
