@@ -1222,7 +1222,7 @@ function load(){
   try{const cv=_ls.getItem(COUNTERK);if(cv)counterVal=parseInt(cv)||0;}catch(e){}
   try{
     let gv=_ls.getItem(GOALK);
-    if(gv===null){gv=_ls.getItem('ibada_goals_v3')||'{}';_ls.setItem(GOALK,gv);}
+    if(gv===null){gv='{}';_ls.setItem(GOALK,gv);}
     personalGoals=JSON.parse(gv)||{};
   }catch(e){}
   GOAL_NORMALIZE_ROWS.forEach(ri=>{
