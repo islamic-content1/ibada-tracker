@@ -375,7 +375,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#384811;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2026.12.09.13";
+window.APP_VERSION = "2026.12.09.14";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1845,6 +1845,8 @@ async function boot(){
     try{localStorage.setItem('ibada_group_code',GROUP_CODE);}catch(e){}
   }catch(e){console.error(e);msg.textContent='تعذر تحميل البرنامج، تحققي من الإنترنت وأعيدي المحاولة';return;}
   load();loadAppearance();
+  // The stored girl's identity is loaded asynchronously. Paint only after it is available.
+  bellReady=true;bellPaint();
   // آخر فترة أيام فتحتها البنت
   try{const dp=parseInt(_ls.getItem(DAYPAGE_KEY),10);if(dp>=0&&dp<=2){dayPage=dp;document.querySelectorAll('#dayPages .day-page-btn').forEach((b,i)=>b.classList.toggle('active',i===dayPage));}}catch(e){}
   build();buildGoalsSection();rjInit();
@@ -2102,7 +2104,7 @@ let nmPend=null;
 function myName(){return ((document.getElementById('userName')||{}).value||'').trim();}
 function nmClose(){document.getElementById('nmAsk').classList.remove('show');nmPend=null;}
 function nmOk(){const v=document.getElementById('nmInp').value.trim();if(!v){document.getElementById('nmInp').focus();return;}
-  document.getElementById('userName').value=v;try{save();}catch(e){}const p=nmPend;nmClose();chInbox().then(()=>{if(p)chAns(p[0],p[1]);});}
+  document.getElementById('userName').value=v;try{save();}catch(e){}const p=nmPend;nmClose();bellPaint();chInbox().then(()=>{if(p)chAns(p[0],p[1]);});}
 async function chAns(id,done){
   if(!myName()){nmPend=[id,done];document.getElementById('nmInp').value='';document.getElementById('nmAsk').classList.add('show');setTimeout(()=>document.getElementById('nmInp').focus(),50);return;}
   const name=myName();if(chBusy)return;chBusy=true;
@@ -2118,7 +2120,7 @@ async function chAns(id,done){
     setTimeout(()=>document.getElementById('bdCele').classList.add('show'),180);try{navigator.vibrate&&navigator.vibrate([30,40,30]);}catch(e){}}
   else showToast('ولا يهمك، في تحدّيات جاية إن شاء الله');
   bdRender();
-  }catch(e){showToast('تعذر حفظ الإجابة — تأكدي من الإنترنت أو انتهاء وقت التحدّي');await chInbox();}finally{chBusy=false;}
+  }catch(e){showToast('تعذر حفظ الإجابة — تأكدي من الإنترنت أو انتهاء وقت التحدّي');await chInbox();}finally{chBusy=false;bellPaint();}
 }
 let bdTabN=1;
 function bdFmtDay(k){const p=k.split('-');return (+p[2])+'/'+(+p[1]);}
@@ -2224,15 +2226,15 @@ function iosGuideClose(){const g=document.getElementById('iosGuide');g.hidden=tr
 // No demo notification traffic on the live group.
 const RJ_PUSH_KEY='BGYT-aQUcMg6gegltsdm-m-vPoaQwdIgFDyKhTDAIX-mdIxap2eGZ7kfw9pfTeTNxem1uR9DasFcJMkvFUE7Wj8';
 const RJ_SW='./rajab-girl-sw.js?v='+encodeURIComponent(window.APP_VERSION||'2026.12.09.11');
-let bellBusy=false,bellRegPromise=null;
+let bellBusy=false,bellReady=false,bellRegPromise=null;
 function bellStorage(){return RAJAB_STORE+'push-owner';}
 function bellOwner(){try{return JSON.parse(_ls.getItem(bellStorage())||'null');}catch{return null;}}
 function bellPaint(){
   const b=document.getElementById('rjBtn');if(!b)return;
-  const owner=bellOwner(),on=!!(owner&&owner.name===myName()&&typeof Notification!=='undefined'&&Notification.permission==='granted');
+  const owner=bellOwner(),on=bellReady&&!!(owner&&owner.name===myName()&&typeof Notification!=='undefined'&&Notification.permission==='granted');
   const img=b.querySelector('img');if(img)img.src='files/icons/bell-'+(on?'on':'off')+'.webp';
   b.setAttribute('aria-label',on?'الإشعارات مفعّلة — اضغطي للإيقاف':'الإشعارات غير مفعّلة — اضغطي للتفعيل');
-  b.setAttribute('aria-pressed',String(on));b.disabled=bellBusy;
+  b.setAttribute('aria-pressed',String(on));b.disabled=bellBusy||!bellReady;
 }
 function pushKey(s){const raw=atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-s.length%4)%4));return Uint8Array.from(raw,c=>c.charCodeAt(0));}
 async function rajabWorker(){
@@ -2247,7 +2249,7 @@ async function rajabWorker(){
   });
 }
 async function bellTap(){
-  if(bellBusy)return;
+  if(bellBusy||!bellReady)return;
   if(!myName()){showToast('اكتبي اسمك أولاً لتفعيل الإشعارات');document.getElementById('userName')?.focus();return;}
   if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){
     if(!rjInstalled()){iosGuideShow(true);showToast('ثبّتي البرنامج أولاً ثم افتحيه من الأيقونة');}
@@ -2286,6 +2288,8 @@ async function bellTap(){
   finally{bellBusy=false;bellPaint();}
 }
 document.addEventListener('DOMContentLoaded',bellPaint);
+window.addEventListener('pageshow',bellPaint);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)bellPaint();});
 document.getElementById('userName')?.addEventListener('change',bellPaint);
 // الأرقام العربية بأي خانة بتتحول لإنجليزي
 document.addEventListener('input',function(e){
