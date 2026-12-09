@@ -375,7 +375,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#384811;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2026.12.09.4";
+window.APP_VERSION = "2026.12.09.5";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1771,7 +1771,10 @@ function rjPatchCfg(cfg){
   R.forEach(r=>{
     if(!r.bonus)return;
     const name=String(r.ibada||'').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا');
-    if(/خواتيم\s+ال\s*عمران|تسابيح|قضاء\s+فرض/.test(name))r.cat='القيام';
+    if(/خواتيم\s+ال\s*عمران/.test(name)){
+      r.cat='القيام';
+      r.ibadaHtml='قراءة خواتيم آل عمران';
+    }else if(/تسابيح|قضاء\s+فرض/.test(name))r.cat='القيام';
     else if(/طلب\s+علم|صيام/.test(name))r.cat='التزكية';
   });
   cfg.ROWS=R;return cfg;
