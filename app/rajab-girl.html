@@ -375,7 +375,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#384811;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2026.12.09.12";
+window.APP_VERSION = "2026.12.09.13";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1640,10 +1640,10 @@ async function sendToManager(){
     const seeds=[...new Set(sdList())],day=sdKey();
     const award=todayFilled&&!seeds.includes(day)&&seeds.length<30;
     payload.rajab=rajabSnapshot(award?[...seeds,day]:seeds);
-    const queued=rjGet('rj_ist_q',[]).length;
+    // Istighfar events are acknowledged only by their own live sync RPC.
     await rpc('submit_entry',{p_code:GROUP_CODE,p_name:name,p_grand:grand,p_avg:String(avg),p_filled:filled,p_day_totals:dayTotals,p_payload:payload});
     try{_ls.removeItem('ibada_fresh_start');}catch(e){}
-    rjSet('rj_ist_q',rjGet('rj_ist_q',[]).slice(queued));istRender();
+    istFlush();istRender();
     const bar=document.getElementById('statusBar');
     bar.style.display='block';bar.className='status-bar ok';bar.textContent='✓ تم إرسال نتائجك بنجاح!';
     if(award)sdAward(name);else showToast('تم الإرسال ✓');
@@ -1850,7 +1850,7 @@ async function boot(){
   build();buildGoalsSection();rjInit();
   msg.remove();
   tryRestore();
-  document.getElementById('userName').addEventListener('change',()=>{sdPaint();istRender();chRender();chInbox();tryRestore();});
+  document.getElementById('userName').addEventListener('change',()=>{sdPaint();istRender();istFlush();chRender();chInbox();tryRestore();});
 }
 // ===== رجب =====
 // التواريخ تقريبية حسب رؤية الهلال
@@ -1916,7 +1916,7 @@ function rjInit(){
   istRender();istFlush();chRender();chInbox();
 }
 // عداد الاستغفار الشخصي — يحفظ محلياً ويرسل مع النتائج
-const RJ_PRIVATE_KEYS=new Set(['rj_seeds','rj_seed_celebrated','rj_ist_mine','rj_ist_today','rj_ist_last','rj_ist_q','rj_ist_days','rj_ist_auto','rj_tsb','rj_ch']);
+const RJ_PRIVATE_KEYS=new Set(['rj_seeds','rj_seed_celebrated','rj_ist_mine','rj_ist_today','rj_ist_last','rj_ist_last_day','rj_ist_q','rj_ist_days','rj_ist_auto','rj_tsb','rj_ch']);
 function rjStorageKey(k){
   if(!RJ_PRIVATE_KEYS.has(k))return k;
   const name=(document.getElementById('userName')?.value||'').trim();
@@ -1930,8 +1930,7 @@ function rajabSnapshot(seeds=sdList()){
 function restoreRajab(payload){
   const r=payload?.rajab;
   if(!r||r.version!==1||r.cycle!==RAJAB_CYCLE)return;
-  const pending=rjGet('rj_ist_q',[]);
-  if(!pending.length){rjSet('rj_ist_mine',Math.max(0,Number(r.istighfar)||0));rjSet('rj_ist_today',r.istToday||{});}
+  // Istighfar is restored independently from the live counter, not an older submission.
   if(Array.isArray(r.seeds))rjSet('rj_seeds',[...new Set([...sdList(),...r.seeds.filter(k=>typeof k==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(k))])].sort().slice(0,30));
   sdPaint();istRender();
 }
@@ -1954,16 +1953,41 @@ function istRender(){
   const td=istTodayN();
   document.getElementById('istMine').textContent='';document.getElementById('istMine').previousSibling&&(document.getElementById('istMine').previousSibling.textContent='');
   const q=rjGet('rj_ist_q',[]);
-  document.getElementById('istToday').innerHTML='اليوم: <b>'+rjFmt(td)+'</b> من <b>'+rjFmt(RJ.daily)+'</b> <small class="gdi">(الورد المقترح)</small>'+(last?' <a onclick="istUndo()">تراجعي</a>':'')+(q.length?'<div class="wq">محفوظ عندك · ابعتي نتائجك للمزامنة</div>':'');
+  document.getElementById('istToday').innerHTML='اليوم: <b>'+rjFmt(td)+'</b> من <b>'+rjFmt(RJ.daily)+'</b> <small class="gdi">(الورد المقترح)</small>'+(last?' <a onclick="istUndo()">تراجعي</a>':'')+(q.length?'<div class="wq">محفوظ عندك · تتم المزامنة تلقائياً عند الاتصال</div>':'');
 }
 // كم أضافت اليوم
-function istTodayN(){const o=rjGet('rj_ist_today',{});return o.d===rjKeyDay(rjToday())?(o.n||0):0;}
-function istTodayAdd(n){const k=rjKeyDay(rjToday());const o=rjGet('rj_ist_today',{});const cur=o.d===k?(o.n||0):0;rjSet('rj_ist_today',{d:k,n:Math.max(0,cur+n)});}
-// طابور الإرسال: إذا ما في نت بينحفظ وبينبعت لما يرجع
-function istQueue(n){const q=rjGet('rj_ist_q',[]);q.push({n:n,t:Date.now()});rjSet('rj_ist_q',q);}
-// Keep local changes pending until the girl sends her results to her real group.
-function istFlush(){istRender();}
-window.addEventListener('online',istRender);
+function istDayKey(t=Date.now()){const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Hebron',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(t)).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day;}
+function istTodayN(){const o=rjGet('rj_ist_today',{});return o.d===istDayKey()?(o.n||0):0;}
+function istTodayAdd(n,day=istDayKey()){const k=istDayKey();if(day!==k)return;const o=rjGet('rj_ist_today',{});const cur=o.d===k?(o.n||0):0;rjSet('rj_ist_today',{d:k,n:Math.max(0,cur+n)});}
+function istQueue(n,day=istDayKey()){const q=rjGet('rj_ist_q',[]);q.push({id:crypto.randomUUID(),n,day});rjSet('rj_ist_q',q);}
+const istSyncing=new Set();
+async function istFlush(){
+  const name=myName();if(!name||!navigator.onLine||istSyncing.has(name))return;
+  const token=chToken();
+  const keys=Object.fromEntries(['rj_ist_q','rj_ist_mine','rj_ist_today'].map(k=>[k,rjStorageKey(k)]));
+  const get=(k,d)=>{try{return JSON.parse(_ls.getItem(keys[k])||'null')??d;}catch{return d;}};
+  const put=(k,v)=>_ls.setItem(keys[k],JSON.stringify(v));
+  istSyncing.add(name);
+  try{
+    // Upgrade any locally queued entries from the previous version without losing them.
+    const queue=get('rj_ist_q',[]).map(e=>({id:e.id||crypto.randomUUID(),n:e.n,day:e.day||istDayKey(e.t||Date.now())}));
+    put('rj_ist_q',queue);
+    const batch=queue.slice(0,100);
+    const res=await rpc('tamara_ist_sync',{p_code:GROUP_CODE,p_name:name,p_token:token,p_events:batch});
+    if(!res||!Number.isFinite(Number(res.total))||!res.day)throw Error('invalid sync response');
+    const sent=new Set(batch.map(e=>e.id));
+    const rest=get('rj_ist_q',[]).filter(e=>!sent.has(e.id));
+    put('rj_ist_q',rest);
+    put('rj_ist_mine',Math.max(0,Number(res.total)+rest.reduce((n,e)=>n+Number(e.n),0)));
+    put('rj_ist_today',{d:res.day,n:Math.max(0,Number(res.today)+rest.filter(e=>e.day===res.day).reduce((n,e)=>n+Number(e.n),0))});
+    if(myName()===name)istRender();
+    if(rest.length&&myName()===name)setTimeout(istFlush,0);
+  }catch(e){console.warn('istighfar sync pending');}
+  finally{istSyncing.delete(name);}
+}
+window.addEventListener('online',()=>{istRender();istFlush();});
+setInterval(()=>{if(!document.hidden)istFlush();},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)istFlush();});
 // نافذة تأكيد عامة (بدل confirm تبع المتصفح)
 function rjConfirm(title,text,ok,cancel,onOk,onCancel){
   let el=document.getElementById('rjCf');
@@ -1977,17 +2001,18 @@ function rjConfirm(title,text,ok,cancel,onOk,onCancel){
 // إضافة رقم للمجموعة + احتفال إذا قطعنا ٢٥/٥٠/٧٥/١٠٠٪
 const IST_MAX=10000,IST_ASK=3000;
 function istAdd(n,silent,ok){
+  if(!myName()){showToast('اكتبي اسمك أولاً لحفظ استغفارك');return false;}
   n=parseInt(n,10);if(!(n>0)){showToast('أدخلي عدد صحيح');return false;}
   if(n>IST_MAX){showToast('أعلى رقم بالمرة الوحدة '+rjFmt(IST_MAX));return false;}
   if(n>=IST_ASK&&!ok){rjConfirm('متأكدة؟','بدك تضيفي '+rjFmt(n)+' استغفار لعدّادك؟','أضيفي '+rjFmt(n),'لا، رجعيني',()=>istAdd(n,silent,true));return 'wait';}
-  rjSet('rj_ist_mine',istMine()+n);rjSet('rj_ist_last',n);istTodayAdd(n);
+  rjSet('rj_ist_mine',istMine()+n);rjSet('rj_ist_last',n);rjSet('rj_ist_last_day',istDayKey());istTodayAdd(n);
   istQueue(n);istFlush();
   istRender();
   showToast('تقبّل الله منكِ');
   return true;
 }
 
-function istUndo(){const l=rjGet('rj_ist_last',0);if(!l)return;rjSet('rj_ist_mine',Math.max(0,istMine()-l));rjSet('rj_ist_last',0);istTodayAdd(-l);istQueue(-l);istRender();}
+function istUndo(){const l=rjGet('rj_ist_last',0);if(!l)return;const day=rjGet('rj_ist_last_day',istDayKey());rjSet('rj_ist_mine',Math.max(0,istMine()-l));rjSet('rj_ist_last',0);istTodayAdd(-l,day);istQueue(-l,day);istRender();istFlush();}
 // الصفحة الكاملة (بترجع بزر الرجوع تبع الموبايل كمان)
 function istOpen(){const pg=document.getElementById('istPage');pg.querySelector('.ip-scene').classList.add('rjld');istAutoRender();pg.classList.add('show');pg.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';try{history.pushState({ist:1},'');}catch(e){}tsbRender();}
 function istHide(){const pg=document.getElementById('istPage');pg.classList.remove('show');pg.setAttribute('aria-hidden','true');document.body.style.overflow='';}
