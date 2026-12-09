@@ -375,7 +375,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#384811;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2026.12.09.6";
+window.APP_VERSION = "2026.12.09.7";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1893,7 +1893,7 @@ function rjInit(){
   istRender();istFlush();chRender();chInbox();
 }
 // عداد الاستغفار الشخصي — يحفظ محلياً ويرسل مع النتائج
-const RJ_PRIVATE_KEYS=new Set(['rj_seeds','rj_ist_mine','rj_ist_today','rj_ist_last','rj_ist_q','rj_ist_days','rj_ist_auto','rj_tsb','rj_ch']);
+const RJ_PRIVATE_KEYS=new Set(['rj_seeds','rj_seed_celebrated','rj_ist_mine','rj_ist_today','rj_ist_last','rj_ist_q','rj_ist_days','rj_ist_auto','rj_tsb','rj_ch']);
 function rjStorageKey(k){
   if(!RJ_PRIVATE_KEYS.has(k))return k;
   const name=(document.getElementById('userName')?.value||'').trim();
@@ -2088,9 +2088,8 @@ function sdAward(name){const day=sdKey(),a=[...new Set(sdList())];
   sdFly(()=>{const b=document.getElementById('sdBtn');
     b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse');
     try{navigator.vibrate&&navigator.vibrate(15);}catch(e){}
-    const milestone=[10,20,30].includes(a.length);
-    showToast(milestone?'جمعتِ '+a.length+' بذرة 🌱':'زرعتِ بذرة اليوم 🌱');
-    if(milestone)sdLeaves();
+    showToast('زرعتِ بذرة اليوم 🌱');
+    if(document.getElementById('sdPage').classList.contains('show')){sdRender();sdCelebrateOnOpen();}
   });
 }
 function sdFly(done){const from=document.getElementById('sendBtn').getBoundingClientRect(),to=document.getElementById('sdBtn').getBoundingClientRect();
@@ -2105,7 +2104,24 @@ function sdFly(done){const from=document.getElementById('sendBtn').getBoundingCl
 function sdLeaves(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const fx=document.getElementById('sdFx');
   for(let i=0;i<14;i++){const l=document.createElement('i');l.className='sd-leaf';l.style.left=(Math.random()*100)+'vw';l.style.animationDuration=(2.4+Math.random()*1.8)+'s';l.style.animationDelay=(Math.random()*.6)+'s';
     l.style.setProperty('--dx',((Math.random()-.5)*120)+'px');l.style.setProperty('--rot',((Math.random()-.5)*720)+'deg');fx.appendChild(l);setTimeout(()=>l.remove(),5200);}}
-// Read-only garden preview, never writes seeds to storage or server.
+// Celebrate each milestone inside the garden, once per girl and cycle.
+let sdCelebrationTimer=null;
+function sdCelebrateOnOpen(){
+  clearTimeout(sdCelebrationTimer);
+  const page=document.getElementById('sdPage');
+  if(!page.classList.contains('show'))return;
+  const owner=rjStorageKey('rj_seed_celebrated');
+  const count=new Set(sdList()).size;
+  const seen=Number(rjGet('rj_seed_celebrated',0))||0;
+  const milestone=[10,20,30].filter(n=>n<=count&&n>seen).pop();
+  if(!milestone)return;
+  sdCelebrationTimer=setTimeout(()=>{
+    if(!page.classList.contains('show')||owner!==rjStorageKey('rj_seed_celebrated'))return;
+    rjSet('rj_seed_celebrated',milestone);
+    showToast('جمعتِ '+milestone+' بذرة 🌱');
+    sdLeaves();
+  },350);
+}
 
 function sdHijri(k){
   const d=new Date(k+'T12:00:00'),n=rjDayNumber(d);
@@ -2125,8 +2141,8 @@ function sdRender(){
   g.innerHTML=days.map(k=>{const on=got.has(k),isT=k===today;
     return '<div class="sd-plot'+(on?' on':'')+(isT?' today':'')+(on&&isT?' new':'')+'" role="listitem"><div class="sd-hole"><img src="files/rajab/seed.webp" alt="'+(on?'بذرة مجموعة':'بذرة لسا ما انجمعت')+'"></div><small>'+sdHijri(k)+'</small></div>';}).join('');
 }
-function sdOpen(){sdRender();const pg=document.getElementById('sdPage');pg.classList.add('show');pg.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';if(!history.state?.sd){try{history.pushState({sd:1},'');}catch(e){}}}
-function sdHide(){const pg=document.getElementById('sdPage');pg.classList.remove('show');pg.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+function sdOpen(){sdRender();const pg=document.getElementById('sdPage');pg.classList.add('show');pg.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';if(!history.state?.sd){try{history.pushState({sd:1},'');}catch(e){}}sdCelebrateOnOpen();}
+function sdHide(){clearTimeout(sdCelebrationTimer);document.getElementById('sdFx').replaceChildren();const pg=document.getElementById('sdPage');pg.classList.remove('show');pg.setAttribute('aria-hidden','true');document.body.style.overflow='';}
 function sdClose(){if(history.state&&history.state.sd)history.back();else sdHide();}
 window.addEventListener('popstate',()=>{if(document.getElementById('sdPage').classList.contains('show'))sdHide();});
 function bdOpen(){bdRender();const pg=document.getElementById('bdPage');pg.classList.add('show');pg.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';try{history.pushState({bd:1},'');}catch(e){}}
