@@ -375,7 +375,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#384811;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2026.12.09.8";
+window.APP_VERSION = "2026.12.09.9";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1420,6 +1420,14 @@ function build(){
   // الصفوف المعروضة بالجدول الأساسي: بدون البونص، والأذكار الثلاثة بصف واحد
   const mainRows=ROWS.map((r,ri)=>ri).filter(ri=>!ROWS[ri].hidden&&!ROWS[ri].bonus&&!(AZKAR_TRIO&&(ri===1||ri===2)));
   const bonusRows=ROWS.map((r,ri)=>ri).filter(ri=>!ROWS[ri].hidden&&ROWS[ri].bonus);
+  // Place repentance next to the existing need prayer in display order only.
+  [mainRows,bonusRows].forEach(indices=>{
+    const h=indices.findIndex(i=>ROWS[i].ibada==='ركعتين حاجة');
+    const t=indices.findIndex(i=>ROWS[i].ibada==='ركعتين توبة');
+    if(h<0||t<0)return;
+    const [ri]=indices.splice(t,1);
+    indices.splice(indices.findIndex(i=>ROWS[i].ibada==='ركعتين حاجة')+1,0,ri);
+  });
   const abbr={'بونص':'بونص','الأذكار':'أذكار','القرآن':'قرآن','القيام':'قيام','الصلاة':'صلاة','الذكر':'ذكر','التزكية':'تزكية','صدقة':'صدقة'};
 
   function ibadaCell(r){
@@ -1757,11 +1765,24 @@ function quoteStep(d){setQuote(quoteIdx+d);}
 const TASBIH_FORMS=['سبحان الأحد الصمد','سبحان الله الرؤوف','سبحان الحي القيوم'];
 function rjPatchCfg(cfg){
   cfg=JSON.parse(JSON.stringify(cfg));const R=cfg.ROWS||[];const find=n=>R.findIndex(r=>r&&r.ibada===n);
-  const hj=find('ركعتين حاجة');if(hj>=0)R[hj].ibadaHtml='ركعتين حاجة <b class="rj-yas">بسورة يس</b>';
+  const hj=find('ركعتين حاجة');
+  if(hj>=0){delete R[hj].ibadaHtml;}
+  // Hide the former activity without shifting existing saved cell indices.
+  const motherRows=[];
+  R.forEach((r,i)=>{
+    const label=String(r.ibada||'').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا');
+    if(/مساعدة\s+الام/.test(label)){r.hidden=true;motherRows.push(i);}
+  });
+  if(motherRows.length){
+    cfg.GOAL_ITEMS=(cfg.GOAL_ITEMS||[]).filter(g=>!motherRows.includes(g.ri));
+    cfg.VARIABLE_BONUS_ROWS=(cfg.VARIABLE_BONUS_ROWS||[]).filter(i=>!motherRows.includes(i));
+    cfg.EDITABLE_BASIC_ROWS=(cfg.EDITABLE_BASIC_ROWS||[]).filter(i=>!motherRows.includes(i));
+  }
   const qy=find('ركعات القيام');if(qy>=0){R[qy].hidden=true;if(cfg.qiyamRow===qy)cfg.qiyamRow=-1;cfg.GOAL_ITEMS=(cfg.GOAL_ITEMS||[]).filter(g=>g.ri!==qy);cfg.VARIABLE_BONUS_ROWS=(cfg.VARIABLE_BONUS_ROWS||[]).filter(i=>i!==qy);}
   const ts=find('ركعتين تسابيح');if(ts>=0){R[ts].bonus=true;R[ts].cat='القيام';}
   const sb=find('سبحان الله وبحمده ٢٠٠');if(sb>=0){R[sb].ibada='تسبيح';R[sb].tasbih=true;R[sb].bonus=false;R[sb].cat='الذكر';}
   cfg.IBADA_NOTES=Object.assign({},cfg.IBADA_NOTES||{});
+  delete cfg.IBADA_NOTES['ركعتين حاجة'];
   cfg.IBADA_NOTES['تسبيح']='١٠٠ صباحاً و١٠٠ مساءً<br>أيام ١–١٠: سبحان الأحد الصمد<br>أيام ١١–٢٠: سبحان الله الرؤوف<br>أيام ٢١–٣٠: سبحان الحي القيوم';
   cfg.IBADA_NOTES['ركعتين تسابيح']='تُصلّى وقت القيام';
   cfg.IBADA_NOTES['قضاء فرض']='تُصلّى وقت القيام — لكل فرض علامتان، مثلاً فرضين = ٤. حطي ✓ وبعدين اضغطي على الرقم وعدّليه';
@@ -1777,6 +1798,8 @@ function rjPatchCfg(cfg){
     }else if(/تسابيح|قضاء\s+فرض/.test(name))r.cat='القيام';
     else if(/طلب\s+علم|صيام/.test(name))r.cat='التزكية';
   });
+  // Append after the existing Rajab additions to preserve all saved row indices.
+  if(hj>=0&&find('ركعتين توبة')<0)R.push({cat:R[hj].cat||'القيام',ibada:'ركعتين توبة',pts:R[hj].pts,bonus:!!R[hj].bonus});
   cfg.ROWS=R;return cfg;
 }
 function applyConfig(cfg){
