@@ -375,7 +375,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#384811;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2026.12.09.1";
+window.APP_VERSION = "2026.12.09.2";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1157,7 +1157,10 @@ let ROWS=[];
 
 let IBADA_NOTES={};
 
-const DAYS=30,SK='ibada_v13',NK='ibada_name_v13',EDITK='ibada_edit_v13',COUNTERK='ibada_counter_v13',GOALK='ibada_goals_v3',SCHEMA_VERSION=2;
+// A new Rajab cycle for Tamara only. Never delete another group's legacy storage.
+const RAJAB_CYCLE='tamara-rajab-1448-start';
+const RAJAB_STORE=RAJAB_CYCLE+':';
+const DAYS=30,SK=RAJAB_STORE+'state',NK=RAJAB_STORE+'name',EDITK=RAJAB_STORE+'edited',COUNTERK=RAJAB_STORE+'counter',GOALK=RAJAB_STORE+'goals',SCHEMA_VERSION=2;
 let state={},editedPts={},counterVal=0,personalGoals={};
 let dayPage=0;
 
@@ -1203,10 +1206,19 @@ function calcPtsTotal(){
 
 function load(){
   try{const s=_ls.getItem(SK);if(s)state=JSON.parse(s)}catch(e){}
-  try{const n=_ls.getItem(NK);if(n)document.getElementById('userName').value=n}catch(e){}
+  // Carry over the name only, not the previous cycle's attendance/results.
+  try{
+    let n=_ls.getItem(NK);
+    if(n===null){n=_ls.getItem('ibada_name_v13')||'';_ls.setItem(NK,n);}
+    document.getElementById('userName').value=n||'';
+  }catch(e){}
   try{const ep=_ls.getItem(EDITK);if(ep)editedPts=JSON.parse(ep)}catch(e){}
   try{const cv=_ls.getItem(COUNTERK);if(cv)counterVal=parseInt(cv)||0;}catch(e){}
-  try{const gv=_ls.getItem(GOALK);if(gv)personalGoals=JSON.parse(gv);}catch(e){}
+  try{
+    let gv=_ls.getItem(GOALK);
+    if(gv===null){gv=_ls.getItem('ibada_goals_v3')||'{}';_ls.setItem(GOALK,gv);}
+    personalGoals=JSON.parse(gv)||{};
+  }catch(e){}
   GOAL_NORMALIZE_ROWS.forEach(ri=>{
     if(Number(personalGoals[ri])===100)personalGoals[ri]=200;
     else if(Number(personalGoals[ri])===300)personalGoals[ri]=600;
@@ -1311,7 +1323,8 @@ function updateCounter(){
 
 function confirmReset(){
   document.getElementById('resetModal').classList.remove('show');
-  [SK,NK,EDITK,COUNTERK,GOALK].forEach(k=>{try{_ls.removeItem(k);}catch(e){}});
+  [SK,EDITK,COUNTERK,GOALK].forEach(k=>{try{_ls.removeItem(k);}catch(e){}});
+  try{_ls.setItem(NK,'');_ls.setItem(GOALK,'{}');}catch(e){}
   try{_ls.setItem('ibada_fresh_start','1');}catch(e){}
   state={__schemaVersion:SCHEMA_VERSION};editedPts={};counterVal=0;personalGoals={};
   document.getElementById('userName').value='';
@@ -1760,6 +1773,7 @@ async function tryRestore(){
   try{
     const p=await rpc('get_my_entry',{p_code:GROUP_CODE,p_name:name});
     if(document.getElementById('userName').value.trim()!==name)return;
+    if(p?.rajab?.cycle!==RAJAB_CYCLE)return; // Never re-import the previous program.
     restoreRajab(p);
     if(!localTable&&p&&p.state&&Object.keys(p.state).length>1){
       state=p.state;editedPts=p.editedPts||{};counterVal=Number(p.counter)||0;personalGoals=p.personalGoals||{};
@@ -1853,16 +1867,16 @@ const RJ_PRIVATE_KEYS=new Set(['rj_seeds','rj_ist_mine','rj_ist_today','rj_ist_l
 function rjStorageKey(k){
   if(!RJ_PRIVATE_KEYS.has(k))return k;
   const name=(document.getElementById('userName')?.value||'').trim();
-  return 'rajab2026:'+GROUP_CODE+':'+encodeURIComponent(name)+':'+k;
+  return RAJAB_STORE+GROUP_CODE+':'+encodeURIComponent(name)+':'+k;
 }
 function rjGet(k,d){try{const v=_ls.getItem(rjStorageKey(k));return v==null?d:JSON.parse(v);}catch(e){return d;}}
 function rjSet(k,v){try{_ls.setItem(rjStorageKey(k),JSON.stringify(v));}catch(e){}}
 function rajabSnapshot(seeds=sdList()){
-  return {version:1,istighfar:istMine(),istToday:rjGet('rj_ist_today',{}),seeds:[...new Set(seeds)].sort(),updatedAt:new Date().toISOString()};
+  return {version:1,cycle:RAJAB_CYCLE,istighfar:istMine(),istToday:rjGet('rj_ist_today',{}),seeds:[...new Set(seeds)].sort(),updatedAt:new Date().toISOString()};
 }
 function restoreRajab(payload){
   const r=payload?.rajab;
-  if(!r||r.version!==1)return;
+  if(!r||r.version!==1||r.cycle!==RAJAB_CYCLE)return;
   const pending=rjGet('rj_ist_q',[]);
   if(!pending.length){rjSet('rj_ist_mine',Math.max(0,Number(r.istighfar)||0));rjSet('rj_ist_today',r.istToday||{});}
   if(Array.isArray(r.seeds))rjSet('rj_seeds',[...new Set([...sdList(),...r.seeds.filter(k=>typeof k==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(k))])].sort().slice(0,30));
