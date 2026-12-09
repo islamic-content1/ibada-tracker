@@ -673,6 +673,7 @@ function getBasePts(g,ri,d){
   const orig=ROWS[ri].pts;
   if(EDITABLE_BASIC_ROWS.has(ri))return ep[key]!==undefined?Math.max(0,Math.min(Number(ep[key])||0,orig)):orig;
   if(!VARIABLE_BONUS_ROWS.has(ri))return orig;
+  if(tamaraCycleActive)return Math.min(getPts(g,ri,d),orig);
   if(ep[key]!==undefined)return Math.min(Number(ep[key])||0,orig);
   return orig;
 }
