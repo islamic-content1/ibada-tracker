@@ -483,10 +483,28 @@ html[data-mode="dark"] .rjm-pc{color:#e9dcc0;background:rgba(20,30,64,.85)}html[
 .rjc-board{margin-top:6px}.rjc-row b{font-size:14.5px;color:var(--tx)}
 .rjc-row .cnt{display:flex;align-items:center;gap:5px;font-weight:700;color:#a8762a;font-variant-numeric:tabular-nums}.rjc-row .cnt .med{width:16px}
 
-#tamaraHero[hidden],#tamaraRajab[hidden],#tamaraRajab [hidden]{display:none!important}
+#tamaraRefreshApp[hidden],#tamaraHero[hidden],#tamaraRajab[hidden],#tamaraRajab [hidden]{display:none!important}
 html.tamara-rajab .hdr{display:none}
 .tamara-note{padding:10px 12px;font-size:13px;color:var(--mu);line-height:1.7}
 .tamara-empty{padding:16px;text-align:center;color:var(--mu)}
+</style>
+<style>html.tamara-rajab{
+  --gD:#5c712d;--gDD:#4a5b23;--gL:#eff2e9;--gM:#a7b38b;
+  --rL:#fbecea;--rD:#b4483c;--gold:#a8822a;--goldL:#fbf5e6;
+  --bg:#fdfaf5;--sf:#ffffff;--bd:#e2d9c8;--bd2:#efe8dc;--tx:#2c2416;--mu:#7a6a52;
+  --done-bg:#eff2e9;--done-border:#cfd6bf;--done-text:#5c712d;
+  --sh:0 1px 3px rgba(60,45,20,.06),0 1px 2px rgba(60,45,20,.04);
+  --r:12px;
+--primary:var(--gD)}
+html.tamara-rajab[data-mode="dark"]{
+  --gD:#acc17c;--gDD:#c4d49f;--gL:#313626;--gM:#6e7b4e;
+  --rL:#3a2624;--rD:#e59a90;--gold:#d8b45c;--goldL:#2f2a1d;
+  --bg:#17191b;--sf:#202326;--bd:#33383c;--bd2:#2a2e32;--tx:#e8ebe9;--mu:#9aa29d;
+  --done-bg:#303524;--done-border:#535d3d;--done-text:#c4d49f;
+  --sh:0 1px 3px rgba(0,0,0,.3);
+--primary:var(--gD)}
+html.tamara-rajab[data-mode="dark"] .btn-r,html.tamara-rajab[data-mode="dark"] .pairs-add,html.tamara-rajab[data-mode="dark"] .pairs-save,html.tamara-rajab[data-mode="dark"] .day-tab.active{color:#1e250f}
+html.tamara-rajab .auth-box button{background:#536c19}html.tamara-rajab .auth-msg.ok{color:#536c19}
 </style>
 </head>
 <body>
@@ -514,6 +532,7 @@ html.tamara-rajab .hdr{display:none}
     <button type="button" onclick="closeMenu();togglePairsPanel()">👭 مجموع الثنائيات</button>
     <button type="button" onclick="closeMenu();toggleAdminPanel()">⚙️ إدارة البنات</button>
     <button type="button" onclick="closeMenu();exportExcel()">⬇ تحميل Excel</button>
+    <button type="button" id="tamaraRefreshApp" hidden onclick="closeMenu();refreshTamaraApp()">↻ تحديث التطبيق</button>
     <button type="button" id="modeBtn" onclick="closeMenu();toggleMode()">🌙 الوضع الليلي</button>
     <button type="button" id="resetAllMenu" onclick="closeMenu();resetAllGirls()" style="color:#b4483c">🗑 حذف كل البنات (بداية جديدة)</button>
   </div>
@@ -623,7 +642,7 @@ function addPairGroup(){currentPairGroups().push(['','','']);persistPairGroups()
 function deletePairGroup(index){currentPairGroups().splice(index,1);persistPairGroups();buildPairGroups();showToast('تم حذف المجموعة من هذه الفترة');}
 function clearAllPairGroups(){const groups=currentPairGroups();if(!groups.length){showToast('لا توجد مجموعات للحذف في هذه الفترة');return;}if(!confirm('حذف كل مجموعات هذه الفترة؟'))return;pairGroupsByPeriod['p'+selectedPairPeriod]=[];persistPairGroups();buildPairGroups();showToast('تم حذف مجموعات هذه الفترة');}
 
-function updateManagerThemeColor(){const meta=document.querySelector('meta[name="theme-color"]');const color=document.documentElement.dataset.mode==='dark'?'#2c3036':'#1a6b3c';if(meta)meta.setAttribute('content',color);document.documentElement.style.background=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();document.body.style.background=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();}
+function updateManagerThemeColor(){const meta=document.querySelector('meta[name="theme-color"]');const color=document.documentElement.dataset.mode==='dark'?'#2c3036':document.documentElement.classList.contains('tamara-rajab')?'#536c19':'#1a6b3c';if(meta)meta.setAttribute('content',color);document.documentElement.style.background=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();document.body.style.background=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();}
 function applyMode(mode){mode=mode==='dark'?'dark':'light';document.documentElement.dataset.mode=mode;try{localStorage.setItem('manager_mode_v1',mode)}catch(e){}const btn=document.getElementById('modeBtn');if(btn)btn.textContent=mode==='dark'?'☀️ الوضع النهاري':'🌙 الوضع الليلي';updateManagerThemeColor();}
 function toggleMode(){applyMode(document.documentElement.dataset.mode==='dark'?'light':'dark');}
 function loadAppearance(){let mode='light';try{mode=localStorage.getItem('manager_mode_v1')||'light'}catch(e){}applyMode(mode);updateManagerThemeColor();}
@@ -854,10 +873,49 @@ async function rjChSend(){
 }
 setInterval(()=>{if(!document.hidden&&currentGroup?.code==='g1-c2b05'&&!chNew)rjChLoad();},30000);
 
+let tamaraStats=[],sdAll=false,statsLoading=false;
+function fmtN(n){return Number(n).toLocaleString('en-US');}
+function plGirls(n){return n===0?'لسا ولا بنت':n===1?'بنت وحدة':n===2?'بنتين':(n<=10?n+' بنات':n+' بنت');}
+let istAll=false;
+
+function rjSdRender(){const m=Object.fromEntries(tamaraStats.map(g=>[g.name,g.seeds]));
+  const list=Object.entries(m).map(([n,c])=>({n,c})).filter(g=>g.c>0).sort((a,b)=>b.c-a.c),none=Object.entries(m).filter(([,c])=>!(c>0)).map(([n])=>n),mx=Math.max(1,...list.map(g=>g.c)),tot=list.reduce((a,g)=>a+g.c,0);
+  const el=document.getElementById('rjSd');if(!el)return;
+  el.innerHTML='<div class="rjs-head"><img src="files/rajab/sprout.webp" alt=""><div><b>الأكثر بذوراً</b><span>بذرة لكل يوم بتبعت فيه البنت برنامجها قبل ما يخلص اليوم</span></div></div>'
+   +'<div class="rjm-sum"><div class="rjm-nums"><span>زرعت المجموعة <b>'+fmtN(tot)+'</b> بذرة</span><span>'+plGirls(list.length)+' زرعن</span></div></div>'
+   +'<div class="rjm-list">'+(sdAll?list:list.slice(0,5)).map((g,i)=>'<div class="rjm-row'+(i<3?' r'+(i+1):'')+'"><span class="rk">'+(i+1)+'</span><div class="nm"><b>'+esc(g.n)+'</b><div class="mini"><i style="width:'+Math.round(g.c/mx*100)+'%"></i></div></div><div class="vl"><b>'+g.c+'</b><small>'+(g.c===1?'بذرة':g.c===2?'بذرتين':g.c<=10?'بذور':'بذرة')+'</small></div></div>').join('')
+   +(list.length>5?'<button type="button" class="rjm-all" onclick="sdAll=!sdAll;rjSdRender()">'+(sdAll?'إخفاء':'عرض الكل ('+list.length+')')+'</button>':'')+'</div>'
+   +(none.length?'<div class="rjm-none">لسا ما زرعن: <b>'+none.map(esc).join('، ')+'</b></div>':'');}
+
+function rjIstRender(){
+  // كل بنت إلها هدف شخصي ٧٠,٠٠٠
+  const list=tamaraStats.map(g=>({n:g.name,tot:g.ist})).sort((a,b)=>b.tot-a.tot);
+  const row=(g,i)=>{const p=Math.min(100,Math.floor(g.tot/70000*100)),left=Math.max(0,70000-g.tot);
+    return '<div class="rjm-row'+(i<3&&g.tot>0?' r'+(i+1):'')+'"><span class="rk">'+(i+1)+'</span><div class="nm"><b>'+esc(g.n)+'</b><div class="mini"><i style="width:'+p+'%"></i></div><small class="rji-sub">'+(left?'باقي '+fmtN(left):'وصلت الهدف ✓')+'</small></div><div class="vl"><b>'+p+'%</b><small>'+fmtN(g.tot)+'</small></div></div>';};
+  document.getElementById('rjIst').innerHTML='<div class="rjm-plain"><div class="rjm-pt"><b>رجب · شهر الاستغفار</b><small class="rji-goal">هدف كل بنت <b>70,000</b> · الورد اليومي المقترح <b>2,500</b></small></div></div>'
+   +'<div class="rjm-list">'+(istAll?list:list.slice(0,6)).map(row).join('')
+   +(list.length>6?'<button type="button" class="rjm-all" onclick="istAll=!istAll;rjIstRender()">'+(istAll?'إخفاء':'عرض الكل ('+list.length+')')+'</button>':'')+'</div>';
+}
+
+async function rjStatsLoad(){
+ if(statsLoading||currentGroup?.code!=='g1-c2b05')return;
+ statsLoading=true;
+ try{
+   const rows=await rpc('tamara_live_stats',{p_key:MGR_KEY});
+   if(!Array.isArray(rows))throw Error('invalid stats');
+   tamaraStats=rows.map(g=>({name:String(g.name),ist:Math.max(0,Number(g.ist)||0),seeds:Math.max(0,Math.min(30,Number(g.seeds)||0))}));
+   rjIstRender();rjSdRender();
+ }catch(e){console.warn('stats sync failed');}
+ finally{statsLoading=false;}
+}
+setInterval(()=>{if(!document.hidden&&currentGroup?.code==='g1-c2b05')rjStatsLoad();},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentGroup?.code==='g1-c2b05')rjStatsLoad();});
+
+function refreshTamaraApp(){const u=new URL(location.href);u.searchParams.set('v',Date.now().toString());location.replace(u.href);}
 function renderTamaraRajab(){
-  document.documentElement.classList.add('tamara-rajab');
+  document.documentElement.classList.add('tamara-rajab');updateManagerThemeColor();
   document.getElementById('tamaraHero').hidden=false;
-  document.getElementById('tamaraRajab').hidden=false;
+  document.getElementById('tamaraRajab').hidden=false;document.getElementById('tamaraRefreshApp').hidden=false;
   document.getElementById('resetAllMenu').hidden=true;
   document.getElementById('resetAllMenu').style.display='none';
   const today=new Date();
@@ -865,12 +923,8 @@ function renderTamaraRajab(){
   document.getElementById('mhHj').textContent=F({day:'numeric'})+' '+F({month:'long'});
   const n=Math.max(0,Math.round((new Date(2027,1,8)-new Date(today.getFullYear(),today.getMonth(),today.getDate()))/864e5));
   document.getElementById('mhCd').textContent=n===0?'رمضان مبارك':n===1?'باقي يوم واحد على رمضان':n===2?'باقي يومين على رمضان':'باقي '+n+' '+(n<=10?'أيام':'يوماً')+' على رمضان';
-  const fmt=n=>Number(n).toLocaleString('en-US');
-  const list=girlsData.map(g=>({name:g.name,ist:Math.max(0,Number(g.rajab?.istighfar)||0),seeds:Math.min(30,new Set(Array.isArray(g.rajab?.seeds)?g.rajab.seeds:[]).size)}));
-  const note='<p class="tamara-note">تظهر الأرقام من آخر إرسال للبرنامج لكل بنت.</p>';
-  const rank=(arr,key,max,unit)=>arr.length?'<div class="rjm-list">'+arr.slice().sort((a,b)=>b[key]-a[key]).map((g,i)=>'<div class="rjm-row'+(i<3&&g[key]>0?' r'+(i+1):'')+'"><span class="rk">'+(i+1)+'</span><div class="nm"><b>'+esc(g.name)+'</b><div class="mini"><i style="width:'+Math.min(100,g[key]/max*100)+'%"></i></div></div><div class="vl"><b>'+fmt(g[key])+'</b><small>'+unit+'</small></div></div>').join('')+'</div>':'<div class="tamara-empty">لا توجد نتائج مرسلة لبرنامج رجب بعد.</div>';
-  document.getElementById('rjIst').innerHTML='<div class="rjm-plain"><div class="rjm-pt"><b>رجب · شهر الاستغفار</b><small class="rji-goal">هدف كل بنت 70,000 · الورد اليومي 2,500</small></div></div>'+note+rank(list,'ist',70000,'استغفار');
-  document.getElementById('rjSd').innerHTML='<div class="rjs-head"><img src="files/rajab/sprout.webp" alt=""><div><b>الأكثر بذوراً</b><span>بذرة لكل يوم تم إرسال برنامجه</span></div></div><div class="rjm-sum"><div class="rjm-nums"><span>زرعت المجموعة <b>'+fmt(list.reduce((a,g)=>a+g.seeds,0))+'</b> بذرة</span></div></div>'+note+rank(list,'seeds',30,'بذرة');
+  if(!tamaraStats.length){tamaraStats=girlsData.map(g=>({name:g.name,ist:Math.max(0,Number(g.rajab?.istighfar)||0),seeds:Math.min(30,new Set(Array.isArray(g.rajab?.seeds)?g.rajab.seeds:[]).size)}));}
+  rjIstRender();rjSdRender();rjStatsLoad();
   rjChRender();rjChLoad();
 }
 async function loadData(){
