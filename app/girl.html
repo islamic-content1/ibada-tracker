@@ -9,6 +9,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>برنامج عبادة</title>
 <script>
+// Only A. Tamara's group uses the new Rajab program.
+(function(){
+  var q=new URLSearchParams(location.search),group=q.get('g');
+  try{if(!group)group=localStorage.getItem('ibada_group_code')||'';}catch(e){}
+  if(group!=='g1-c2b05')return;
+  q.set('g',group);
+  location.replace('rajab-girl.html?'+q.toString()+location.hash);
+})();
+</script>
+<script>
 // ملف التثبيت حسب الرابط الحالي (كود المجموعة / رمز الآنسة)
 (function(){
   var q=new URLSearchParams(location.search),v=q.get('g');
