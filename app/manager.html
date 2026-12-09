@@ -923,7 +923,8 @@ function renderTamaraRajab(){
   document.getElementById('mhHj').textContent=F({day:'numeric'})+' '+F({month:'long'});
   const n=Math.max(0,Math.round((new Date(2027,1,8)-new Date(today.getFullYear(),today.getMonth(),today.getDate()))/864e5));
   document.getElementById('mhCd').textContent=n===0?'رمضان مبارك':n===1?'باقي يوم واحد على رمضان':n===2?'باقي يومين على رمضان':'باقي '+n+' '+(n<=10?'أيام':'يوماً')+' على رمضان';
-  if(!tamaraStats.length){tamaraStats=girlsData.map(g=>({name:g.name,ist:Math.max(0,Number(g.rajab?.istighfar)||0),seeds:Math.min(30,new Set(Array.isArray(g.rajab?.seeds)?g.rajab.seeds:[]).size)}));}
+  // Only current-cycle activity is shown here; the old roster is confined to the archive.
+  tamaraStats=girlsData.map(g=>({name:g.name,ist:Math.max(0,Number(g.rajab?.istighfar)||0),seeds:Math.min(30,new Set(Array.isArray(g.rajab?.seeds)?g.rajab.seeds:[]).size)}));
   rjIstRender();rjSdRender();rjStatsLoad();
   rjChRender();rjChLoad();
 }
@@ -951,7 +952,7 @@ async function loadData(){
         renderPreviousArchive();
       }else preservePreviousArchive(mapManagerRows(legacy),rows.some(r=>r.payload?.rajab?.cycle==='tamara-rajab-1448-start'));
       tamaraCycleActive=true;
-      const rajabPairsKey='manager_pair_groups_v2_'+currentGroup.id+':tamara-rajab-1448-start';
+      const rajabPairsKey='manager_pair_groups_v2_'+currentGroup.id+':tamara-rajab-1448-start:clean-start';
       if(PAIRS_KEY!==rajabPairsKey){PAIRS_KEY=rajabPairsKey;pairGroupsByPeriod=loadPairGroups();}
       applyConfig({...res,config:tamaraRajabConfig(res.config||{})});
       girlsData=mapManagerRows(rows.filter(r=>r.payload?.rajab?.cycle==='tamara-rajab-1448-start'));
@@ -1098,7 +1099,7 @@ function renderPeriodPage(period,sorted,maxG){
 function render(){
   const cont=document.getElementById('main');
   document.querySelectorAll('.manager-main-tab').forEach((b,i)=>b.classList.toggle('active',i===managerMainTab));
-  if(!girlsData.length){if(currentGroup?.code==='g1-c2b05')document.getElementById('completionSummary').style.display='none';cont.innerHTML='<div class="empty">🌿<br>لا يوجد بيانات بعد</div>';['stTotal','stTop','stAvg'].forEach(id=>document.getElementById(id).textContent='—');return;}
+  if(!girlsData.length){if(currentGroup?.code==='g1-c2b05'){document.getElementById('completionSummary').style.display='none';document.getElementById('stTotal').textContent='0';document.getElementById('stTop').textContent='0';document.getElementById('stAvg').textContent=managerMainTab<3?'0%':'0';}else ['stTotal','stTop','stAvg'].forEach(id=>document.getElementById(id).textContent='—');cont.innerHTML='<div class="empty">🌿<br>لا يوجد بيانات بعد</div>';return;}
   const sorted=[...girlsData].sort((a,b)=>b.grand-a.grand);
   const maxG=Math.max(...girlsData.map(g=>g.grand),1);
   const avgAll=Math.round(girlsData.reduce((s,g)=>s+Number(g.grand),0)/girlsData.length);
