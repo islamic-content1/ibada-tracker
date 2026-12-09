@@ -1563,6 +1563,7 @@ async function sendToManager(){
   const btn=document.getElementById('sendBtn');
   btn.textContent='جاري الإرسال…';
   btn.disabled=true;
+  document.getElementById('userName').disabled=true;
 
   const dayTotals=getDayTotals();
   const dayBase=Array.from({length:DAYS},(_,i)=>getDayBase(i+1));
@@ -1616,6 +1617,7 @@ async function sendToManager(){
   }finally{
     btn.textContent='☁️ إرسال نتائجي';
     btn.disabled=false;
+    document.getElementById('userName').disabled=false;
   }
 }
 
@@ -1719,7 +1721,7 @@ function setQuote(i){
   try{_ls.setItem(QUOTE_KEY,String(quoteIdx));}catch(e){}
 }
 function quoteStep(d){setQuote(quoteIdx+d);}
-// ===== تعديلات جدول رجب (للتجربة بس، إعدادات المجموعة الحقيقية ما بتتغير) =====
+// ===== جدول رجب لمجموعة أ. تمارا =====
 const TASBIH_FORMS=['سبحان الأحد الصمد','سبحان الله الرؤوف','سبحان الحي القيوم'];
 function rjPatchCfg(cfg){
   cfg=JSON.parse(JSON.stringify(cfg));const R=cfg.ROWS||[];const find=n=>R.findIndex(r=>r&&r.ibada===n);
@@ -1757,6 +1759,7 @@ async function tryRestore(){
   try{if(_ls.getItem('ibada_fresh_start')==='1')return;}catch(e){}
   try{
     const p=await rpc('get_my_entry',{p_code:GROUP_CODE,p_name:name});
+    if(document.getElementById('userName').value.trim()!==name)return;
     restoreRajab(p);
     if(!localTable&&p&&p.state&&Object.keys(p.state).length>1){
       state=p.state;editedPts=p.editedPts||{};counterVal=Number(p.counter)||0;personalGoals=p.personalGoals||{};
@@ -1783,7 +1786,7 @@ async function boot(){
   tryRestore();
   document.getElementById('userName').addEventListener('change',()=>{sdPaint();istRender();chRender();tryRestore();});
 }
-// ===== رجب (تجريبي) =====
+// ===== رجب =====
 // التواريخ تقريبية حسب رؤية الهلال
 const RJ={rajab:new Date(2026,11,11),shaban:new Date(2027,0,10),ramadan:new Date(2027,1,8),goal:70000,daily:2500};
 const RJ_MONTHS=[
@@ -1845,7 +1848,7 @@ function rjInit(){
   document.getElementById('istGoal').textContent=rjFmt(RJ.goal);
   istRender();istFlush();chRender();chInbox();
 }
-// عداد الاستغفار — بالتجربة بينحفظ عندك بس
+// عداد الاستغفار الشخصي — يحفظ محلياً ويرسل مع النتائج
 const RJ_PRIVATE_KEYS=new Set(['rj_seeds','rj_ist_mine','rj_ist_today','rj_ist_last','rj_ist_q','rj_ist_days','rj_ist_auto','rj_tsb','rj_ch']);
 function rjStorageKey(k){
   if(!RJ_PRIVATE_KEYS.has(k))return k;
@@ -1884,7 +1887,7 @@ function istRender(){
   const td=istTodayN();
   document.getElementById('istMine').textContent='';document.getElementById('istMine').previousSibling&&(document.getElementById('istMine').previousSibling.textContent='');
   const q=rjGet('rj_ist_q',[]);
-  document.getElementById('istToday').innerHTML=q.length?'<span class="wq">اليوم: '+rjFmt(td)+' من '+rjFmt(RJ.daily)+' · محفوظ عندك، ابعتي نتائجك للمزامنة</span>':'اليوم: <b>'+rjFmt(td)+'</b> من <b>'+rjFmt(RJ.daily)+'</b> <small class="gdi">(الورد المقترح)</small>'+(last?' <a onclick="istUndo()">تراجعي</a>':'');
+  document.getElementById('istToday').innerHTML='اليوم: <b>'+rjFmt(td)+'</b> من <b>'+rjFmt(RJ.daily)+'</b> <small class="gdi">(الورد المقترح)</small>'+(last?' <a onclick="istUndo()">تراجعي</a>':'')+(q.length?'<div class="wq">محفوظ عندك · ابعتي نتائجك للمزامنة</div>':'');
 }
 // كم أضافت اليوم
 function istTodayN(){const o=rjGet('rj_ist_today',{});return o.d===rjKeyDay(rjToday())?(o.n||0):0;}
@@ -1992,7 +1995,7 @@ function istDayRemoved(d){const days=rjGet('rj_ist_days',{});const old=days[d]||
 // الجدول والاستغفار منفصلين: ✓ بالجدول ما بتضيف للمجموعة، الإضافة بس من صفحة الاستغفار
 
 
-// ===== تحدّيات الآنسة = أوسمة (تجريبي) =====
+// ===== تحدّيات الآنسة والأوسمة =====
 // كل تحدّي: يوم واحد لآخر اليوم، بدون نقاط. عملته = وسام، ما عملته/ما ردّت = فاتني
 const MED_COLORS=['#536c19','#24407a','#6b3d8f','#8b2d3a','#1f6f78','#a8662a','#3d5a2a','#7a2d6b'];
 function medSVG(color,missed){const i=0;return '<img class="med'+(missed?' miss':'')+'" src="files/medals/medal-'+(missed?'missed':i)+'.webp" alt="" width="240" height="320" loading="lazy">';}
