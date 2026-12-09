@@ -385,6 +385,19 @@ body{font-size:15px}
 .gc-name{font-size:16px!important}
 .gc-last{font-size:11.5px;font-weight:400;color:var(--mu);margin-top:2px}
 .gc-last.old{color:#b4483c}
+/* Previous-program ranking archive — Tamara only */
+.previous-archive{margin:0 0 12px;border:1px solid var(--bd);border-radius:14px;background:var(--sf);overflow:hidden}
+.previous-archive[hidden]{display:none}
+.previous-archive summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;padding:12px;font-weight:700;color:var(--gD);list-style:none}
+.previous-archive summary::-webkit-details-marker{display:none}
+.previous-archive summary::after{content:'⌄';font-size:18px;color:var(--mu)}
+.previous-archive[open] summary::after{content:'⌃'}
+.previous-archive-body{padding:0 12px 12px;border-top:1px solid var(--bd)}
+.previous-archive-meta{font-size:12.5px;color:var(--mu);line-height:1.6;margin:10px 0}
+.previous-archive-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:10px}
+.previous-archive-tabs button{padding:8px 3px;border:1px solid var(--bd);background:var(--soft);color:var(--tx);border-radius:8px;cursor:pointer;font-size:12px;font-weight:700}
+.previous-archive-tabs button[aria-pressed="true"]{background:var(--gD);color:#fff;border-color:var(--gD)}
+.previous-archive-export{width:100%;margin-top:10px;padding:9px;border:1px solid var(--bd);border-radius:9px;background:var(--soft);color:var(--tx);font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
@@ -411,6 +424,20 @@ body{font-size:15px}
   </div>
   <div class="mx-sub"><span id="lastUp"></span></div>
 </div>
+<details class="previous-archive" id="previousArchive" hidden>
+  <summary>نتائج البرنامج السابق</summary>
+  <div class="previous-archive-body">
+    <p class="previous-archive-meta" id="previousArchiveMeta"></p>
+    <div class="previous-archive-tabs" id="previousArchiveTabs">
+      <button type="button" aria-pressed="true" onclick="setPreviousArchiveTab(0)">1–10</button>
+      <button type="button" aria-pressed="false" onclick="setPreviousArchiveTab(1)">11–20</button>
+      <button type="button" aria-pressed="false" onclick="setPreviousArchiveTab(2)">21–30</button>
+      <button type="button" aria-pressed="false" onclick="setPreviousArchiveTab(3)">الكلي</button>
+    </div>
+    <div id="previousArchiveList"></div>
+    <button type="button" class="previous-archive-export" id="previousArchiveExport" onclick="exportPreviousArchive()">تحميل نسخة Excel للأرشيف</button>
+  </div>
+</details>
 <div class="mx-search-wrap"><div class="mx-search"><span>🔍</span><input id="girlSearch" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="ابحثي عن بنت بالاسم..." oninput="applySearch()" onfocus="applySearch()"><button type="button" id="searchClear" onclick="clearSearch()">✕</button></div><div class="mx-results" id="mxResults"></div></div>
 <div class="stats">
   <div class="sc"><div class="sv" id="stTotal">0</div><div class="sl" id="slTotal">عدد البنات</div></div>
@@ -648,6 +675,11 @@ async function loadData(){
       return girl;
     });
 
+    // Capture old results under the original scoring rules before any future Rajab conversion.
+    if(currentGroup?.code==='g1-c2b05'){
+      const legacyNames=new Set((res.rows||[]).filter(r=>!r.payload?.rajab?.cycle).map(r=>r.girl_name));
+      preservePreviousArchive(girlsData.filter(g=>legacyNames.has(g.name)));
+    }
     document.getElementById('lastUp').textContent='آخر تحديث للصفحة: '+new Date().toLocaleTimeString('ar');
     render();
     populateAdminSelect();
@@ -663,6 +695,61 @@ async function loadData(){
   }
 }
 
+// Local, immutable summary; names and results never enter the public code repository.
+const PREVIOUS_ARCHIVE_KEY='tamara:previous-program:rankings:v1';
+let previousArchive=null,previousArchiveTab=0;
+function makePreviousArchive(girls){
+  const periods=[[1,10],[11,20],[21,30]].map(([start,end])=>girls
+    .map(g=>({name:g.name,...periodMetrics(g,start,end)}))
+    .filter(x=>x.daysWithData>0)
+    .sort((a,b)=>b.points-a.points||(b.pct||0)-(a.pct||0))
+    .map((x,i)=>({rank:i+1,name:x.name,points:x.points,pct:x.pct,days:x.daysWithData})));
+  const total=[...girls].sort((a,b)=>b.grand-a.grand).map((g,i)=>({rank:i+1,name:g.name,points:g.grand,pct:calcGirlDayPct(g),days:g.filled}));
+  return {version:1,group:'g1-c2b05',savedAt:new Date().toISOString(),count:girls.length,rankings:[...periods,total]};
+}
+function validPreviousArchive(a){return a?.version===1&&a.group==='g1-c2b05'&&Array.isArray(a.rankings)&&a.rankings.length===4&&a.rankings.every(Array.isArray);}
+function preservePreviousArchive(girls){
+  if(currentGroup?.code!=='g1-c2b05')return;
+  document.getElementById('previousArchive').hidden=false;
+  try{
+    const stored=JSON.parse(localStorage.getItem(PREVIOUS_ARCHIVE_KEY)||'null');
+    if(validPreviousArchive(stored))previousArchive=stored;
+    else if(girls.length){
+      const snapshot=makePreviousArchive(girls);
+      localStorage.setItem(PREVIOUS_ARCHIVE_KEY,JSON.stringify(snapshot));
+      previousArchive=snapshot;
+    }
+  }catch(e){
+    // Keep the snapshot exportable even when device storage is unavailable.
+    if(!previousArchive&&girls.length)previousArchive=makePreviousArchive(girls);
+  }
+  renderPreviousArchive();
+}
+function setPreviousArchiveTab(tab){previousArchiveTab=Math.max(0,Math.min(3,Number(tab)||0));renderPreviousArchive();}
+function renderPreviousArchive(){
+  const meta=document.getElementById('previousArchiveMeta'),list=document.getElementById('previousArchiveList');
+  if(!previousArchive){
+    meta.textContent='لا توجد نتائج سابقة متاحة للأرشفة على هذا الجهاز.';
+    list.textContent='';document.getElementById('previousArchiveExport').disabled=true;return;
+  }
+  let persisted=false;try{persisted=validPreviousArchive(JSON.parse(localStorage.getItem(PREVIOUS_ARCHIVE_KEY)||'null'));}catch(e){}
+  meta.textContent=(persisted?'نسخة محفوظة على هذا الجهاز':'نسخة غير محفوظة على الجهاز — حمّلي Excel الآن')+' · '+previousArchive.count+' بنت · '+new Date(previousArchive.savedAt).toLocaleString('ar')+' — لا تتغير مع النتائج الجديدة.';
+  document.querySelectorAll('#previousArchiveTabs button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===previousArchiveTab)));
+  const rows=previousArchive.rankings[previousArchiveTab];
+  list.innerHTML=rows.length?rows.map(x=>'<div class="rank-item '+rankItemClass(x.rank)+'"><div class="rnum '+rankNumClass(x.rank)+'">'+rankMedal(x.rank)+'</div><div class="rinfo"><div class="rname">'+esc(x.name)+'</div><div class="rmeta">'+(x.pct===null?'—':x.pct+'%')+' · '+x.days+'/'+(previousArchiveTab===3?30:10)+' أيام</div></div><div class="rpts">'+x.points+' نقطة</div></div>').join(''):'<div class="empty">لا توجد نتائج لهذه الفترة</div>';
+  document.getElementById('previousArchiveExport').disabled=false;
+}
+function exportPreviousArchive(){
+  if(!previousArchive||currentGroup?.code!=='g1-c2b05')return;
+  if(typeof XLSX==='undefined'){showToast('تعذر تحميل أداة Excel، أعيدي فتح الصفحة');return;}
+  const wb=XLSX.utils.book_new();
+  ['الأيام 1-10','الأيام 11-20','الأيام 21-30','المجموع الكلي'].forEach((label,i)=>{
+    const data=[['الترتيب','الاسم','النقاط','المعدل من 100','الأيام المسجلة'],...previousArchive.rankings[i].map(x=>[x.rank,x.name,x.points,x.pct??'',x.days])];
+    const sheet=XLSX.utils.aoa_to_sheet(data);sheet['!cols']=[{wch:12},{wch:28},{wch:12},{wch:18},{wch:16}];
+    XLSX.utils.book_append_sheet(wb,sheet,label);
+  });
+  XLSX.writeFile(wb,'نتائج_البرنامج_السابق_أ_تمارا.xlsx');
+}
 function fullThirtyDayRanking(sorted){
   let html='<div class="full-rank-card"><div class="full-rank-title">ترتيب الـ30 يوم حسب مجموع النقاط</div><div class="full-rank-sub">جميع البنات مرتبات من الأعلى للأقل حسب مجموع نقاط الأيام الثلاثين.</div><div class="full-rank-list">';
   sorted.forEach((g,i)=>{const r=i+1,pct=calcGirlDayPct(g);html+='<div class="full-rank-row '+(r===1?'top1':r===2?'top2':r===3?'top3':'')+'"><div class="full-rank-num">'+r+'</div><div class="full-rank-main"><div class="full-rank-name">'+esc(g.name)+'</div><div class="full-rank-meta">المعدل: '+(pct===null?'—':pct+'%')+' • أيام مسجلة: '+g.filled+'/'+DAYS+'</div></div><div class="full-rank-points">'+g.grand+' نقطة</div></div>';});
