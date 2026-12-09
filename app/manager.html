@@ -845,7 +845,15 @@ async function loadData(){
     if(currentGroup?.code==='g1-c2b05'){
       const legacy=rows.filter(r=>!r.payload?.rajab?.cycle);
       // Archive before changing the schema or excluding prior-cycle rows.
-      preservePreviousArchive(mapManagerRows(legacy),rows.some(r=>r.payload?.rajab?.cycle==='tamara-rajab-1448-start'));
+      const archived=await rpc('tamara_previous_program',{p_key:MGR_KEY});
+      if(archived&&Array.isArray(archived.rows)){
+        applyConfig({...res,config:archived.config});
+        previousArchive=makePreviousArchive(mapManagerRows(archived.rows));
+        previousArchive.savedAt=archived.savedAt;
+        previousArchive.serverSaved=true;
+        document.getElementById('previousArchive').hidden=false;
+        renderPreviousArchive();
+      }else preservePreviousArchive(mapManagerRows(legacy),rows.some(r=>r.payload?.rajab?.cycle==='tamara-rajab-1448-start'));
       tamaraCycleActive=true;
       const rajabPairsKey='manager_pair_groups_v2_'+currentGroup.id+':tamara-rajab-1448-start';
       if(PAIRS_KEY!==rajabPairsKey){PAIRS_KEY=rajabPairsKey;pairGroupsByPeriod=loadPairGroups();}
@@ -907,7 +915,7 @@ function renderPreviousArchive(){
     list.textContent='';document.getElementById('previousArchiveExport').disabled=true;return;
   }
   let persisted=false;try{persisted=validPreviousArchive(JSON.parse(localStorage.getItem(PREVIOUS_ARCHIVE_KEY)||'null'));}catch(e){}
-  meta.textContent=(persisted?'نسخة محفوظة على هذا الجهاز':'نسخة غير محفوظة على الجهاز — حمّلي Excel الآن')+' · '+previousArchive.count+' بنت · '+new Date(previousArchive.savedAt).toLocaleString('ar')+' — لا تتغير مع النتائج الجديدة.'+(previousArchive.possiblyIncomplete?' تنبيه: بعض نتائج رجب وصلت قبل حفظ هذه النسخة، لذلك قد تكون ناقصة.':'');
+  meta.textContent=(previousArchive.serverSaved?'نسخة محفوظة على السيرفر':persisted?'نسخة محفوظة على هذا الجهاز':'نسخة غير محفوظة على الجهاز — حمّلي Excel الآن')+' · '+previousArchive.count+' بنت · '+new Date(previousArchive.savedAt).toLocaleString('ar')+' — لا تتغير مع النتائج الجديدة.'+(previousArchive.possiblyIncomplete?' تنبيه: بعض نتائج رجب وصلت قبل حفظ هذه النسخة، لذلك قد تكون ناقصة.':'');
   document.querySelectorAll('#previousArchiveTabs button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===previousArchiveTab)));
   const rows=previousArchive.rankings[previousArchiveTab];
   list.innerHTML=rows.length?rows.map(x=>'<div class="rank-item '+rankItemClass(x.rank)+'"><div class="rnum '+rankNumClass(x.rank)+'">'+rankMedal(x.rank)+'</div><div class="rinfo"><div class="rname">'+esc(x.name)+'</div><div class="rmeta">'+(x.pct===null?'—':x.pct+'%')+' · '+x.days+'/'+(previousArchiveTab===3?30:10)+' أيام</div></div><div class="rpts">'+x.points+' نقطة</div></div>').join(''):'<div class="empty">لا توجد نتائج لهذه الفترة</div>';
