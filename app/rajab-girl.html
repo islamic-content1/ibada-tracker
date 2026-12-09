@@ -381,7 +381,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#384811;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2026.12.09.19";
+window.APP_VERSION = "2026.12.09.20";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1770,6 +1770,37 @@ function setQuote(i){
 function quoteStep(d){setQuote(quoteIdx+d);}
 // ===== جدول رجب لمجموعة أ. تمارا =====
 const TASBIH_FORMS=['سبحان الأحد الصمد','سبحان الله الرؤوف','سبحان الحي القيوم'];
+function rajabHowHtml(cfg){
+  const rows=(cfg.ROWS||[]).map((r,i)=>({...r,ri:i})).filter(r=>!r.hidden);
+  const total=rows.reduce((sum,r)=>sum+(!r.bonus&&!r.negative&&r.pts>0?r.pts:0),0);
+  const category=r=>r.cat==='تزكية'?'التزكية':r.cat;
+  const section=t=>'<div class="sec-title">'+chEsc(t)+'</div>';
+  const row=(label,points,note='',type='')=>'<div class="row'+(type==='negative'?' neg':'')+'"'+(type==='bonus'?' style="background:#fff8e1"':'')+'><span>'+chEsc(label)+(type==='bonus'?' · إضافي':'')+(note?'<br><small>'+chEsc(note)+'</small>':'')+'</span><span>'+chEsc(points)+'</span></div>';
+  let html=section('طريقة الحساب')+row('النقاط الأساسية اليومية',total+' نقطة','يُحسب المعدل من 100 على أساس النقاط الأساسية في الأيام المسجّلة فقط.')+row('مجموع النقاط','الأساسي + الإضافي','تُضاف نقاط التسميع إلى المجموع الكلي. لا تدخل النقاط الإضافية في نسبة الإنجاز.');
+  for(const cat of [...new Set(rows.map(category))]){
+    html+=section(cat);
+    const sorted=rows.filter(r=>category(r)===cat);
+    const h=sorted.findIndex(r=>r.ibada==='ركعتين حاجة'),t=sorted.findIndex(r=>r.ibada==='ركعتين توبة');
+    if(h>=0&&t>h+1){const [tawba]=sorted.splice(t,1);sorted.splice(h+1,0,tawba);}
+    for(const r of sorted){
+      let label=r.ibadaHtml==='قراءة خواتيم آل عمران'?'قراءة خواتيم آل عمران':String(r.ibada||''),points=(r.bonus?'+':'')+r.pts+' نقطة',note=r.note||'';
+      const goal=(cfg.GOAL_ITEMS||[]).find(g=>g.ri===r.ri);
+      if(goal&&Array.isArray(goal.optVals)&&Array.isArray(goal.opts)){
+        const vals=goal.optVals.map((v,i)=>goal.fixedPts?.[i]??Math.round(Number(v)/(Number(goal.base)||1)*r.pts));
+        points=vals.join(' / ')+' نقطة';
+        note=goal.opts.join(' / ')+(note?' — '+note:'')+' · الأساسي '+r.pts+'، وما زاد يُحسب إضافياً.';
+      }
+      if(r.tasbih)note='100 صباحاً و100 مساءً؛ أيام 1–10: سبحان الأحد الصمد، أيام 11–20: سبحان الله الرؤوف، أيام 21–30: سبحان الحي القيوم.';
+      if(r.perFard){points='+2 لكل فرض';note='يُعدّل عدد النقاط بحسب عدد الفروض المقضية، حتى 40 نقطة.';}
+      if(r.ibada==='ركعتين تسابيح')note='تُصلّى وقت القيام.';
+      html+=row(label,points,note,r.negative?'negative':r.bonus?'bonus':'');
+    }
+  }
+  if(cfg.counter!==false)html+=section('التسميع')+row('أخذ موعد تسميع قرآن','+5 لكل مرة','تضاف إلى المجموع الكلي.');
+  html+=section('البذور والأوسمة والاستغفار')+row('البذور','بذرة واحدة يومياً','عند تعبئة برنامج اليوم وإرساله قبل منتصف الليل.')+row('الأوسمة','1–3 أوسمة','حسب التحدّي الذي تحدده الآنسة.')+row('عداد الاستغفار','70,000','هدف شخصي مستقل؛ الورد اليومي المقترح 2,500. لا يضاف العداد مباشرة إلى نقاط الجدول.');
+  return html;
+}
+
 function rjPatchCfg(cfg){
   cfg=JSON.parse(JSON.stringify(cfg));const R=cfg.ROWS||[];const find=n=>R.findIndex(r=>r&&r.ibada===n);
   const hj=find('ركعتين حاجة');
@@ -1823,7 +1854,7 @@ function applyConfig(cfg){
   {const gb=document.getElementById('goalsBox');if(gb)gb.style.display=GOAL_ITEMS.length?'':'none';
    const bt=document.querySelector('.bonus-tw');if(bt)bt.style.display=ROWS.some(r=>r.bonus&&!r.hidden)?'':'none';}
   PDF_FILES=cfg.pdfs||{};GOAL_NORMALIZE_ROWS=cfg.goalNormalizeRows||[];
-  document.getElementById('howBody').innerHTML=cfg.howHtml||'';
+  document.getElementById('howBody').innerHTML=rajabHowHtml(cfg);
 }
 function hasLocalData(){return Object.keys(state).some(k=>k!=='__schemaVersion');}
 // إذا الجهاز فاضي وعندنا اسم: نرجّع بيانات البنت من الداتابيس
