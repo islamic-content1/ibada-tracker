@@ -375,7 +375,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#384811;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2026.12.09.10";
+window.APP_VERSION = "2026.12.09.11";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -2197,9 +2197,71 @@ function iosGuideClose(){const g=document.getElementById('iosGuide');g.hidden=tr
 (function(){const q=new URLSearchParams(location.search).get('ios')==='1';
   if(q||(rjIsIOS()&&!rjInstalled()&&!rjGet('rj_ios_guide_done',0)))setTimeout(()=>iosGuideShow(false),0);})();
 // No demo notification traffic on the live group.
-function bellPaint(){const b=document.getElementById('rjBtn');if(b)b.setAttribute('aria-label','الإشعارات — بانتظار تفعيل المسؤولة');}
-function bellTap(){showToast('سيتم تفعيل الإشعارات عند تحديث صفحة المسؤولة');}
+const RJ_PUSH_KEY='BGYT-aQUcMg6gegltsdm-m-vPoaQwdIgFDyKhTDAIX-mdIxap2eGZ7kfw9pfTeTNxem1uR9DasFcJMkvFUE7Wj8';
+const RJ_SW='./rajab-girl-sw.js?v='+encodeURIComponent(window.APP_VERSION||'2026.12.09.11');
+let bellBusy=false,bellRegPromise=null;
+function bellStorage(){return RAJAB_STORE+'push-owner';}
+function bellOwner(){try{return JSON.parse(_ls.getItem(bellStorage())||'null');}catch{return null;}}
+function bellPaint(){
+  const b=document.getElementById('rjBtn');if(!b)return;
+  const owner=bellOwner(),on=!!(owner&&owner.name===myName()&&typeof Notification!=='undefined'&&Notification.permission==='granted');
+  const img=b.querySelector('img');if(img)img.src='files/icons/bell-'+(on?'on':'off')+'.webp';
+  b.setAttribute('aria-label',on?'الإشعارات مفعّلة — اضغطي للإيقاف':'الإشعارات غير مفعّلة — اضغطي للتفعيل');
+  b.setAttribute('aria-pressed',String(on));b.disabled=bellBusy;
+}
+function pushKey(s){const raw=atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-s.length%4)%4));return Uint8Array.from(raw,c=>c.charCodeAt(0));}
+async function rajabWorker(){
+  if(!bellRegPromise)bellRegPromise=navigator.serviceWorker.register(RJ_SW,{scope:'./rajab-girl.html'}).catch(e=>{bellRegPromise=null;throw e;});
+  const r=await bellRegPromise;
+  if(r.active)return r;
+  return new Promise((resolve,reject)=>{
+    const w=r.installing||r.waiting;if(!w){reject(Error('worker unavailable'));return;}
+    let timer=setTimeout(()=>reject(Error('worker activation timeout')),15000);
+    const check=()=>{if(r.active||w.state==='activated'){clearTimeout(timer);resolve(r);}else if(w.state==='redundant'){clearTimeout(timer);reject(Error('worker unavailable'));}};
+    w.addEventListener('statechange',check);check();
+  });
+}
+async function bellTap(){
+  if(bellBusy)return;
+  if(!myName()){showToast('اكتبي اسمك أولاً لتفعيل الإشعارات');document.getElementById('userName')?.focus();return;}
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){
+    if(!rjInstalled()){iosGuideShow(true);showToast('ثبّتي البرنامج أولاً ثم افتحيه من الأيقونة');}
+    else showToast('هذا الجهاز لا يدعم إشعارات البرنامج');
+    return;
+  }
+  const name=myName(),owner=bellOwner();
+  bellBusy=true;bellPaint();
+  try{
+    if(owner&&owner.name===name){
+      // Remove server registration before unsubscribing to prevent reminders after mute.
+      await rpc('tamara_sub_remove',{p_code:GROUP_CODE,p_name:owner.name,p_token:owner.token,p_endpoint:owner.endpoint});
+      _ls.removeItem(bellStorage());
+      const reg=await rajabWorker(),sub=await reg.pushManager.getSubscription();
+      if(sub)await sub.unsubscribe();
+      showToast('تم إيقاف الإشعارات');
+    }else{
+      const permission=await Notification.requestPermission();
+      if(permission!=='granted'){showToast('اسمحي بالإشعارات من إعدادات الجهاز');return;}
+      if(myName()!==name)return;
+      const reg=await rajabWorker();
+      if(owner&&owner.name!==name){
+        await rpc('tamara_sub_remove',{p_code:GROUP_CODE,p_name:owner.name,p_token:owner.token,p_endpoint:owner.endpoint});
+        _ls.removeItem(bellStorage());
+        const old=await reg.pushManager.getSubscription();if(old)await old.unsubscribe();
+      }
+      let sub=await reg.pushManager.getSubscription();
+      if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pushKey(RJ_PUSH_KEY)});
+      if(myName()!==name){await sub.unsubscribe();return;}
+      const token=chToken();
+      await rpc('tamara_sub_save',{p_code:GROUP_CODE,p_name:name,p_token:token,p_sub:sub.toJSON()});
+      _ls.setItem(bellStorage(),JSON.stringify({name,token,endpoint:sub.endpoint}));
+      showToast('تم تفعيل الإشعارات ✓');
+    }
+  }catch(e){console.warn('notification setup failed',e);showToast('تعذّر تغيير الإشعارات — تحققي من الاتصال وحاولي مرة أخرى');}
+  finally{bellBusy=false;bellPaint();}
+}
 document.addEventListener('DOMContentLoaded',bellPaint);
+document.getElementById('userName')?.addEventListener('change',bellPaint);
 // الأرقام العربية بأي خانة بتتحول لإنجليزي
 document.addEventListener('input',function(e){
   const el=e.target;if(!el||el.tagName!=='INPUT'||el.id==='userName')return;
