@@ -399,6 +399,95 @@ body{font-size:15px}
 .previous-archive-tabs button[aria-pressed="true"]{background:var(--gD);color:#fff;border-color:var(--gD)}
 .previous-archive-export{width:100%;margin-top:10px;padding:9px;border:1px solid var(--bd);border-radius:9px;background:var(--soft);color:var(--tx);font-weight:700;cursor:pointer}
 </style>
+<style>
+
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mh-hero{position:relative;width:100%;aspect-ratio:2/1;margin-bottom:.8rem;border-radius:18px;overflow:hidden;border:1px solid #cfe3f3;background:#cfe6f8 url(files/rajab/hdr2-day.webp) center/100% 100% no-repeat;container-type:inline-size}
+html[data-mode="dark"] .mh-hero{border-color:#1b2747;background:#0b1430 url(files/rajab/hdr2-night.webp) center/100% 100% no-repeat}
+.mh-ay{position:absolute;left:35cqw;top:15.5cqw;width:29.5cqw}
+.mh-qt{position:absolute;left:36.6cqw;top:24cqw;width:26.8cqw}
+.mh-hj{position:absolute;left:50%;transform:translateX(-50%);top:32.2cqw;padding:.35cqw 2.2cqw .45cqw;color:#6b3f17;font-size:2.8cqw;font-weight:800;white-space:nowrap;line-height:1.35}
+html[data-mode="dark"] .mh-hj{color:#5a3412}
+html[data-mode="dark"] .mh-qt{filter:brightness(0) invert(1) drop-shadow(0 .3cqw .5cqw rgba(60,30,5,.55))}
+html[data-mode="dark"] .mh-ay{filter:brightness(0) invert(1) sepia(.35) saturate(1.4) brightness(.98)}
+.mh-pill{position:absolute;bottom:2.6cqw;padding:1.3cqw 3.2cqw;border-radius:999px;background:rgba(255,255,255,.9);font-size:3.3cqw;font-weight:800;color:#5d4a2c;box-shadow:0 1px 4px rgba(60,40,10,.12);white-space:nowrap}
+.mh-t{right:2.6cqw;color:#5c7022;font-size:3.8cqw}.mh-cd{left:2.6cqw}
+html[data-mode="dark"] .mh-pill{background:rgba(20,30,64,.82);color:#e9dcc0}html[data-mode="dark"] .mh-t{color:#c8d99a}
+
+.rjm-wrap{margin:0 0 14px}
+.rjm-tabs{display:flex;gap:4px;background:var(--bd2);border-radius:12px;padding:3px;margin-bottom:10px}
+.rjm-tabs button{flex:1;border:none;background:none;padding:9px;border-radius:10px;font-size:14px;font-weight:700;color:var(--mu);cursor:pointer;font-family:inherit}
+.rjm-tabs .on{background:var(--primary);color:#fff;box-shadow:0 2px 6px rgba(92,113,45,.25)}
+html[data-mode="dark"] .rjm-tabs .on{background:#5c7022;color:#fff}html[data-mode="dark"] .btn-r{background:#5c7022;border-color:#5c7022}
+.rjm-tabs button{transition:background-color 200ms ease,color 200ms ease,transform 160ms cubic-bezier(.23,1,.32,1)}
+.rjm-tabs .ar{display:inline-block;font-size:11px;transition:transform 200ms cubic-bezier(.23,1,.32,1)}.rjm-tabs .on .ar{transform:rotate(180deg)}
+.rjm-card{margin-bottom:4px}
+.rjs-head{display:flex;align-items:center;gap:10px;padding:14px 14px 6px}.rjs-head img{width:44px;height:44px;object-fit:contain}.rjs-head b{display:block;font-size:16px;color:var(--tx)}.rjs-head span{display:block;font-size:12px;color:var(--mu);line-height:1.6}
+.rjc-n{display:flex;align-items:center;gap:6px;margin:-4px 0 12px;font-size:13px;color:var(--mu)}
+.rjc-n button{width:34px;height:34px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-weight:700;cursor:pointer;font-family:inherit}
+.rjc-n .on{background:var(--primary);border-color:var(--primary);color:#fff}
+.rjc-m{position:relative}.rjc-m em{position:absolute;bottom:-2px;left:-6px;background:var(--primary);color:#fff;font-style:normal;font-size:10.5px;font-weight:700;border-radius:999px;padding:0 5px}
+.rjc-med{display:block;font-size:12px;color:#a8762a;font-weight:700;margin:-3px 0 6px}
+.rjm-card{background:var(--sf);border:1px solid var(--bd);border-radius:18px;overflow:hidden;box-shadow:0 2px 10px rgba(90,70,40,.06)}
+.rjm-top{position:relative;background:url(files/rajab/medals-hdr2-day.webp) 0 74%/100% auto no-repeat;aspect-ratio:1264/526;container-type:inline-size}
+html[data-mode="dark"] .rjm-top{background-image:url(files/rajab/medals-hdr2-night.webp)}
+html[data-mode="dark"] .rjm-sign{left:31.8%;top:52.5%;width:39%;height:28%}html[data-mode="dark"] .rjm-sign b{font-size:7cqw}html[data-mode="dark"] .rjm-sign span{font-size:2.25cqw}
+.rjm-sign{position:absolute;left:27.5%;top:53.4%;width:44.5%;height:39.7%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rjm-sign b{color:#6b3f17;font-size:8.4cqw;font-weight:800;line-height:1}.rjm-sign span{color:#8a5a2e;font-size:3cqw;font-weight:700;margin-top:.4cqw}
+.rji-goal{display:block;margin-top:4px;font-size:12px;font-weight:700;color:var(--mu)}.rji-goal b{color:var(--primary)}html[data-mode="dark"] .rji-goal b{color:#c2d88f}.rji-sub{display:block;font-size:11px;color:var(--mu);margin-top:2px}
+.rjm-plain{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 14px 4px}.rjm-pt b{font-size:16px;font-weight:800;color:var(--tx)}
+.rjm-pv{display:flex;flex-direction:column;align-items:center;gap:4px}.rjm-pv b{font-size:30px;font-weight:800;color:var(--primary);line-height:1}.rjm-pv span{font-size:11.5px;font-weight:700;color:#4b5e1c;background:#eaf1d8;border-radius:999px;padding:3px 10px;white-space:nowrap}
+html[data-mode="dark"] .rjm-pv b{color:#c2d88f}html[data-mode="dark"] .rjm-pv span{background:rgba(156,184,92,.18);color:#dae6bf}
+.rjm-ttl{display:flex;justify-content:space-between;align-items:center;margin:12px 14px 2px;font-size:15px;font-weight:800;color:var(--tx)}html[data-mode="dark"] .rjm-sign b{color:#5a3412}html[data-mode="dark"] .rjm-sign span{color:#7a4a26}
+.rjm-pc{position:absolute;right:3%;top:5%;padding:1.2cqw 2.6cqw;border-radius:2.4cqw;background:rgba(255,255,255,.92);box-shadow:0 1px 4px rgba(60,40,10,.18);text-align:center;color:#5d4a2c}
+.rjm-pc b{display:block;font-size:8cqw;color:var(--primary);line-height:1}.rjm-pc span{font-size:3.6cqw;font-weight:700}
+html[data-mode="dark"] .rjm-pc{color:#e9dcc0;background:rgba(20,30,64,.85)}html[data-mode="dark"] .rjm-pc b{color:#c2d88f}
+.rjm-sum{padding:12px 14px 4px}
+.rjm-bar{height:10px;background:var(--bd2);border-radius:9px;overflow:hidden}.rjm-bar i{display:block;height:100%;background:linear-gradient(270deg,#9cb85c,#536c19);border-radius:9px}
+.rjm-nums{display:flex;justify-content:space-between;font-size:13px;color:var(--mu);margin-top:6px;font-variant-numeric:tabular-nums}.rjm-nums b{color:var(--tx)}
+.rjm-seg{display:flex;background:var(--bd2);border-radius:12px;padding:3px;margin:12px 14px 6px}
+.rjm-seg button{flex:1;border:none;background:none;padding:7px;border-radius:10px;font-size:13.5px;font-weight:700;color:var(--mu);cursor:pointer;font-family:inherit}
+.rjm-seg .on{background:var(--sf);color:var(--primary);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.rjm-list{padding:4px 14px 10px}
+.rjm-row,.rjc-row{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--bd2)}
+.rjm-row:last-child,.rjc-row:last-child{border-bottom:none}
+.rk{width:24px;height:24px;border-radius:50%;background:var(--bd2);color:var(--mu);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.r1 .rk{background:#f6e7bd;color:#8b6a1e}.r2 .rk{background:#eceff3;color:#5b6573}.r3 .rk{background:#f3dfcd;color:#8a5a32}
+.rjm-row .nm{min-width:0}.rjm-row .nm b{display:block;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini{height:6px;background:var(--bd2);border-radius:6px;margin-top:5px;overflow:hidden}.mini i{display:block;height:100%;background:linear-gradient(270deg,#bcd08f,#536c19);border-radius:6px}
+.rjm-row .vl{text-align:left;font-variant-numeric:tabular-nums}.rjm-row .vl b{display:block;font-size:15px;color:var(--primary)}.rjm-row .vl small{font-size:11.5px;color:var(--mu)}
+.rjm-none{margin:2px 14px 14px;padding:10px 12px;background:var(--bd2);border-radius:12px;font-size:13px;color:var(--mu);line-height:1.7}.rjm-none b{color:var(--tx)}
+#rjCh{padding:14px}
+.rjc-addbtn{display:block;width:100%;padding:11px;border:1.5px dashed var(--gM);border-radius:12px;background:var(--gL);color:var(--primary);font-weight:700;font-size:14.5px;cursor:pointer;font-family:inherit;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.rjc-addbtn:active{transform:scale(.98)}.rjc-addbtn.on{border-style:solid;background:var(--sf);color:var(--mu)}
+.rjc-newbox{margin-top:10px}.rjc-n small{margin-right:auto;font-size:11.5px;color:var(--mu)}
+.rjc-sec{display:flex;align-items:baseline;justify-content:space-between;width:100%;margin:14px 0 8px;font-size:15px;font-weight:700;color:var(--tx);background:none;border:none;padding:0;font-family:inherit;text-align:right}
+.rjc-tg{padding:11px 12px;border:1px solid var(--bd);border-radius:12px;cursor:pointer}.rjc-tg small{font-size:12px;color:var(--mu);font-weight:400}.rjc-tg.on{border-color:var(--primary);color:var(--primary)}
+.rjc-it{cursor:pointer;flex-direction:column;gap:0}.rjc-it.open{border-color:var(--gM)}
+.rjc-row1{display:flex;gap:12px;align-items:center}
+.rjm-all{display:block;width:100%;margin-top:6px;padding:9px;border:none;border-radius:10px;background:var(--bd2);color:var(--primary);font-weight:700;font-size:13.5px;cursor:pointer;font-family:inherit}
+.rjc-h b{display:block;font-size:16px;color:var(--tx)}.rjc-h small{font-size:12px;color:var(--mu)}
+.rjc-new{display:flex;gap:8px;margin:10px 0 12px}
+.rjc-new input{flex:1;min-width:0;padding:10px 12px;border:1.5px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);font-family:inherit}
+.rjc-new input:focus{border-color:var(--primary);outline:none}
+.rjc-new button{border:none;border-radius:12px;background:var(--primary);color:#fff;font-weight:700;padding:0 18px;cursor:pointer;font-family:inherit;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.rjc-new button:active,.rjm-tabs button:active,.rjm-seg button:active{transform:scale(.97)}
+.rjc-it{display:flex;gap:12px;padding:12px;border:1px solid var(--bd);border-radius:14px;margin-bottom:8px}
+.rjc-m{flex:none;width:40px}.med{display:block;width:100%;height:auto}.med.miss{opacity:.85}
+.rjc-b{flex:1;min-width:0}.rjc-b>b{display:block;font-size:15px;color:var(--tx);margin-bottom:6px}
+.rjc-st{display:flex;gap:6px;flex-wrap:wrap}.rjc-st span{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.rjc-st .d{background:#eef3e3;color:#536c19}.rjc-st .m{background:#f9e3e0;color:#a5402f}.rjc-st .n{background:var(--bd2);color:var(--mu)}
+.rjc-more{margin-top:8px;border:none;background:none;color:var(--primary);font-weight:700;font-size:13px;cursor:pointer;padding:0;text-decoration:underline;font-family:inherit}
+.rjc-names{margin-top:6px;font-size:13px;color:var(--mu);line-height:1.8}.rjc-names b{color:var(--tx)}
+.rjc-empty{font-size:13.5px;color:var(--mu);padding:8px 0}
+.rjc-board{margin-top:6px}.rjc-row b{font-size:14.5px;color:var(--tx)}
+.rjc-row .cnt{display:flex;align-items:center;gap:5px;font-weight:700;color:#a8762a;font-variant-numeric:tabular-nums}.rjc-row .cnt .med{width:16px}
+
+#tamaraHero[hidden],#tamaraRajab[hidden],#tamaraRajab [hidden]{display:none!important}
+html.tamara-rajab .hdr{display:none}
+.tamara-note{padding:10px 12px;font-size:13px;color:var(--mu);line-height:1.7}
+.tamara-empty{padding:16px;text-align:center;color:var(--mu)}
+</style>
 </head>
 <body>
 <div id="authOv" class="auth-ov"><div class="auth-box">
@@ -406,6 +495,12 @@ body{font-size:15px}
   <div id="authMsg" class="auth-msg ok">جاري التحميل...</div>
 </div></div>
 <div class="hdr"><div class="bsm">بسم الله الرحمن الرحيم</div><h1>🌙 النتائج</h1></div>
+<div class="mh-hero" id="tamaraHero" hidden><h1 class="vh">النتائج</h1>
+  <img class="mh-ay" src="files/rajab/r2.webp" alt="فلا تظلموا فيهن أنفسكم"><img class="mh-qt" src="files/rajab/r1.webp" alt="عش رجباً ترى عجبا">
+  <div class="mh-hj" id="mhHj"></div>
+  <div class="mh-pill mh-t">النتائج</div><div class="mh-pill mh-cd" id="mhCd"></div>
+</div>
+
 <div class="how-box">
   <button class="how-hdr" onclick="togglePanel('managerHowBody',this)"><span>كيف تُحسب النقاط؟</span><span>▼</span></button>
   <div class="how-body" id="managerHowBody"></div>
@@ -420,7 +515,7 @@ body{font-size:15px}
     <button type="button" onclick="closeMenu();toggleAdminPanel()">⚙️ إدارة البنات</button>
     <button type="button" onclick="closeMenu();exportExcel()">⬇ تحميل Excel</button>
     <button type="button" id="modeBtn" onclick="closeMenu();toggleMode()">🌙 الوضع الليلي</button>
-    <button type="button" onclick="closeMenu();resetAllGirls()" style="color:#b4483c">🗑 حذف كل البنات (بداية جديدة)</button>
+    <button type="button" id="resetAllMenu" onclick="closeMenu();resetAllGirls()" style="color:#b4483c">🗑 حذف كل البنات (بداية جديدة)</button>
   </div>
   <div class="mx-sub"><span id="lastUp"></span></div>
 </div>
@@ -459,6 +554,13 @@ body{font-size:15px}
   <div class="pairs-grid" id="pairsGrid"></div>
   <button class="admin-btn pairs-save" onclick="savePairGroups()">حفظ المجموعات</button>
 </div>
+<div class="rjm-wrap" id="tamaraRajab" hidden>
+  <div class="rjm-tabs"><button type="button" id="rjmT1" onclick="rjmTab(1)" aria-expanded="false">الاستغفار</button><button type="button" id="rjmT2" onclick="rjmTab(2)" aria-expanded="false">التحدّيات والأوسمة</button><button type="button" id="rjmT3" onclick="rjmTab(3)" aria-expanded="false">البذور</button></div>
+  <div class="rjm-card" id="rjIst" hidden></div>
+  <div class="rjm-card" id="rjCh" hidden></div>
+  <div class="rjm-card" id="rjSd" hidden></div>
+</div>
+<script>let rjmOpen=0;function rjmTab(n){rjmOpen=rjmOpen===n?0:n;[1,2,3].forEach(k=>{document.getElementById(['','rjIst','rjCh','rjSd'][k]).hidden=rjmOpen!==k;const b=document.getElementById('rjmT'+k);b.classList.toggle('on',rjmOpen===k);b.setAttribute('aria-expanded',rjmOpen===k);});}</script>
 <div class="manager-main-tabs" id="managerMainTabs">
   <button class="manager-main-tab active" onclick="setManagerMainTab(0)">1–10</button>
   <button class="manager-main-tab" onclick="setManagerMainTab(1)">11–20</button>
@@ -529,6 +631,7 @@ function loadAppearance(){let mode='light';try{mode=localStorage.getItem('manage
 function getPts(g,ri,d){
   const key=ri+'_'+d;
   const ep=g.editedPts||{};
+  if(ROWS[ri].perFard)return ep[key]!==undefined?Math.max(0,Math.min(40,Number(ep[key])||0)):ROWS[ri].pts;
   if(EDITABLE_BASIC_ROWS.has(ri))return ep[key]!==undefined?Math.max(0,Math.min(Number(ep[key])||0,ROWS[ri].pts)):ROWS[ri].pts;
   if(ROWS[ri].fixed||ROWS[ri].bonus||!VARIABLE_BONUS_ROWS.has(ri))return ROWS[ri].pts;
   if(ep[key]!==undefined)return DHIKR_ROWS.has(ri)?Math.max(0,Math.min(30,Number(ep[key])||0)):(Number(ep[key])||0);
@@ -556,7 +659,7 @@ function getBasePts(g,ri,d){
 }
 
 function getBonusPts(g,ri,d){
-  if(ROWS[ri].bonus)return ROWS[ri].pts; // ركعتين تسابيح وطلب علم
+  if(ROWS[ri].bonus)return getPts(g,ri,d);
   if(!VARIABLE_BONUS_ROWS.has(ri))return 0;
   if(ri===QIYAM_ROW){
     if(((g.state||{})[sk(ri,d)]||0)!==1)return 0;
@@ -645,16 +748,8 @@ function migrateManagerState(rawState){
   return migrated;
 }
 
-async function loadData(){
-  const btn=document.getElementById('refreshBtn');
-  btn.classList.add('spin');
-  btn.classList.add('loading');
-  btn.disabled=true;
-  try{
-    const res=await rpc('mgr_get',{p_key:MGR_KEY});
-    if(!res)throw new Error('invalid key');
-    applyConfig(res);
-    girlsData=(res.rows||[]).map(r=>{
+function mapManagerRows(rows){
+  return rows.map(r=>{
       const p=r.payload||{};
       const girl={
         name:r.girl_name,
@@ -668,18 +763,91 @@ async function loadData(){
         personalGoals:p.personalGoals||{},
         lastUpdate:r.updated_at?new Date(r.updated_at).toLocaleString('ar'):'',
         updatedAt:r.updated_at||null,
+        rajab:p.rajab||null,
       };
       // نحسب من state لضمان توافق النقاط
       girl.grand=calculatedGrand(girl);
       girl.dayTotals=Array.from({length:DAYS},(_,i)=>calculatedDayTotal(girl,i+1));
       return girl;
     });
+}
+function tamaraRajabConfig(cfg){
+  cfg=JSON.parse(JSON.stringify(cfg));const R=cfg.ROWS||[];const find=n=>R.findIndex(r=>r&&r.ibada===n);
+  const hj=find('ركعتين حاجة');
+  if(hj>=0){delete R[hj].ibadaHtml;}
+  // Hide the former activity without shifting existing saved cell indices.
+  const motherRows=[];
+  R.forEach((r,i)=>{
+    const label=String(r.ibada||'').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا');
+    if(/مساعدة\s+الام/.test(label)){r.hidden=true;motherRows.push(i);}
+  });
+  if(motherRows.length){
+    cfg.GOAL_ITEMS=(cfg.GOAL_ITEMS||[]).filter(g=>!motherRows.includes(g.ri));
+    cfg.VARIABLE_BONUS_ROWS=(cfg.VARIABLE_BONUS_ROWS||[]).filter(i=>!motherRows.includes(i));
+    cfg.EDITABLE_BASIC_ROWS=(cfg.EDITABLE_BASIC_ROWS||[]).filter(i=>!motherRows.includes(i));
+  }
+  const qy=find('ركعات القيام');if(qy>=0){R[qy].hidden=true;if(cfg.qiyamRow===qy)cfg.qiyamRow=-1;cfg.GOAL_ITEMS=(cfg.GOAL_ITEMS||[]).filter(g=>g.ri!==qy);cfg.VARIABLE_BONUS_ROWS=(cfg.VARIABLE_BONUS_ROWS||[]).filter(i=>i!==qy);}
+  const ts=find('ركعتين تسابيح');if(ts>=0){R[ts].bonus=true;R[ts].cat='القيام';}
+  const sb=find('سبحان الله وبحمده ٢٠٠');if(sb>=0){R[sb].ibada='تسبيح';R[sb].tasbih=true;R[sb].bonus=false;R[sb].cat='الذكر';}
+  cfg.IBADA_NOTES=Object.assign({},cfg.IBADA_NOTES||{});
+  delete cfg.IBADA_NOTES['ركعتين حاجة'];
+  cfg.IBADA_NOTES['تسبيح']='١٠٠ صباحاً و١٠٠ مساءً<br>أيام ١–١٠: سبحان الأحد الصمد<br>أيام ١١–٢٠: سبحان الله الرؤوف<br>أيام ٢١–٣٠: سبحان الحي القيوم';
+  cfg.IBADA_NOTES['ركعتين تسابيح']='تُصلّى وقت القيام';
+  cfg.IBADA_NOTES['قضاء فرض']='تُصلّى وقت القيام — لكل فرض علامتان، مثلاً فرضين = ٤. حطي ✓ وبعدين اضغطي على الرقم وعدّليه';
+  if(find('قضاء فرض')<0)R.push({cat:'القيام',ibada:'قضاء فرض',pts:2,bonus:true,perFard:true});
+  if(find('صيام')<0)R.push({cat:'التزكية',ibada:'صيام',pts:10,bonus:true});
+  // Keep row indices intact: only classify the existing bonus activities.
+  R.forEach(r=>{
+    if(!r.bonus)return;
+    const name=String(r.ibada||'').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا');
+    if(/خواتيم\s+ال\s*عمران/.test(name)){
+      r.cat='القيام';
+      r.ibadaHtml='قراءة خواتيم آل عمران';
+    }else if(/تسابيح|قضاء\s+فرض/.test(name))r.cat='القيام';
+    else if(/طلب\s+علم|صيام/.test(name))r.cat='التزكية';
+  });
+  // Append after the existing Rajab additions to preserve all saved row indices.
+  if(hj>=0&&find('ركعتين توبة')<0)R.push({cat:R[hj].cat||'القيام',ibada:'ركعتين توبة',pts:R[hj].pts,bonus:!!R[hj].bonus});
+  cfg.ROWS=R;return cfg;
+}
 
-    // Capture old results under the original scoring rules before any future Rajab conversion.
+function renderTamaraRajab(){
+  document.documentElement.classList.add('tamara-rajab');
+  document.getElementById('tamaraHero').hidden=false;
+  document.getElementById('tamaraRajab').hidden=false;
+  document.getElementById('resetAllMenu').hidden=true;
+  document.getElementById('resetAllMenu').style.display='none';
+  const today=new Date();
+  const F=o=>new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',o).format(today);
+  document.getElementById('mhHj').textContent=F({day:'numeric'})+' '+F({month:'long'});
+  const n=Math.max(0,Math.round((new Date(2027,1,8)-new Date(today.getFullYear(),today.getMonth(),today.getDate()))/864e5));
+  document.getElementById('mhCd').textContent=n===0?'رمضان مبارك':n===1?'باقي يوم واحد على رمضان':n===2?'باقي يومين على رمضان':'باقي '+n+' '+(n<=10?'أيام':'يوماً')+' على رمضان';
+  const fmt=n=>Number(n).toLocaleString('en-US');
+  const list=girlsData.map(g=>({name:g.name,ist:Math.max(0,Number(g.rajab?.istighfar)||0),seeds:Math.min(30,new Set(Array.isArray(g.rajab?.seeds)?g.rajab.seeds:[]).size)}));
+  const note='<p class="tamara-note">تظهر الأرقام من آخر إرسال للبرنامج لكل بنت.</p>';
+  const rank=(arr,key,max,unit)=>arr.length?'<div class="rjm-list">'+arr.slice().sort((a,b)=>b[key]-a[key]).map((g,i)=>'<div class="rjm-row'+(i<3&&g[key]>0?' r'+(i+1):'')+'"><span class="rk">'+(i+1)+'</span><div class="nm"><b>'+esc(g.name)+'</b><div class="mini"><i style="width:'+Math.min(100,g[key]/max*100)+'%"></i></div></div><div class="vl"><b>'+fmt(g[key])+'</b><small>'+unit+'</small></div></div>').join('')+'</div>':'<div class="tamara-empty">لا توجد نتائج مرسلة لبرنامج رجب بعد.</div>';
+  document.getElementById('rjIst').innerHTML='<div class="rjm-plain"><div class="rjm-pt"><b>رجب · شهر الاستغفار</b><small class="rji-goal">هدف كل بنت 70,000 · الورد اليومي 2,500</small></div></div>'+note+rank(list,'ist',70000,'استغفار');
+  document.getElementById('rjSd').innerHTML='<div class="rjs-head"><img src="files/rajab/sprout.webp" alt=""><div><b>الأكثر بذوراً</b><span>بذرة لكل يوم تم إرسال برنامجه</span></div></div><div class="rjm-sum"><div class="rjm-nums"><span>زرعت المجموعة <b>'+fmt(list.reduce((a,g)=>a+g.seeds,0))+'</b> بذرة</span></div></div>'+note+rank(list,'seeds',30,'بذرة');
+  document.getElementById('rjCh').innerHTML='<div class="rjm-plain"><div class="rjm-pt"><b>التحدّيات والأوسمة</b></div></div><p class="tamara-note">إرسال التحدّيات والإشعارات بانتظار ربط خدمة المجموعة الآمنة. لم يتم إرسال أي تحدٍّ.</p>';
+}
+async function loadData(){
+  const btn=document.getElementById('refreshBtn');
+  btn.classList.add('spin');
+  btn.classList.add('loading');
+  btn.disabled=true;
+  try{
+    const res=await rpc('mgr_get',{p_key:MGR_KEY});
+    if(!res)throw new Error('invalid key');
+    const rows=res.rows||[];
+    applyConfig(res);
     if(currentGroup?.code==='g1-c2b05'){
-      const legacyNames=new Set((res.rows||[]).filter(r=>!r.payload?.rajab?.cycle).map(r=>r.girl_name));
-      preservePreviousArchive(girlsData.filter(g=>legacyNames.has(g.name)));
-    }
+      const legacy=rows.filter(r=>!r.payload?.rajab?.cycle);
+      // Archive before changing the schema or excluding prior-cycle rows.
+      preservePreviousArchive(mapManagerRows(legacy));
+      applyConfig({...res,config:tamaraRajabConfig(res.config||{})});
+      girlsData=mapManagerRows(rows.filter(r=>r.payload?.rajab?.cycle==='tamara-rajab-1448-start'));
+      renderTamaraRajab();
+    }else girlsData=mapManagerRows(rows);
     document.getElementById('lastUp').textContent='آخر تحديث للصفحة: '+new Date().toLocaleTimeString('ar');
     render();
     populateAdminSelect();
@@ -763,7 +931,7 @@ function periodMetrics(g,start,end){
     const hasData=ROWS.some((r,ri)=>!r.hidden&&((g.state||{})[sk(ri,d)]||0)!==0);
     if(hasData){base+=calcGirlDayBase(g,d);daysWithData++;}
   }
-  const pct=daysWithData?Math.min(100,Math.round((base/daysWithData)/calcDayMax()*100)):null;
+  const pct=daysWithData&&calcDayMax()?Math.min(100,Math.round((base/daysWithData)/calcDayMax()*100)):null;
   return {points,pct,daysWithData};
 }
 
@@ -820,7 +988,7 @@ function renderPeriodPage(period,sorted,maxG){
 function render(){
   const cont=document.getElementById('main');
   document.querySelectorAll('.manager-main-tab').forEach((b,i)=>b.classList.toggle('active',i===managerMainTab));
-  if(!girlsData.length){cont.innerHTML='<div class="empty">🌿<br>لا يوجد بيانات بعد</div>';['stTotal','stTop','stAvg'].forEach(id=>document.getElementById(id).textContent='—');return;}
+  if(!girlsData.length){if(currentGroup?.code==='g1-c2b05')document.getElementById('completionSummary').style.display='none';cont.innerHTML='<div class="empty">🌿<br>لا يوجد بيانات بعد</div>';['stTotal','stTop','stAvg'].forEach(id=>document.getElementById(id).textContent='—');return;}
   const sorted=[...girlsData].sort((a,b)=>b.grand-a.grand);
   const maxG=Math.max(...girlsData.map(g=>g.grand),1);
   const avgAll=Math.round(girlsData.reduce((s,g)=>s+Number(g.grand),0)/girlsData.length);
@@ -1131,6 +1299,7 @@ function exportExcel(){
 
 // ===== حذف كل البنات: النتائج بتنحفظ بأرشيف احتياط، والصفحة بتفضى =====
 async function resetAllGirls(){
+  if(currentGroup?.code==='g1-c2b05'){showToast('حذف المجموعة معطّل حفاظاً على سجل البرنامج السابق');return;}
   const n=girlsData.length;
   if(!n){showToast('ما في بنات للحذف');return;}
   if(!confirm('رح ينحذف كل البنات ('+n+' بنت) ونتائجهم من صفحة '+(currentGroup?currentGroup.name:'المجموعة')+'.\nمتأكدة؟'))return;
