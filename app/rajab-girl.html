@@ -375,7 +375,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#384811;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2026.12.09.9";
+window.APP_VERSION = "2026.12.09.10";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1850,7 +1850,7 @@ async function boot(){
   build();buildGoalsSection();rjInit();
   msg.remove();
   tryRestore();
-  document.getElementById('userName').addEventListener('change',()=>{sdPaint();istRender();chRender();tryRestore();});
+  document.getElementById('userName').addEventListener('change',()=>{sdPaint();istRender();chRender();chInbox();tryRestore();});
 }
 // ===== رجب =====
 // التواريخ تقريبية حسب رؤية الهلال
@@ -2063,12 +2063,13 @@ function medSVG(color,missed){const i=0;return '<img class="med'+(missed?' miss'
 
 function medN(n){return n===1?'عليه وسام':n===2?'عليه وسامان':'عليه '+n+' أوسمة';}
 function medStack(c,missed){let h='<span class="mstack mstack'+Math.min(3,c.n)+'">';for(let k=0;k<Math.min(3,c.n);k++)h+=medSVG('',missed);return h+'</span>';}
-function chToday(){return rjKeyDay(rjToday());}
+function chToday(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Hebron',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).filter(p=>['year','month','day'].includes(p.type)).reduce((o,p)=>(o[p.type]=p.value,o),{}).year+'-'+new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Hebron',month:'2-digit'}).format(new Date())+'-'+new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Hebron',day:'2-digit'}).format(new Date());}
 function chAll(){const a=rjGet('rj_ch',[]);return Array.isArray(a)?a:[];}
+function chEsc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function chColor(c){return MED_COLORS[c.id%MED_COLORS.length];}
 function chRender(){
   const a=chAll(),today=chToday(),open=a.filter(c=>c.day===today&&!c.st);
-  document.getElementById('chBox').innerHTML=open.map(c=>'<div class="ch-card" id="ch'+c.id+'"><div class="ch-m">'+medSVG(chColor(c))+'</div><div class="ch-b"><small>تحدّي من الآنسة · لآخر اليوم · '+medN(c.n)+'</small><b>'+c.t+'</b><div class="ch-btns"><button type="button" class="y" onclick="chAns('+c.id+',1)">عملته ✓</button><button type="button" class="n" onclick="chAns('+c.id+',0)">ما عملته</button></div></div></div>').join('');
+  document.getElementById('chBox').innerHTML=open.map(c=>'<div class="ch-card" id="ch'+c.id+'"><div class="ch-m">'+medSVG(chColor(c))+'</div><div class="ch-b"><small>تحدّي من الآنسة · لآخر اليوم · '+medN(c.n)+'</small><b>'+chEsc(c.t)+'</b><div class="ch-btns"><button type="button" class="y" onclick="chAns('+c.id+',1)">عملته ✓</button><button type="button" class="n" onclick="chAns('+c.id+',0)">ما عملته</button></div></div></div>').join('');
   const got=a.filter(c=>c.st==='done').reduce((x,c)=>x+c.n,0);document.getElementById('bdPill').textContent=got;
 }
 // التحدّي من الآنسة بدّه اسم البنت قبل ما ينحفظ الجواب
@@ -2076,15 +2077,23 @@ let nmPend=null;
 function myName(){return ((document.getElementById('userName')||{}).value||'').trim();}
 function nmClose(){document.getElementById('nmAsk').classList.remove('show');nmPend=null;}
 function nmOk(){const v=document.getElementById('nmInp').value.trim();if(!v){document.getElementById('nmInp').focus();return;}
-  document.getElementById('userName').value=v;try{save();}catch(e){}const p=nmPend;nmClose();if(p)chAns(p[0],p[1]);}
-function chAns(id,done){
-  if(id>=1e6&&!myName()){nmPend=[id,done];document.getElementById('nmInp').value='';document.getElementById('nmAsk').classList.add('show');setTimeout(()=>document.getElementById('nmInp').focus(),50);return;}
-  const a=chAll(),c=a.find(x=>x.id===id);if(!c)return;c.st=done?'done':'miss';if(c.id>=1e6)c.sync=0;rjSet('rj_ch',a);chSync();
+  document.getElementById('userName').value=v;try{save();}catch(e){}const p=nmPend;nmClose();chInbox().then(()=>{if(p)chAns(p[0],p[1]);});}
+async function chAns(id,done){
+  if(!myName()){nmPend=[id,done];document.getElementById('nmInp').value='';document.getElementById('nmAsk').classList.add('show');setTimeout(()=>document.getElementById('nmInp').focus(),50);return;}
+  const name=myName();if(chBusy)return;chBusy=true;
+  try{
+    const accepted=await rpc('tamara_ch_answer',{p_code:GROUP_CODE,p_name:name,p_token:chToken(),p_ch:id,p_done:!!done});
+    if(myName()!==name)return;
+    const a=chAll();let c=a.find(x=>x.id===id);
+    if(!c){await chInbox();return;}
+    c.st=accepted?'done':'miss';rjSet('rj_ch',a);done=accepted;
+
   const el=document.getElementById('ch'+id);if(el){el.classList.add('out');setTimeout(chRender,260);}else chRender();
   if(done){document.getElementById('bdBig').innerHTML=medStack(c);document.getElementById('bdCeleT').textContent=c.t+(c.n>1?' · '+(c.n===2?'وسامان':c.n+' أوسمة'):'');
     setTimeout(()=>document.getElementById('bdCele').classList.add('show'),180);try{navigator.vibrate&&navigator.vibrate([30,40,30]);}catch(e){}}
   else showToast('ولا يهمك، في تحدّيات جاية إن شاء الله');
   bdRender();
+  }catch(e){showToast('تعذر حفظ الإجابة — تأكدي من الإنترنت أو انتهاء وقت التحدّي');await chInbox();}finally{chBusy=false;}
 }
 let bdTabN=1;
 function bdFmtDay(k){const p=k.split('-');return (+p[2])+'/'+(+p[1]);}
@@ -2092,7 +2101,7 @@ function bdRender(){
   const a=chAll(),done=a.filter(c=>c.st==='done'),miss=a.filter(c=>c.st==='miss'),closed=done.length+miss.length;
   const medals=done.reduce((x,c)=>x+c.n,0);document.getElementById('bdSum').textContent=medals?('جمعتِ '+(medals===1?'وسام واحد':medals===2?'وسامين':medals+' '+(medals<=10?'أوسمة':'وساماً'))+' من '+(done.length===1?'تحدّي واحد':done.length===2?'تحدّيين':done.length+' '+(done.length<=10?'تحدّيات':'تحدّياً'))):'لسا ما جمعتِ أوسمة، أول تحدّي جاي';
   const list=bdTabN===1?done:miss;
-  const itemH=c=>'<button type="button" class="bd-it" onclick="bdInfo('+c.id+')"><span class="bd-mw">'+medSVG(chColor(c),c.st==='miss')+(c.n>1?'<em>×'+c.n+'</em>':'')+'</span><span class="bd-cap"><b>'+c.t+'</b><small>'+bdFmtDay(c.day)+'</small></span></button>';
+  const itemH=c=>'<button type="button" class="bd-it" onclick="bdInfo('+c.id+')"><span class="bd-mw">'+medSVG(chColor(c),c.st==='miss')+(c.n>1?'<em>×'+c.n+'</em>':'')+'</span><span class="bd-cap"><b>'+chEsc(c.t)+'</b><small>'+bdFmtDay(c.day)+'</small></span></button>';
   const L=list.slice().reverse(),rows=[];for(let i=0;i<L.length;i+=3)rows.push(L.slice(i,i+3));
   document.getElementById('bdShelf').innerHTML=L.length?rows.map(r=>'<div class="bd-row">'+r.map(itemH).join('')+'</div>').join(''):'<p class="bd-empty">'+(bdTabN===1?'لسا ما في أوسمة':'ما فاتك ولا تحدّي، ما شاء الله')+'</p>';
 }
@@ -2160,9 +2169,26 @@ function bdClose(){if(history.state&&history.state.bd)history.back();else bdHide
 window.addEventListener('popstate',()=>{if(document.getElementById('bdPage').classList.contains('show'))bdHide();});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(document.getElementById('nmAsk').classList.contains('show'))nmClose();['bdCele','bdInfo'].forEach(i=>document.getElementById(i).classList.remove('show'));if(document.getElementById('bdPage').classList.contains('show'))bdClose();});
 
-// Group challenges will be enabled with the real manager integration.
-function chSync(){}
-function chInbox(){}
+// Live Tamara challenges, separate from demo.
+let chBusy=false,chLoading=false;
+function chToken(){
+  const key=RAJAB_STORE+'challenge-device:'+encodeURIComponent(myName());
+  let t=_ls.getItem(key);
+  if(!t){t=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');_ls.setItem(key,t);}
+  return t;
+}
+async function chInbox(){
+  if(chLoading||!navigator.onLine)return;
+  chLoading=true;const name=myName();
+  try{
+    const rows=await rpc('tamara_ch_inbox',{p_code:GROUP_CODE,p_name:name,p_token:name?chToken():''});
+    if(name!==myName()||!Array.isArray(rows))return;
+    rjSet('rj_ch',rows);chRender();bdRender();
+  }catch(e){console.warn('challenge sync failed');}finally{chLoading=false;}
+}
+setInterval(()=>{if(!document.hidden)chInbox();},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)chInbox();});
+window.addEventListener('online',chInbox);
 // دليل تثبيت الآيفون: بيبين مرة وحدة، بس ع آيفون مش مثبّت (أو ?ios=1 للتجربة)
 function rjIsIOS(){return /iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}
 function rjInstalled(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;}
