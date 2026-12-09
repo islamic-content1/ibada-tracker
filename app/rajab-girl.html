@@ -375,7 +375,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#384811;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2026.12.09.14";
+window.APP_VERSION = "2026.12.09.15";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1535,8 +1535,7 @@ function getBasePtsForCell(ri,d){
   const key=ri+'_'+d,originalPts=ROWS[ri].pts;
   if(EDITABLE_BASIC_ROWS.has(ri))return editedPts[key]!==undefined?Math.max(0,Math.min(Number(editedPts[key])||0,originalPts)):originalPts;
   if(!VARIABLE_BONUS_ROWS.has(ri))return originalPts;
-  if(editedPts[key]!==undefined)return Math.min(editedPts[key],originalPts);
-  return originalPts;
+  return Math.min(getPts(ri,d),originalPts);
 }
 function getBonusPtsForCell(ri,d){
   if(ri===QIYAM_ROW){if((state[sk(QIYAM_ROW,d)]||0)!==1)return 0;return Math.max(0,getPts(QIYAM_ROW,d)-2);}
