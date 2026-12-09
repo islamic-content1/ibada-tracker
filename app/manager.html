@@ -968,6 +968,7 @@ async function loadData(){
   try{
     const res=await rpc('mgr_get',{p_key:MGR_KEY});
     if(!res)throw new Error('invalid key');
+    if(res.group?.code==='g2-63d9c'){const q=new URLSearchParams(location.search);q.set('k',MGR_KEY);location.replace('ramz-manager.html?'+q.toString()+location.hash);return;}
     const rows=res.rows||[];
     tamaraCycleActive=false;
     applyConfig(res);
