@@ -375,7 +375,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#384811;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2026.12.09.11";
+window.APP_VERSION = "2026.12.09.12";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -2301,24 +2301,16 @@ boot();
     window.location.reload();
   };
 
-  navigator.serviceWorker.register('./service-worker.js?v=' + encodeURIComponent(window.APP_VERSION || Date.now()))
-    .then(function(reg){
-      if (reg.waiting) showUpdateToast(reg.waiting);
-      reg.addEventListener('updatefound', function(){
-        const worker = reg.installing;
-        if (!worker) return;
-        worker.addEventListener('statechange', function(){
-          if (worker.state === 'installed' && navigator.serviceWorker.controller) {
-            showUpdateToast(worker);
-          }
-        });
-      });
-      setInterval(function(){ reg.update(); }, 60 * 60 * 1000);
-    })
-    .catch(function(){});
-
-  navigator.serviceWorker.addEventListener('controllerchange', function(){
-    window.location.reload();
+  // The narrower worker controls only this group's real girls page.
+  // A first installation must not interrupt the notification permission flow.
+  let controlledByRajab=!!navigator.serviceWorker.controller?.scriptURL.includes('/rajab-girl-sw.js');
+  rajabWorker().then(function(reg){
+    setInterval(function(){reg.update().catch(()=>{});},60*60*1000);
+  }).catch(function(){});
+  navigator.serviceWorker.addEventListener('controllerchange',function(){
+    const isRajab=!!navigator.serviceWorker.controller?.scriptURL.includes('/rajab-girl-sw.js');
+    if(controlledByRajab&&isRajab&&!bellBusy)window.location.reload();
+    controlledByRajab=isRajab;
   });
 })();
 </script>
