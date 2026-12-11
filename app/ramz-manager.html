@@ -478,6 +478,7 @@ html[data-mode="dark"] .rjm-pc{color:#e9dcc0;background:rgba(20,30,64,.85)}html[
 .rjc-st{display:flex;gap:6px;flex-wrap:wrap}.rjc-st span{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
 .rjc-st .d{background:#eef3e3;color:#536c19}.rjc-st .m{background:#f9e3e0;color:#a5402f}.rjc-st .n{background:var(--bd2);color:var(--mu)}
 .rjc-more{margin-top:8px;border:none;background:none;color:var(--primary);font-weight:700;font-size:13px;cursor:pointer;padding:0;text-decoration:underline;font-family:inherit}
+.rjc-first{margin-top:7px;font-size:13px;line-height:1.5;color:var(--mu);overflow-wrap:anywhere}.rjc-first b{color:var(--tx)}.rjc-past-date{font-size:12px;color:var(--mu);margin-bottom:3px}.rjc-past{cursor:default}
 .rjc-names{margin-top:6px;font-size:13px;color:var(--mu);line-height:1.8}.rjc-names b{color:var(--tx)}
 .rjc-empty{font-size:13.5px;color:var(--mu);padding:8px 0}
 .rjc-board{margin-top:6px}.rjc-row b{font-size:14.5px;color:var(--tx)}
@@ -866,8 +867,10 @@ function ramzRajabConfig(cfg){
 function medSVG(color,missed){const i=0;return '<img class="med'+(missed?' miss':'')+'" src="files/medals/medal-'+(missed?'missed':i)+'.webp" alt="" width="240" height="320" loading="lazy">';}
 let CHS=[],chOpen=-1,chN=1,chNew=false,chBoard=false,chDraft='',chSending=false,chLoaded=false;
 function medsTxt(n){return n===1?'وسام':n===2?'وسامان':n+' أوسمة';}
+let chHistory=false;
+function rjChFirst(c){return '<div class="rjc-first">'+(typeof c.first_done==='string'&&c.first_done?'🏅 أول من أتمّت التحدّي: <b>'+esc(c.first_done)+'</b>':'لم تُسجَّل إجابة «عملته» بعد')+'</div>';}
 function rjChRender(){
-  const today=CHS.filter(c=>c.today);
+  const today=CHS.filter(c=>c.today),past=CHS.filter(c=>!c.today);
   const cnt=n=>{const o={done:[],miss:[],none:[]};Object.entries(CHS[n].ans).forEach(([g,v])=>o[v==='done'?'done':v==='miss'?'miss':'none'].push(g));return o;};
   const names=[...new Set(CHS.flatMap(c=>Object.keys(c.ans)))];const board=names.map(n=>({n,c:CHS.filter(c=>c.ans[n]==='done').reduce((x,c)=>x+c.n,0)})).sort((a,b)=>b.c-a.c);
   document.getElementById('rjCh').innerHTML=
@@ -875,8 +878,10 @@ function rjChRender(){
    +(chNew?'<div class="rjc-newbox"><div class="rjc-new"><input id="chInp" placeholder="اكتبي التحدّي…" maxlength="80" value="'+esc(chDraft)+'" oninput="chDraft=this.value" onkeydown="if(event.key===\'Enter\')rjChSend()"><button type="button" onclick="rjChSend()" '+(chSending?'disabled':'')+'>إرسال</button></div>'
       +'<div class="rjc-n"><span>عدد الأوسمة:</span>'+[1,2,3].map(k=>'<button type="button" class="'+(k===chN?'on':'')+'" onclick="chN='+k+';rjChRender()">'+k+'</button>').join('')+'<small>يُغلق تلقائياً آخر اليوم</small></div></div>':'')
    +'<div class="rjc-sec">تحدّيات اليوم</div>'
-   +(today.length?today.map(c=>{const n=CHS.indexOf(c),o=cnt(n),open=chOpen===n;return '<div class="rjc-it'+(open?' open':'')+'" onclick="chOpen='+(open?-1:n)+';rjChRender()" role="button" aria-expanded="'+open+'"><div class="rjc-row1"><div class="rjc-m">'+medSVG()+(c.n>1?'<em>×'+c.n+'</em>':'')+'</div><div class="rjc-b"><b>'+esc(c.t)+'</b><div class="rjc-st"><span class="d">تم ✓ '+o.done.length+'</span><span class="m">لم يتم ✗ '+o.miss.length+'</span><span class="n">لم يُحدَّد '+o.none.length+'</span></div></div></div>'
+   +(today.length?today.map(c=>{const n=CHS.indexOf(c),o=cnt(n),open=chOpen===n;return '<div class="rjc-it'+(open?' open':'')+'" onclick="chOpen='+(open?-1:n)+';rjChRender()" role="button" aria-expanded="'+open+'"><div class="rjc-row1"><div class="rjc-m">'+medSVG()+(c.n>1?'<em>×'+c.n+'</em>':'')+'</div><div class="rjc-b"><b>'+esc(c.t)+'</b><div class="rjc-st"><span class="d">تم ✓ '+o.done.length+'</span><span class="m">لم يتم ✗ '+o.miss.length+'</span><span class="n">لم يُحدَّد '+o.none.length+'</span></div>'+rjChFirst(c)+'</div></div>'
      +(open?'<div class="rjc-names"><p><b>تم:</b> '+(o.done.map(esc).join('، ')||'—')+'</p><p><b>لم يتم:</b> '+(o.miss.map(esc).join('، ')||'—')+'</p><p><b>لم يُحدَّد:</b> '+(o.none.map(esc).join('، ')||'—')+'</p></div>':'')+'</div>';}).join(''):'<p class="rjc-empty">ما في تحدّي اليوم.</p>')
+   +(past.length?'<button type="button" class="rjc-sec rjc-tg'+(chHistory?' on':'')+'" onclick="chHistory=!chHistory;rjChRender()" aria-expanded="'+chHistory+'"><span>تحدّيات سابقة ('+past.length+')</span></button>':'')
+   +(chHistory?past.map(c=>'<div class="rjc-it rjc-past"><div class="rjc-row1"><div class="rjc-m">'+medSVG()+'</div><div class="rjc-b"><div class="rjc-past-date">'+esc(String(c.day||''))+'</div><b>'+esc(c.t)+'</b>'+rjChFirst(c)+'</div></div></div>').join(''):'')
    +'<button type="button" class="rjc-sec rjc-tg'+(chBoard?' on':'')+'" onclick="chBoard=!chBoard;rjChRender()" aria-expanded="'+chBoard+'"><span>الأكثر أوسمة</span></button>'
    +(chBoard?'<div class="rjc-board">'+board.map((g,i)=>'<div class="rjc-row'+(i<3?' r'+(i+1):'')+'"><span class="rk">'+(i+1)+'</span><b>'+esc(g.n)+'</b><span class="cnt">'+medSVG()+g.c+'</span></div>').join('')+'</div>':'');
 }
