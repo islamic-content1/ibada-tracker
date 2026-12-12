@@ -470,8 +470,8 @@ input,select,textarea{font-size:16px!important}
 .jr-box .ex-head b{color:var(--gold)}
 .appearance-bar{grid-template-columns:minmax(0,1fr) repeat(4,42px)!important}
 .appearance-bar .theme-select{min-width:0}
-.appearance-btn.rj-refresh{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:2px!important;color:var(--primary);background:var(--primary-light);border-color:var(--bd);overflow:hidden;isolation:isolate;line-height:1}
-.rj-refresh .refresh-icon{width:21px;height:21px;display:block;flex:none;transition:transform .25s ease;transform-origin:center}
+.appearance-btn.rj-refresh{position:relative;display:flex;align-items:center;justify-content:center;padding:0!important;background:var(--sf);border-color:var(--bd);overflow:hidden;isolation:isolate;line-height:1}
+.rj-refresh .refresh-icon{width:30px;height:30px;object-fit:contain;display:block;flex:none;transition:transform .25s ease;transform-origin:center}
 .rj-refresh .refresh-label{font-size:9px;font-weight:700;line-height:1.2}
 .rj-refresh .refresh-spark{position:absolute;top:4px;inset-inline-end:4px;width:9px;height:9px;color:var(--gold);pointer-events:none}
 .rj-refresh:not(:disabled):hover .refresh-icon{transform:rotate(-22deg)}
@@ -991,11 +991,7 @@ html[data-mode="dark"] .ip-grp .gn{color:#efe4cc!important}html[data-mode="dark"
   <button class="appearance-btn rj-seed" id="sdBtn" type="button" onclick="sdOpen()" aria-label="بستاني"><img src="files/rajab/sprout.webp" alt="" class="sd-img"><b id="sdPill">0</b></button>
   <button class="appearance-btn rj-med" type="button" onclick="bdOpen()" aria-label="أوسمتي"><img src="files/medals/medal-0.webp" alt="" class="med-img"><b id="bdPill">0</b></button>
   <button class="appearance-btn rj-bell" id="rjBtn" type="button" onclick="bellTap()" aria-label="الإشعارات: مش مفعّلة"><img src="files/icons/bell-off.webp" alt="" class="bell-img"></button>
-  <button class="appearance-btn rj-refresh" id="rjRefreshBtn" type="button" onclick="rjRefreshApp()" aria-label="تحديث البرنامج" title="تحديث البرنامج">
-    <svg class="refresh-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10a8.2 8.2 0 0 0-14.2-4L3.5 8.5M3.5 4.5v4h4M4 14a8.2 8.2 0 0 0 14.2 4l2.3-2.5m0 4v-4h-4"/></svg>
-    <svg class="refresh-spark" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0 7.7 4.3 12 6 7.7 7.7 6 12 4.3 7.7 0 6 4.3 4.3Z"/></svg>
-    <span class="refresh-label">تحديث</span>
-  </button>
+  <button class="appearance-btn rj-refresh" id="rjRefreshBtn" type="button" onclick="rjRefreshApp()" aria-label="تحديث البرنامج" title="تحديث البرنامج"><img class="refresh-icon" src="data:image/webp;base64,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" alt="" width="30" height="30"></button>
 </div>
 <div class="how-box" id="goalsBox">
   <div class="how-hdr" onclick="toggleGoals()"><span>🎯 حددي كميتك من هذه العبادات</span><span id="goalsArr">▼</span></div>
@@ -1891,7 +1887,7 @@ function rjRefreshApp(){
     _ls.setItem(GOALK,JSON.stringify(personalGoals));
   }catch(e){showToast('تعذّر حفظ بياناتك، ما حدّثنا البرنامج');return;}
   b.disabled=true;b.classList.add('is-refreshing');b.setAttribute('aria-busy','true');
-  b.querySelector('.refresh-label').textContent='لحظة…';
+  b.setAttribute('aria-label','جاري تحديث البرنامج');
   try{navigator.vibrate?.(15);}catch(e){}
   showToast('جاري تحديث البرنامج… 🌱');
   setTimeout(()=>{
