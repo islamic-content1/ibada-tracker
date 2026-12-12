@@ -468,7 +468,21 @@ input,select,textarea{font-size:16px!important}
 .ex-box.ist{text-align:center}
 .ex-box.ist .ex-head b{color:var(--gold)}
 .jr-box .ex-head b{color:var(--gold)}
-.appearance-bar{grid-template-columns:1fr 42px 42px 42px!important}
+.appearance-bar{grid-template-columns:minmax(0,1fr) repeat(4,42px)!important}
+.appearance-bar .theme-select{min-width:0}
+.appearance-btn.rj-refresh{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:2px!important;color:var(--primary);background:var(--primary-light);border-color:var(--bd);overflow:hidden;isolation:isolate;line-height:1}
+.rj-refresh .refresh-icon{width:21px;height:21px;display:block;flex:none;transition:transform .25s ease;transform-origin:center}
+.rj-refresh .refresh-label{font-size:9px;font-weight:700;line-height:1.2}
+.rj-refresh .refresh-spark{position:absolute;top:4px;inset-inline-end:4px;width:9px;height:9px;color:var(--gold);pointer-events:none}
+.rj-refresh:not(:disabled):hover .refresh-icon{transform:rotate(-22deg)}
+.rj-refresh.is-refreshing .refresh-icon{animation:rjRefreshSpin .65s cubic-bezier(.3,.65,.25,1) infinite}
+.rj-refresh.is-refreshing .refresh-spark{animation:rjRefreshTwinkle .65s ease-in-out infinite}
+.rj-refresh:disabled{cursor:default}
+.rj-refresh:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+@keyframes rjRefreshSpin{to{transform:rotate(360deg)}}
+@keyframes rjRefreshTwinkle{50%{transform:scale(.55);opacity:.45}}
+@media(max-width:350px){.appearance-bar{gap:5px;grid-template-columns:minmax(0,1fr) repeat(4,39px)!important}}
+@media(prefers-reduced-motion:reduce){.rj-refresh.is-refreshing .refresh-icon,.rj-refresh.is-refreshing .refresh-spark{animation:none}.rj-refresh .refresh-icon{transition:none}}
 .rj-bell{padding:0!important;font-size:18px!important}
 html[data-mode="dark"] .rj-strip{background:var(--soft);border-color:var(--bd)}
 html[data-mode="dark"] .rj-ist{background:var(--soft)}
@@ -977,6 +991,11 @@ html[data-mode="dark"] .ip-grp .gn{color:#efe4cc!important}html[data-mode="dark"
   <button class="appearance-btn rj-seed" id="sdBtn" type="button" onclick="sdOpen()" aria-label="بستاني"><img src="files/rajab/sprout.webp" alt="" class="sd-img"><b id="sdPill">0</b></button>
   <button class="appearance-btn rj-med" type="button" onclick="bdOpen()" aria-label="أوسمتي"><img src="files/medals/medal-0.webp" alt="" class="med-img"><b id="bdPill">0</b></button>
   <button class="appearance-btn rj-bell" id="rjBtn" type="button" onclick="bellTap()" aria-label="الإشعارات: مش مفعّلة"><img src="files/icons/bell-off.webp" alt="" class="bell-img"></button>
+  <button class="appearance-btn rj-refresh" id="rjRefreshBtn" type="button" onclick="rjRefreshApp()" aria-label="تحديث البرنامج" title="تحديث البرنامج">
+    <svg class="refresh-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10a8.2 8.2 0 0 0-14.2-4L3.5 8.5M3.5 4.5v4h4M4 14a8.2 8.2 0 0 0 14.2 4l2.3-2.5m0 4v-4h-4"/></svg>
+    <svg class="refresh-spark" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0 7.7 4.3 12 6 7.7 7.7 6 12 4.3 7.7 0 6 4.3 4.3Z"/></svg>
+    <span class="refresh-label">تحديث</span>
+  </button>
 </div>
 <div class="how-box" id="goalsBox">
   <div class="how-hdr" onclick="toggleGoals()"><span>🎯 حددي كميتك من هذه العبادات</span><span id="goalsArr">▼</span></div>
@@ -1858,6 +1877,29 @@ function applyConfig(cfg){
 }
 function hasLocalData(){return Object.keys(state).some(k=>k!=='__schemaVersion');}
 // إذا الجهاز فاضي وعندنا اسم: نرجّع بيانات البنت من الداتابيس
+// Manual refresh: keep the current local draft and app identity intact.
+function rjRefreshApp(){
+  const b=document.getElementById('rjRefreshBtn');
+  if(!b||b.disabled||!bellReady)return;
+  if(!navigator.onLine){showToast('اتصلي بالإنترنت وبعدين حدّثي البرنامج 🌿');return;}
+  if(document.getElementById('sendBtn')?.disabled||bellBusy||chBusy){showToast('استني شوي لحد ما تخلص العملية الحالية');return;}
+  try{
+    _ls.setItem(SK,JSON.stringify({...state,__schemaVersion:SCHEMA_VERSION}));
+    _ls.setItem(NK,document.getElementById('userName').value);
+    _ls.setItem(EDITK,JSON.stringify(editedPts));
+    _ls.setItem(COUNTERK,String(counterVal));
+    _ls.setItem(GOALK,JSON.stringify(personalGoals));
+  }catch(e){showToast('تعذّر حفظ بياناتك، ما حدّثنا البرنامج');return;}
+  b.disabled=true;b.classList.add('is-refreshing');b.setAttribute('aria-busy','true');
+  b.querySelector('.refresh-label').textContent='لحظة…';
+  try{navigator.vibrate?.(15);}catch(e){}
+  showToast('جاري تحديث البرنامج… 🌱');
+  setTimeout(()=>{
+    const u=new URL(location.href);
+    u.searchParams.set('_refresh',String(Date.now()));
+    location.replace(u.href);
+  },650);
+}
 async function tryRestore(){
   const name=document.getElementById('userName').value.trim();
   if(!name)return;
