@@ -485,13 +485,23 @@ html[data-mode="dark"] .rjm-pc{color:#e9dcc0;background:rgba(20,30,64,.85)}html[
 .rjc-row .cnt{display:flex;align-items:center;gap:5px;font-weight:700;color:#a8762a;font-variant-numeric:tabular-nums}.rjc-row .cnt .med{width:16px}
 
 #ramzRefreshApp[hidden],#ramzHero[hidden],#ramzRajab[hidden],#ramzRajab [hidden],#followMenu[hidden]{display:none!important}
-#followDialog{position:fixed;inset:0;margin:auto;width:min(540px,calc(100% - 28px));max-height:85vh;max-height:85dvh;padding:0;border:1px solid var(--bd);border-radius:16px;background:var(--sf);color:var(--tx);box-shadow:0 16px 48px rgba(0,0,0,.18);overflow:auto;font-family:inherit}
+#followDialog{position:fixed;inset:0;margin:0;width:100%;max-width:100%;height:100%;height:100dvh;max-height:100%;padding:0;border:0;border-radius:0;background:var(--bg);color:var(--tx);overflow:auto;overscroll-behavior:contain;font-family:inherit}
+#followDialog .follow-page{max-width:900px;margin:0 auto;padding:12px .75rem 4rem}
+#followDialog .follow-period-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;margin:12px 0;background:var(--bd2);border:1px solid var(--bd);border-radius:12px}
+#followDialog .follow-period-tabs button{border:0;background:transparent;color:var(--mu);border-radius:9px;padding:9px 2px;font:inherit;font-weight:700;cursor:pointer}
+#followDialog .follow-period-tabs button.active{background:var(--sf);color:var(--gD);box-shadow:var(--sh)}
+#followDialog .follow-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}
+#followDialog .follow-stats .sc{min-width:0;padding:10px 4px}
+#followDialog .follow-stats .sv{font-size:17px}
+#followDialog .follow-stats .sl{font-size:12px}
+#followDialog .follow-head{padding-top:max(14px,env(safe-area-inset-top))}
+#followDialog .follow-empty{text-align:center;padding:24px 12px;color:var(--mu)}
 #followDialog:not([open]){display:none}
 #followDialog::backdrop{background:rgba(0,0,0,.35)}
 .follow-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--bd);background:var(--sf);position:sticky;top:0;z-index:1}
 .follow-head h2{font-size:17px;margin:0;color:var(--tx)}
 .follow-head button{font:inherit;font-size:13px;color:var(--tx);background:var(--soft);border:1px solid var(--bd);border-radius:8px;padding:5px 12px;cursor:pointer}
-#followBody{padding:14px 16px}
+#followBody{padding:0}
 .follow-subtitle{font-size:12px;color:var(--mu);margin-top:2px}
 html.ramz-rajab .hdr{display:none}
 .ramz-note{padding:10px 12px;font-size:13px;color:var(--mu);line-height:1.7}
@@ -603,8 +613,11 @@ html.ramz-rajab .auth-box button{background:#536c19}html.ramz-rajab .auth-msg.ok
 </div>
 <div id="main"><div class="empty">🌿<br>اضغطي "تحديث" لتحميل نتائج البنات</div></div>
 <dialog id="followDialog" aria-labelledby="followTitle">
-  <div class="follow-head"><div><h2 id="followTitle">متابعة فردية</h2><div class="follow-subtitle">خارج الفرقة</div></div><button type="button" onclick="closeFollow()">إغلاق</button></div>
-  <div id="followBody" aria-live="polite">جاري تحميل المتابعة…</div>
+  <div class="follow-head"><div><h2 id="followTitle">متابعة فردية</h2></div><button type="button" onclick="closeFollow()">رجوع</button></div>
+  <div class="follow-page">
+    <div class="follow-period-tabs" id="followTabs"><button type="button" onclick="setFollowPeriod(0)" class="active">1–10</button><button type="button" onclick="setFollowPeriod(1)">11–20</button><button type="button" onclick="setFollowPeriod(2)">21–30</button><button type="button" onclick="setFollowPeriod(3)">المجموع</button></div>
+    <div id="followBody" aria-live="polite">جاري تحميل المتابعة…</div>
+  </div>
 </dialog>
 <div id="toast"></div>
 
@@ -961,28 +974,39 @@ async function rjStatsLoad(){
 setInterval(()=>{if(!document.hidden&&currentGroup?.code==='g2-63d9c')rjStatsLoad();},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentGroup?.code==='g2-63d9c')rjStatsLoad();});
 
-let followLoading=false,followLast=null;
+let followLoading=false,followLast=null,followPeriod=0,followGirls=[];
 function openFollow(){
  if(currentGroup?.code!=='g2-63d9c')return;
  const d=document.getElementById('followDialog');
  if(!d.open)d.showModal();
+ if(followLast)followRender(followLast);
  followLoad();
 }
 function closeFollow(){
  const d=document.getElementById('followDialog');if(d.open)d.close();
 }
-function followRender(data){
+function setFollowPeriod(p){
+ followPeriod=Math.max(0,Math.min(3,Number(p)||0));
+ document.querySelectorAll('#followTabs button').forEach((b,i)=>{b.classList.toggle('active',i===followPeriod);b.setAttribute('aria-pressed',String(i===followPeriod));});
+ if(followLast)followRender(followLast,true);
+}
+function followRender(data,resetPage=false){
  const el=document.getElementById('followBody');if(!el)return;
  const stats=Array.isArray(data.stats)?data.stats:[],rows=Array.isArray(data.rows)?data.rows:[],chs=Array.isArray(data.challenges)?data.challenges:[];
  const names=[...new Set([...stats.map(x=>x.name),...rows.map(x=>x.girl_name)])];
- if(!names.length){el.innerHTML='<p class="rjc-empty">لم تصل نتائج المتابعة الفردية بعد.</p>';return;}
- el.innerHTML=names.map(name=>{
-  const row=rows.find(r=>r.girl_name===name),st=stats.find(r=>r.name===name)||{},p=row?.payload||{},cells=p.state||{},medals=chs.filter(c=>c.ans?.[name]==='done').reduce((v,c)=>v+(Number(c.n)||0),0);
-  const days=Array.from({length:30},(_,i)=>i+1).filter(d=>Object.entries(cells).some(([k,v])=>k.endsWith('-'+d)&&[1,2].includes(Number(v))));
-  return '<div class="rjc-it rjc-past" style="cursor:default;display:block"><b>'+esc(name)+'</b><div class="rjm-sum" style="margin:8px 0"><div class="rjm-nums"><span>النقاط: <b>'+fmtN(row?.grand||0)+'</b></span><span>البذور: <b>'+fmtN(st.seeds||0)+'</b></span><span>الاستغفار: <b>'+fmtN(st.ist||0)+'</b></span><span>الأوسمة: <b>'+fmtN(medals)+'</b></span></div></div>'
-  +(row?.updated_at?'<small style="color:var(--mu)">آخر إرسال: '+esc(new Date(row.updated_at).toLocaleString('ar'))+'</small>':'')
-  +'<div style="margin-top:8px">'+(days.length?days.map(d=>'<details style="border-top:1px solid var(--bd);padding:7px 0"><summary style="cursor:pointer">اليوم '+d+' · '+fmtN(row?.day_totals?.[d-1]||0)+' نقطة</summary><div style="font-size:13px;line-height:1.9;padding:6px 8px">'+ROWS.map((r,i)=>({r,v:Number(cells[i+'-'+d]||0)})).filter(x=>!x.r.hidden&&[1,2].includes(x.v)).map(x=>'<div>'+ (x.v===1?'✓ ':'✗ ')+esc(x.r.ibada)+'</div>').join('')+'</div></details>').join(''):'<p class="rjc-empty">لم ترسل جدول العبادات بعد.</p>')+'</div></div>';
+ const previous=new Map(followGirls.map((g,i)=>{const id=-i-1;return [g.name,{open:document.getElementById('gbody_'+id)?.style.display==='block',details:document.getElementById('details_'+id)?.classList.contains('open'),page:managerDayPages[id]||0}];}));
+ followGirls=names.map(name=>mapManagerRows([rows.find(r=>r.girl_name===name)||{girl_name:name,payload:{state:{__schemaVersion:2}}}])[0]);
+ if(!names.length){el.innerHTML='<div class="card follow-empty">لم تصل نتائج المتابعة الفردية بعد.</div>';return;}
+ el.innerHTML=followGirls.map((g,i)=>{
+  const id=-i-1,st=stats.find(r=>r.name===g.name)||{},medals=chs.filter(c=>c.ans?.[g.name]==='done').reduce((v,c)=>v+(Number(c.n)||0),0);
+  const old=previous.get(g.name);
+  managerDayPages[id]=resetPage||!old?Math.min(2,followPeriod):old.page;
+  const start=followPeriod*10+1;
+  const per=followPeriod<3?{rank:null,...periodMetrics(g,start,start+9)}:null;
+  const metrics='<div class="follow-stats">'+[['البذور',st.seeds||0],['الاستغفار',st.ist||0],['الأوسمة',medals]].map(([label,value])=>'<div class="sc"><div class="sv">'+fmtN(value)+'</div><div class="sl">'+label+'</div></div>').join('')+'</div>';
+  return metrics+girlCard(g,id,[],1,per,true);
  }).join('');
+ followGirls.forEach((g,i)=>{const id=-i-1,old=previous.get(g.name);if(!old||old.open){toggleGirlCard(id);}if(old?.details){const btn=document.getElementById('gbody_'+id)?.querySelector('.toggle-btn');if(btn)toggleDetails(id,btn);}});
 }
 async function followLoad(){
  if(followLoading||currentGroup?.code!=='g2-63d9c')return;
@@ -1319,10 +1343,10 @@ function perIbadaRanking(){
   return html+'</div></div>';
 }
 
-function girlCard(g,gi,sorted,maxG,per){
-  const pct=maxG>0?Math.round(g.grand/maxG*100):0;
+function girlCard(g,gi,sorted,maxG,per,individual=false){
+  const pct=individual?Math.round(Math.min(DAYS,calcPeriodStats(g,1,DAYS).filled)/DAYS*100):(maxG>0?Math.round(g.grand/maxG*100):0);
   const rank=per?per.rank:1+sorted.filter(s=>Number(s.grand)>Number(g.grand)).length;
-  const medal=rank?rankMedal(rank):'—';
+  const medal=individual?'':(rank?rankMedal(rank):'—');
   const dt=g.dayTotals||Array(DAYS).fill(0);
   const dayPct=calcGirlDayPct(g);
   let totalBase=0,totalBonus=0;
@@ -1332,7 +1356,7 @@ function girlCard(g,gi,sorted,maxG,per){
   const goals=g.personalGoals||{};
   const visibleGoals=Object.entries(goals).filter(([ri])=>GOAL_LABELS[ri]);
   const goalsHtml=visibleGoals.length>0?
-    '<div class="custom-box"><div class="custom-title">🎯 الأهداف الشخصية</div><div class="chips">'+
+    '<div class="custom-box"><div class="custom-title">'+(individual?'':'🎯 ')+'الأهداف الشخصية</div><div class="chips">'+
     visibleGoals.map(([ri,val])=>{
       const label=GOAL_LABELS[ri]||ROWS[ri]?.ibada||'';
       let shownVal=val;
@@ -1344,7 +1368,7 @@ function girlCard(g,gi,sorted,maxG,per){
       return '<span class="chip">'+esc(label)+': '+esc(shownVal)+'</span>';
     }).join('')+'</div></div>':'';
   const bonusHtml=totalBonus>0?
-    '<div class="bonus-box"><div class="bonus-title">⭐ البونص الكلي: '+totalBonus+' نقطة</div>'+
+    '<div class="bonus-box"><div class="bonus-title">'+(individual?'':'⭐ ')+'البونص الكلي: '+totalBonus+' نقطة</div>'+
     '<div style="font-size:10px;color:#7a6a52">المجموع الأساسي: '+totalBase+' | البونص: +'+totalBonus+'</div></div>':'';
   const pctColor=dayPct!==null?(dayPct>=80?'#1a6b3c':dayPct>=50?'#b8860b':'#c0392b'):'#aaa';
   const pctBadge=dayPct!==null?'<div style="text-align:center;background:#e8f6ee;border:1px solid var(--bd);border-radius:10px;padding:6px 10px;margin-bottom:8px"><div style="font-size:18px;font-weight:700;color:'+pctColor+'">'+dayPct+'%</div><div style="font-size:9px;color:var(--mu)">معدل اليوم من 100 (أساسي فقط)</div></div>':'';
@@ -1353,7 +1377,7 @@ function girlCard(g,gi,sorted,maxG,per){
   // راس الكرت: بالتبويبات بيعرض نقاط ومعدل الفترة نفسها
   const hp=per?per.pct:dayPct,hpts=per?per.points:g.grand;
   const hpc=hp!=null?(hp>=80?'#1a6b3c':hp>=50?'#b8860b':'#c0392b'):'#aaa';
-  const hpl=hp!=null?'<span style="background:#e8f6ee;border:1px solid var(--bd);border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700;color:'+hpc+'">📊 '+hp+'%</span>':'';
+  const hpl=hp!=null?'<span style="background:#e8f6ee;border:1px solid var(--bd);border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700;color:'+hpc+'">'+(individual?'':'📊 ')+hp+'%</span>':'';
   return '<div class="girl-card" id="gcard_'+gi+'" data-name="'+esc(g.name)+'">'
     +'<div class="gc-hdr" onclick="toggleGirlCard('+gi+')">'
     +'<div class="gc-name">'+medal+' '+esc(g.name)+lastSeen(g)+'</div>'
@@ -1361,7 +1385,7 @@ function girlCard(g,gi,sorted,maxG,per){
     +'</div>'
     +'<div class="gc-body" id="gbody_'+gi+'" style="display:none">'
     +pctBadge+'<div class="period-overview">'+periodOverviewHtml(g)+'</div>'+goalsHtml+bonusHtml
-    +'<div class="prog-row"><span>التقدم الكلي</span><span>'+pct+'%</span></div><div class="prog-t"><div class="prog-f" style="width:'+pct+'%"></div></div>'
+    +'<div class="prog-row"><span>'+(individual?'الأيام المسجّلة من 30':'التقدم الكلي')+'</span><span>'+pct+'%</span></div><div class="prog-t"><div class="prog-f" style="width:'+pct+'%"></div></div>'
     +'<div class="days-row">'+dots+'</div>'
     +'<button class="toggle-btn" onclick="toggleDetails('+gi+',this)"><span>عرض تفاصيل العبادات</span><span>▼</span></button>'
     +'<div class="details" id="details_'+gi+'">'+body+'</div>'
@@ -1403,7 +1427,7 @@ function detailsTable(g,gi){
   return html;
 }
 
-function setManagerDayPage(gi,page,event){if(event){event.preventDefault();event.stopPropagation();}managerDayPages[gi]=Math.max(0,Math.min(2,Number(page)||0));const box=document.getElementById('details_'+gi);if(box&&girlsData[gi])box.innerHTML=detailsTable(girlsData[gi],gi)+'<div style="font-size:10px;color:var(--mu);margin-top:8px;text-align:left">آخر إرسال: '+esc(girlsData[gi].lastUpdate||'—')+'</div>';}
+function setManagerDayPage(gi,page,event){if(event){event.preventDefault();event.stopPropagation();}managerDayPages[gi]=Math.max(0,Math.min(2,Number(page)||0));const box=document.getElementById('details_'+gi),g=gi<0?followGirls[-gi-1]:girlsData[gi];if(box&&g)box.innerHTML=detailsTable(g,gi)+'<div style="font-size:10px;color:var(--mu);margin-top:8px;text-align:left">آخر إرسال: '+esc(g.lastUpdate||'—')+'</div>';}
 
 function toggleAdminPanel(){document.getElementById('adminPanel').classList.toggle('open');}
 function togglePairsPanel(){
