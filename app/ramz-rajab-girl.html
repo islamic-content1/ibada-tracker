@@ -9,6 +9,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>برنامج عبادة — رجب</title>
 
+<script>window.RJ_VIEW=new URLSearchParams(location.search).get("view")==="1";if(window.RJ_VIEW)document.documentElement.classList.add("rj-view");</script>
+<style>html.rj-view body{background:transparent!important;padding:0!important;margin:0!important;min-height:0!important}html.rj-view #tbody td,html.rj-view #bonusBody td{pointer-events:none}html.rj-view #rjViewBox{padding:0 2px}html.rj-view #rjViewBox .tw{margin-bottom:10px}</style>
 <script>
 (function(){
   const q=new URLSearchParams(location.search);
@@ -1145,7 +1147,7 @@ html[data-mode="dark"] .ip-grp .gn{color:#efe4cc!important}html[data-mode="dark"
 <div id="extraSheet" class="ex-ov" onclick="if(event.target===this)closeExtra()"><div class="ex-box"><div class="ex-head"><b id="exTitle"></b><button type="button" onclick="closeExtra()">✕</button></div><div class="ex-body" id="exBody"></div></div></div>
 <div id="toast"></div>
 <script>
-var _ls=(function(){var sid=new URLSearchParams(location.search).get('sid')||'';if(!sid)return localStorage;var prefix='sid_'+sid+'_';return{getItem:function(k){return localStorage.getItem(prefix+k);},setItem:function(k,v){localStorage.setItem(prefix+k,v);},removeItem:function(k){localStorage.removeItem(prefix+k);}};})();
+var _ls=(function(){if(window.RJ_VIEW){var m={};return{getItem:function(k){return Object.prototype.hasOwnProperty.call(m,k)?m[k]:null;},setItem:function(k,v){m[k]=String(v);},removeItem:function(k){delete m[k];},clear:function(){m={};},key:function(i){return Object.keys(m)[i]||null;},get length(){return Object.keys(m).length;}};}var sid=new URLSearchParams(location.search).get('sid')||'';if(!sid)return localStorage;var prefix='sid_'+sid+'_';return{getItem:function(k){return localStorage.getItem(prefix+k);},setItem:function(k,v){localStorage.setItem(prefix+k,v);},removeItem:function(k){localStorage.removeItem(prefix+k);}};})();
 // ===== إعدادات الاتصال بالداتابيس =====
 const SB_URL='https://kltwxjplwpuefhjnemnq.supabase.co';
 const SB_KEY='sb_publishable_c2srueTIBH9emOH5nODFAQ_4zCFGSWX';
@@ -1913,6 +1915,31 @@ async function tryRestore(){
     }
   }catch(e){console.error('restore failed',e);}
 }
+// ===== وضع العرض فقط (لصفحة الآنسة): نفس جدول البنت بالضبط، بدون تعديل ولا إرسال =====
+function rjViewStart(){
+  const msg=document.getElementById('bootMsg');if(msg)msg.remove();
+  const box=document.createElement('div');box.id='rjViewBox';
+  ['dayPages'].forEach(id=>{const e=document.getElementById(id);if(e)box.appendChild(e);});
+  document.querySelectorAll('.tw').forEach(e=>box.appendChild(e));
+  [...document.body.children].forEach(c=>{if(c.tagName!=='SCRIPT'&&c.tagName!=='STYLE')c.style.display='none';});
+  document.body.appendChild(box);box.style.display='';
+  toggle=function(){};openInlineEdit=function(){};
+  const vid=new URLSearchParams(location.search).get('vid')||'';
+  const post=o=>{try{parent.postMessage(Object.assign({vid},o),location.origin);}catch(e){}};
+  const sendH=()=>post({type:'rj-view-h',h:Math.ceil(box.getBoundingClientRect().height)+4});
+  try{new ResizeObserver(sendH).observe(box);}catch(e){setInterval(sendH,800);}
+  window.addEventListener('message',e=>{
+    if(e.origin!==location.origin||!e.data||e.data.type!=='rj-view-data'||e.data.vid!==vid)return;
+    const p=e.data.payload||{};
+    state=(p.state&&typeof p.state==='object')?p.state:{};editedPts=p.editedPts||{};counterVal=Number(p.counter)||0;personalGoals=p.personalGoals||{};
+    try{migrateStateToSchema2();}catch(err){}
+    if(e.data.mode)try{applyMode(e.data.mode);}catch(err){}
+    dayPage=Math.max(0,Math.min(2,Number(e.data.page)||0));
+    document.querySelectorAll('#dayPages .day-page-btn').forEach((b,i)=>b.classList.toggle('active',i===dayPage));
+    build();sendH();
+  });
+  post({type:'rj-view-ready'});
+}
 async function boot(){
   const msg=document.getElementById('bootMsg');
   if(GROUP_CODE!=='g2-63d9c'){location.replace('girl.html'+location.search+location.hash);return;}
@@ -1921,6 +1948,7 @@ async function boot(){
     const res=await rpc('get_program',{p_code:GROUP_CODE});
     if(!res||!res.config){msg.textContent='رابط المجموعة غير صحيح';return;}
     applyConfig(res.config);
+    if(window.RJ_VIEW){rjViewStart();return;}
     try{localStorage.setItem('ibada_group_code',GROUP_CODE);}catch(e){}
   }catch(e){console.error(e);msg.textContent='تعذر تحميل البرنامج، تحققي من الإنترنت وأعيدي المحاولة';return;}
   load();loadAppearance();

@@ -783,6 +783,7 @@ function mapManagerRows(rows){
         editedPts:p.editedPts||{},
         counter:Number(p.counter||0),
         personalGoals:p.personalGoals||{},
+        raw:p,
         lastUpdate:r.updated_at?new Date(r.updated_at).toLocaleString('ar'):'',
         updatedAt:r.updated_at||null,
         rajab:p.rajab||null,
@@ -1322,7 +1323,25 @@ function girlCard(g,gi,sorted,maxG,per){
     +'</div></div>';
 }
 
+
+// ===== جدول البنت نفسه (عرض فقط) جوا كرت الآنسة =====
+const RJV={};
+function rjViewPage(gi){return currentGroup&&currentGroup.code==='g1-c2b05'?'rajab-girl.html?g=g1-c2b05':null;}
+function rjViewHtml(g,gi){
+  const page=rjViewPage(gi);if(!page)return null;
+  const vid='v'+String(gi).replace('-','m')+'_'+Math.abs([...String(g.name||'')].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7));
+  RJV[vid]={g,gi};
+  return '<iframe class="rjv-frame" id="rjv_'+vid+'" data-src="'+page+'&view=1&vid='+vid+'" title="جدول عبادات '+esc(g.name)+'" style="width:100%;height:420px;border:0;display:block;background:transparent"></iframe>';
+}
+function rjViewLoad(i){const d=document.getElementById('details_'+i);if(!d)return;d.querySelectorAll('iframe.rjv-frame').forEach(f=>{if(!f.getAttribute('src'))f.setAttribute('src',f.dataset.src);});}
+window.addEventListener('message',e=>{
+  if(e.origin!==location.origin||!e.data||!e.data.vid)return;const r=RJV[e.data.vid];const f=document.getElementById('rjv_'+e.data.vid);
+  if(e.data.type==='rj-view-ready'&&r&&f&&f.contentWindow){
+    f.contentWindow.postMessage({type:'rj-view-data',vid:e.data.vid,payload:r.g.raw||{state:r.g.state,editedPts:r.g.editedPts,counter:r.g.counter,personalGoals:r.g.personalGoals},page:managerDayPages[r.gi]||0,mode:document.documentElement.dataset.mode==='dark'?'dark':'light'},location.origin);
+  }else if(e.data.type==='rj-view-h'&&f){f.style.height=Math.max(120,Math.min(4000,Number(e.data.h)||0))+'px';}
+});
 function detailsTable(g,gi){
+  const rv=rjViewHtml(g,gi);if(rv)return rv;
   const dayMax=calcDayMax();
   const page=managerDayPages[gi]||0;
   const startDay=page*10+1;
@@ -1421,7 +1440,7 @@ function deleteSelectedGirl(){
   rpc('mgr_delete_girl',{p_key:MGR_KEY,p_name:name}).then(()=>{showToast('تم الحذف ✓');loadData();}).catch(e=>{console.error(e);showToast('تعذر الحذف');});
 }
 function toggleGirlCard(i){const b=document.getElementById('gbody_'+i);const arr=document.getElementById('garr_'+i);const open=b.style.display==='block';b.style.display=open?'none':'block';if(arr)arr.textContent=open?'▼':'▲';}
-function toggleDetails(i,btn){const d=document.getElementById('details_'+i);d.classList.toggle('open');const s=btn.querySelector('span:last-child');if(s)s.textContent=d.classList.contains('open')?'▲':'▼';}
+function toggleDetails(i,btn){const d=document.getElementById('details_'+i);d.classList.toggle('open');if(d.classList.contains('open'))rjViewLoad(i);const s=btn.querySelector('span:last-child');if(s)s.textContent=d.classList.contains('open')?'▲':'▼';}
 function togglePanel(id,btn){const d=document.getElementById(id);if(!d)return;const isOpen=d.style.display==='block';d.style.display=isOpen?'none':'block';const s=btn.querySelector('span:last-child');if(s)s.textContent=isOpen?'▼':'▲';}
 
 function exportExcel(){
