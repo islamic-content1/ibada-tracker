@@ -383,7 +383,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#384811;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2026.12.13.1";
+window.APP_VERSION = "2026.12.13.2";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1818,6 +1818,18 @@ function rajabHowHtml(cfg){
   return html;
 }
 
+// ===== المتابعة الفردية بس: «جزء قرآن» صار «قراءة ١٠ صفحات قرآن»، و«حفظ قرآن» انشال، والقرآن انشال من «حددي كميتك» =====
+function followQuranPatch(cfg){
+  const R=cfg.ROWS||[];const find=n=>R.findIndex(r=>r&&r.ibada===n);const drop=i=>{
+    cfg.GOAL_ITEMS=(cfg.GOAL_ITEMS||[]).filter(g=>g.ri!==i);
+    cfg.VARIABLE_BONUS_ROWS=(cfg.VARIABLE_BONUS_ROWS||[]).filter(x=>x!==i);
+    cfg.EDITABLE_BASIC_ROWS=(cfg.EDITABLE_BASIC_ROWS||[]).filter(x=>x!==i);
+    cfg.goalNormalizeRows=(cfg.goalNormalizeRows||[]).filter(x=>x!==i);};
+  const ju=find('جزء قرآن');if(ju>=0){R[ju].ibada='قراءة ١٠ صفحات قرآن';drop(ju);}
+  const hf=find('حفظ قرآن');if(hf>=0){R[hf].hidden=true;drop(hf);}
+  const bq=find('ثلث البقرة');if(bq>=0)drop(bq);
+  return cfg;
+}
 function rjPatchCfg(cfg){
   cfg=JSON.parse(JSON.stringify(cfg));const R=cfg.ROWS||[];const find=n=>R.findIndex(r=>r&&r.ibada===n);
   const hj=find('ركعتين حاجة');
@@ -1858,7 +1870,7 @@ function rjPatchCfg(cfg){
   // Rajab-only replacement alternatives. Keep all point values and row indices intact.
   const alternatives={"ثلث البقرة":{"badil":"صيغ الحوقلة ٣ مرات"},"جزء قرآن":{"badil":"١٠٠ بسملة مع دعائها"},"ركعتين حاجة":{"badil":"دعاء الكرب ١٠ مرات للحاجة والتوبة معاً (١٠ مرات بالمجموع، وليس لكل واحدة)","badilText":["إلهي: كيف أدعوك وأنا أنا وأنت أنت، وكيف أقطع رجائي منك وأنت أنت.","إلهي: إن لم أسألك فتعطني، فمن ذا الذي أسأل فيعطيني.","إلهي: إن لم أدعك فتستجيب لي، فمن ذا الذي أدعوه فيستجيب لي.","إلهي: إن لم أتضرع إليك فترحمني، فمن ذا الذي أتضرع إليه فيرحمني.","إلهي: وكما فرقت البحر لموسى، فنجيته من الغرق، فصل وسلم يا رب على محمد وآل محمد، ونجني مما أنا فيه من كرب بفرج منك عاجل غير آجل برحمتك يا أرحم الراحمين."]},"ركعتين توبة":{"badil":"دعاء الكرب ١٠ مرات للحاجة والتوبة معاً (١٠ مرات بالمجموع، وليس لكل واحدة)","badilText":["إلهي: كيف أدعوك وأنا أنا وأنت أنت، وكيف أقطع رجائي منك وأنت أنت.","إلهي: إن لم أسألك فتعطني، فمن ذا الذي أسأل فيعطيني.","إلهي: إن لم أدعك فتستجيب لي، فمن ذا الذي أدعوه فيستجيب لي.","إلهي: إن لم أتضرع إليك فترحمني، فمن ذا الذي أتضرع إليه فيرحمني.","إلهي: وكما فرقت البحر لموسى، فنجيته من الغرق، فصل وسلم يا رب على محمد وآل محمد، ونجني مما أنا فيه من كرب بفرج منك عاجل غير آجل برحمتك يا أرحم الراحمين."]},"ركعات ضحى":{"badil":"ورد يا لطيف"},"ركعات أوابين":{"badil":"دعاء الطائف ١٠ مرات","badilText":["اللهم إني أشكو إليك ضعف قوّتي وقلة حيلتي وهواني على الناس يا أرحم الراحمين أنت رب المستضعفين وأنت ربي إلى من تكلني إلى بعيد يتجهّمني أو إلى عدوّ ملكته أمري","إن لم يكن بك عليّ غضب فلا أبالِ ولكن عافيتك هي أوسع لي، أعوذ بنور وجهك الذي أشرقت له الظلمات، وصلح عليه أمر الدنيا والآخرة، مِن أن تُنزِل بي غضبك أو تُحِلَّ علي سخطك،","لك العتبى حتى ترضى، ولا حول ولا قوة إلا بك"]}};
   R.forEach(r=>{if(Object.prototype.hasOwnProperty.call(alternatives,r.ibada))Object.assign(r,alternatives[r.ibada]);});
-  cfg.ROWS=R;return cfg;
+  cfg.ROWS=R;return followQuranPatch(cfg);
 }
 function applyConfig(cfg){
   cfg=rjPatchCfg(cfg);

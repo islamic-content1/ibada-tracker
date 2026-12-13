@@ -991,7 +991,32 @@ function setFollowPeriod(p){
  document.querySelectorAll('#followTabs button').forEach((b,i)=>{b.classList.toggle('active',i===followPeriod);b.setAttribute('aria-pressed',String(i===followPeriod));});
  if(followLast)followRender(followLast,true);
 }
-function followRender(data,resetPage=false){
+// ===== المتابعة الفردية بس: «جزء قرآن» صار «قراءة ١٠ صفحات قرآن»، و«حفظ قرآن» انشال، والقرآن انشال من «حددي كميتك» =====
+function followQuranPatch(cfg){
+  const R=cfg.ROWS||[];const find=n=>R.findIndex(r=>r&&r.ibada===n);const drop=i=>{
+    cfg.GOAL_ITEMS=(cfg.GOAL_ITEMS||[]).filter(g=>g.ri!==i);
+    cfg.VARIABLE_BONUS_ROWS=(cfg.VARIABLE_BONUS_ROWS||[]).filter(x=>x!==i);
+    cfg.EDITABLE_BASIC_ROWS=(cfg.EDITABLE_BASIC_ROWS||[]).filter(x=>x!==i);
+    cfg.goalNormalizeRows=(cfg.goalNormalizeRows||[]).filter(x=>x!==i);};
+  const ju=find('جزء قرآن');if(ju>=0){R[ju].ibada='قراءة ١٠ صفحات قرآن';drop(ju);}
+  const hf=find('حفظ قرآن');if(hf>=0){R[hf].hidden=true;drop(hf);}
+  const bq=find('ثلث البقرة');if(bq>=0)drop(bq);
+  return cfg;
+}
+let ramzRawCfg=null;
+// كروت المتابعة الفردية بتنحسب بجدولها هي (مش جدول مجموعة آ. رمز)
+function withFollowCfg(fn){
+  if(!ramzRawCfg)return fn();
+  const keep={ROWS,GOAL_ITEMS,QIYAM_ROW,VARIABLE_BONUS_ROWS,EDITABLE_BASIC_ROWS,DHIKR_ROWS,GOAL_LABELS,GOAL_UNITS,CAT_ORDER};
+  const cfg=followQuranPatch(ramzRajabConfig(ramzRawCfg));
+  ROWS=cfg.ROWS||[];GOAL_ITEMS=cfg.GOAL_ITEMS||[];QIYAM_ROW=cfg.qiyamRow??-1;
+  VARIABLE_BONUS_ROWS=new Set(cfg.VARIABLE_BONUS_ROWS||[]);EDITABLE_BASIC_ROWS=new Set(cfg.EDITABLE_BASIC_ROWS||[]);DHIKR_ROWS=new Set(cfg.DHIKR_ROWS||[]);
+  GOAL_LABELS={};GOAL_UNITS={};GOAL_ITEMS.forEach(g=>{GOAL_LABELS[g.ri]=g.name;GOAL_UNITS[g.ri]=g.unit||(DHIKR_ROWS.has(g.ri)?'مرة يومياً':'');});
+  CAT_ORDER=[...new Set(ROWS.filter(r=>!r.hidden).map(r=>r.cat))];
+  try{return fn();}finally{({ROWS,GOAL_ITEMS,QIYAM_ROW,VARIABLE_BONUS_ROWS,EDITABLE_BASIC_ROWS,DHIKR_ROWS,GOAL_LABELS,GOAL_UNITS,CAT_ORDER}=keep);}
+}
+function followRender(data,resetPage=false){return withFollowCfg(()=>followRenderInner(data,resetPage));}
+function followRenderInner(data,resetPage=false){
  const el=document.getElementById('followBody');if(!el)return;
  const stats=Array.isArray(data.stats)?data.stats:[],rows=Array.isArray(data.rows)?data.rows:[],chs=Array.isArray(data.challenges)?data.challenges:[];
  const names=[...new Set([...stats.map(x=>x.name),...rows.map(x=>x.girl_name)])];
@@ -1063,6 +1088,7 @@ async function loadData(){
       ramzCycleActive=true;
       const rajabPairsKey='manager_pair_groups_v2_'+currentGroup.id+':ramz-rajab-1448-start:clean-start';
       if(PAIRS_KEY!==rajabPairsKey){PAIRS_KEY=rajabPairsKey;pairGroupsByPeriod=loadPairGroups();}
+      ramzRawCfg=res.config||{};
       applyConfig({...res,config:ramzRajabConfig(res.config||{})});
       girlsData=mapManagerRows(rows.filter(r=>r.payload?.rajab?.cycle==='ramz-rajab-1448-start'));
       renderRamzRajab();
