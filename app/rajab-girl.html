@@ -383,7 +383,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#384811;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2026.12.12.4";
+window.APP_VERSION = "2026.12.13.1";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1468,7 +1468,7 @@ function build(){
     }
     const pdfHtml=r.pdfLink?'<button class="pdf-btn" onclick="openPdf(\''+r.pdfLink+'\',\''+r.pdfTitle+'\')">📄 افتحي الملف</button>':'';
     const extra=noteHtml+badilHtml+(r.negative?'':pdfHtml);
-    const nameHtml=r.negative?'<span style="color:var(--miss-text)">'+r.ibada+'</span>':'<span>'+(r.tasbih?'تسبيح: <b class="rj-yas">'+TASBIH_FORMS[Math.max(0,Math.min(2,dayPage))]+'</b>':(r.ibadaHtml||r.ibada))+'</span>';
+    const nameHtml=r.negative?'<span style="color:var(--miss-text)">'+r.ibada+'</span>':'<span>'+(r.tasbih?'<b class="rj-yas">'+TASBIH_FORMS[Math.max(0,Math.min(2,dayPage))]+'</b>':(r.ibadaHtml||r.ibada))+'</span>';
     if(!extra){ti.innerHTML='<div class="ic-name">'+nameHtml+'</div>';return ti;}
     // الرمز حسب نوع الإضافة: 🔄 بديل، 📄 ملف، 💬 ملاحظة
     // شارة صغيرة: أيقونة + كلمة
