@@ -13,7 +13,7 @@
 (function(){
   var q=new URLSearchParams(location.search),group=q.get('g');
   try{if(!group)group=localStorage.getItem('ibada_group_code')||'';}catch(e){}
-  const target=group==='g1-c2b05'?'rajab-girl.html':group==='g2-63d9c'?'ramz-rajab-girl.html':null;
+  const target=group==='g1-c2b05'?'rajab-girl.html':group==='g2-63d9c'?'ramz-rajab-girl.html':group==='g-rf-89a6e2d71b'?'follow-rajab-girl.html':null;
   if(!target)return;
   q.set('g',group);
   location.replace(target+'?'+q.toString()+location.hash);
