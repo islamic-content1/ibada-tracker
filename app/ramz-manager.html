@@ -485,6 +485,8 @@ html[data-mode="dark"] .rjm-pc{color:#e9dcc0;background:rgba(20,30,64,.85)}html[
 .rjc-row .cnt{display:flex;align-items:center;gap:5px;font-weight:700;color:#a8762a;font-variant-numeric:tabular-nums}.rjc-row .cnt .med{width:16px}
 
 #ramzRefreshApp[hidden],#ramzHero[hidden],#ramzRajab[hidden],#ramzRajab [hidden],#followMenu[hidden]{display:none!important}
+
+.fol-tag{display:inline-block;margin-inline-start:4px;padding:1px 8px;border-radius:999px;background:var(--gL,#eff2e9);color:var(--gD,#5c712d);font-size:11px;font-weight:700;vertical-align:middle}
 #followDialog{position:fixed;inset:0;margin:0;width:100%;max-width:100%;height:100%;height:100dvh;max-height:100%;padding:0;border:0;border-radius:0;background:var(--bg);color:var(--tx);overflow:auto;overscroll-behavior:contain;font-family:inherit}
 #followDialog .follow-page{max-width:900px;margin:0 auto;padding:12px .75rem 4rem}
 #followDialog .follow-period-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;margin:12px 0;background:var(--bd2);border:1px solid var(--bd);border-radius:12px}
@@ -967,6 +969,7 @@ async function rjStatsLoad(){
    const rows=await rpc('ramz_live_stats',{p_key:MGR_KEY});
    if(!Array.isArray(rows))throw Error('invalid stats');
    ramzStats=rows.map(g=>({name:String(g.name),ist:Math.max(0,Number(g.ist)||0),seeds:Math.max(0,Math.min(30,Number(g.seeds)||0))}));
+   followStats.forEach(f=>{if(f&&f.name&&!ramzStats.some(x=>x.name===f.name))ramzStats.push({name:String(f.name),ist:Math.max(0,Number(f.ist)||0),seeds:Math.max(0,Math.min(30,Number(f.seeds)||0))});});
    rjIstRender();rjSdRender();
  }catch(e){console.warn('stats sync failed');}
  finally{statsLoading=false;}
@@ -974,7 +977,7 @@ async function rjStatsLoad(){
 setInterval(()=>{if(!document.hidden&&currentGroup?.code==='g2-63d9c')rjStatsLoad();},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentGroup?.code==='g2-63d9c')rjStatsLoad();});
 
-let followLoading=false,followLast=null,followPeriod=0,followGirls=[];
+let followLoading=false,followLast=null,followPeriod=0,followGirls=[],followStats=[];
 function openFollow(){
  if(currentGroup?.code!=='g2-63d9c')return;
  const d=document.getElementById('followDialog');
@@ -1033,7 +1036,7 @@ function renderRamzRajab(){
   ramzStats=girlsData.map(g=>({name:g.name,ist:Math.max(0,Number(g.rajab?.istighfar)||0),seeds:Math.min(30,new Set(Array.isArray(g.rajab?.seeds)?g.rajab.seeds:[]).size)}));
   rjIstRender();rjSdRender();rjStatsLoad();
   rjChRender();rjChLoad();
-  document.getElementById('followMenu').hidden=false;
+  document.getElementById('followMenu').hidden=true; // البنات الفرديات صرن بالقائمة العادية
 }
 async function loadData(){
   const btn=document.getElementById('refreshBtn');
@@ -1064,6 +1067,12 @@ async function loadData(){
       if(PAIRS_KEY!==rajabPairsKey){PAIRS_KEY=rajabPairsKey;pairGroupsByPeriod=loadPairGroups();}
       applyConfig({...res,config:ramzRajabConfig(res.config||{})});
       girlsData=mapManagerRows(rows.filter(r=>r.payload?.rajab?.cycle==='ramz-rajab-1448-start'));
+      // المتابعة الفردية: البنت بتطلع بالقائمة زي باقي البنات، مع علامة صغيرة
+      try{const fr=await rpc('follow_teacher_results',{p_key:MGR_KEY});
+        if(fr&&Array.isArray(fr.rows)){followStats=Array.isArray(fr.stats)?fr.stats:[];
+          const have=new Set(girlsData.map(g=>g.name));
+          mapManagerRows(fr.rows.filter(r=>r&&r.girl_name&&!have.has(r.girl_name))).forEach(g=>{g.isFollow=true;girlsData.push(g);});}
+      }catch(e){console.warn('follow load failed');}
       renderRamzRajab();
     }else girlsData=mapManagerRows(rows);
     document.getElementById('lastUp').textContent='آخر تحديث للصفحة: '+new Date().toLocaleTimeString('ar');
@@ -1380,7 +1389,7 @@ function girlCard(g,gi,sorted,maxG,per,individual=false){
   const hpl=hp!=null?'<span style="background:#e8f6ee;border:1px solid var(--bd);border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700;color:'+hpc+'">'+(individual?'':'📊 ')+hp+'%</span>':'';
   return '<div class="girl-card" id="gcard_'+gi+'" data-name="'+esc(g.name)+'">'
     +'<div class="gc-hdr" onclick="toggleGirlCard('+gi+')">'
-    +'<div class="gc-name">'+medal+' '+esc(g.name)+lastSeen(g)+'</div>'
+    +'<div class="gc-name">'+medal+' '+esc(g.name)+(g.isFollow?' <span class="fol-tag">متابعة فردية</span>':'')+lastSeen(g)+'</div>'
     +'<div style="display:flex;align-items:center;gap:6px">'+hpl+'<div class="gc-pts">'+hpts+' نقطة</div><span id="garr_'+gi+'" style="color:#a8e6c0;font-size:12px">▼</span></div>'
     +'</div>'
     +'<div class="gc-body" id="gbody_'+gi+'" style="display:none">'
@@ -1437,7 +1446,7 @@ function togglePairsPanel(){
 }
 function buildPairGroups(){
   const grid=document.getElementById('pairsGrid');if(!grid)return;
-  const groups=currentPairGroups(),names=girlsData.map(g=>String(g.name||'').trim()).filter(Boolean).sort((a,b)=>a.localeCompare(b,'ar'));
+  const groups=currentPairGroups(),names=girlsData.filter(g=>!g.isFollow).map(g=>String(g.name||'').trim()).filter(Boolean).sort((a,b)=>a.localeCompare(b,'ar'));
   grid.innerHTML='';
   if(!groups.length){grid.innerHTML='<div class="pairs-empty" style="grid-column:1/-1;text-align:center;padding:14px">لا توجد مجموعات لهذه الفترة — اضغطي «إضافة مجموعة» للبدء.</div>';return;}
   const start=selectedPairPeriod*10+1,end=start+9;
