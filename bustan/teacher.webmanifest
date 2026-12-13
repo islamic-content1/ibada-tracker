@@ -1,0 +1,20 @@
+{
+  "id": "/ibada-tracker/bustan/teacher.html",
+  "name": "بستان العبادات - الآنسة",
+  "short_name": "بستان العبادات",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./teacher.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff3dc",
+  "theme_color": "#f8efdf",
+  "icons": [
+    {
+      "src": "garden-cartoon-v4.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
