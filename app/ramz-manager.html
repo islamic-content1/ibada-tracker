@@ -1402,8 +1402,10 @@ function detailsTable(g,gi){
   days.forEach(d=>html+='<th class="dayH">'+d+'</th>');
   html+='</tr></thead><tbody>';
   let lastCat='',catRows={};ROWS.forEach(r=>{if(!r.hidden)catRows[r.cat]=(catRows[r.cat]||0)+1;});
-  ROWS.forEach((r,ri)=>{
-    if(r.hidden)return;
+  // صفوف كل فئة لازم تكون ورا بعض، وإلا بيخرب دمج خانة الفئة (في صفوف بونص منضافة بآخر القائمة)
+  const catOrder=[];ROWS.forEach(r=>{if(!r.hidden&&!catOrder.includes(r.cat))catOrder.push(r.cat);});
+  const ordered=ROWS.map((r,ri)=>({r,ri})).filter(x=>!x.r.hidden).sort((a,b)=>catOrder.indexOf(a.r.cat)-catOrder.indexOf(b.r.cat)||a.ri-b.ri);
+  ordered.forEach(({r,ri})=>{
     html+='<tr>';
     if(r.cat!==lastCat){html+='<td class="cat" rowspan="'+catRows[r.cat]+'"><span class="cat-v">'+esc(r.cat)+'</span></td>';lastCat=r.cat;}
     const meta=[r.note,r.bonus?'بونص':''].filter(Boolean).join(' | ');
