@@ -581,6 +581,10 @@ html.ramz-rajab .auth-box button{background:#536c19}html.ramz-rajab .auth-msg.ok
   <div class="rjm-card" id="rjSd" hidden></div>
 </div>
 <script>let rjmOpen=0;function rjmTab(n){rjmOpen=rjmOpen===n?0:n;[1,2,3].forEach(k=>{document.getElementById(['','rjIst','rjCh','rjSd'][k]).hidden=rjmOpen!==k;const b=document.getElementById('rjmT'+k);b.classList.toggle('on',rjmOpen===k);b.setAttribute('aria-expanded',rjmOpen===k);});}</script>
+<section id="followSection" class="rjm-wrap" hidden>
+  <details class="rjm-card" id="followDetails"><summary style="cursor:pointer;font-weight:700;color:var(--tx)">🌿 متابعة فردية <small style="color:var(--mu);font-weight:400">خارج الفرقة</small></summary>
+  <div id="followBody" style="margin-top:12px" aria-live="polite">جاري تحميل المتابعة…</div></details>
+</section>
 <div class="manager-main-tabs" id="managerMainTabs">
   <button class="manager-main-tab active" onclick="setManagerMainTab(0)">1–10</button>
   <button class="manager-main-tab" onclick="setManagerMainTab(1)">11–20</button>
@@ -948,6 +952,29 @@ async function rjStatsLoad(){
 setInterval(()=>{if(!document.hidden&&currentGroup?.code==='g2-63d9c')rjStatsLoad();},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentGroup?.code==='g2-63d9c')rjStatsLoad();});
 
+let followLoading=false,followLast=null;
+function followRender(data){
+ const el=document.getElementById('followBody');if(!el)return;
+ const stats=Array.isArray(data.stats)?data.stats:[],rows=Array.isArray(data.rows)?data.rows:[],chs=Array.isArray(data.challenges)?data.challenges:[];
+ const names=[...new Set([...stats.map(x=>x.name),...rows.map(x=>x.girl_name)])];
+ if(!names.length){el.innerHTML='<p class="rjc-empty">لم تصل نتائج المتابعة الفردية بعد.</p>';return;}
+ el.innerHTML=names.map(name=>{
+  const row=rows.find(r=>r.girl_name===name),st=stats.find(r=>r.name===name)||{},p=row?.payload||{},cells=p.state||{},medals=chs.filter(c=>c.ans?.[name]==='done').reduce((v,c)=>v+(Number(c.n)||0),0);
+  const days=Array.from({length:30},(_,i)=>i+1).filter(d=>Object.entries(cells).some(([k,v])=>k.endsWith('-'+d)&&[1,2].includes(Number(v))));
+  return '<div class="rjc-it rjc-past" style="cursor:default;display:block"><b>'+esc(name)+'</b><div class="rjm-sum" style="margin:8px 0"><div class="rjm-nums"><span>النقاط: <b>'+fmtN(row?.grand||0)+'</b></span><span>البذور: <b>'+fmtN(st.seeds||0)+'</b></span><span>الاستغفار: <b>'+fmtN(st.ist||0)+'</b></span><span>الأوسمة: <b>'+fmtN(medals)+'</b></span></div></div>'
+  +(row?.updated_at?'<small style="color:var(--mu)">آخر إرسال: '+esc(new Date(row.updated_at).toLocaleString('ar'))+'</small>':'')
+  +'<div style="margin-top:8px">'+(days.length?days.map(d=>'<details style="border-top:1px solid var(--bd);padding:7px 0"><summary style="cursor:pointer">اليوم '+d+' · '+fmtN(row?.day_totals?.[d-1]||0)+' نقطة</summary><div style="font-size:13px;line-height:1.9;padding:6px 8px">'+ROWS.map((r,i)=>({r,v:Number(cells[i+'-'+d]||0)})).filter(x=>!x.r.hidden&&[1,2].includes(x.v)).map(x=>'<div>'+ (x.v===1?'✓ ':'✗ ')+esc(x.r.ibada)+'</div>').join('')+'</div></details>').join(''):'<p class="rjc-empty">لم ترسل جدول العبادات بعد.</p>')+'</div></div>';
+ }).join('');
+}
+async function followLoad(){
+ if(followLoading||currentGroup?.code!=='g2-63d9c')return;
+ followLoading=true;
+ try{const res=await rpc('follow_teacher_results',{p_key:MGR_KEY});if(!res||!Array.isArray(res.rows)||!Array.isArray(res.stats))throw Error('invalid followup');followLast=res;followRender(res);}
+ catch(e){if(!followLast)document.getElementById('followBody').textContent='تعذّر تحميل المتابعة الفردية. أعيدي التحديث.';}
+ finally{followLoading=false;}
+}
+setInterval(()=>{if(!document.hidden&&document.getElementById('followDetails')?.open)followLoad();},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)followLoad();});
 function refreshRamzApp(){const u=new URL(location.href);u.searchParams.set('v',Date.now().toString());location.replace(u.href);}
 function renderRamzRajab(){
   document.documentElement.classList.add('ramz-rajab');updateManagerThemeColor();
@@ -964,6 +991,7 @@ function renderRamzRajab(){
   ramzStats=girlsData.map(g=>({name:g.name,ist:Math.max(0,Number(g.rajab?.istighfar)||0),seeds:Math.min(30,new Set(Array.isArray(g.rajab?.seeds)?g.rajab.seeds:[]).size)}));
   rjIstRender();rjSdRender();rjStatsLoad();
   rjChRender();rjChLoad();
+  document.getElementById('followSection').hidden=false;followLoad();
 }
 async function loadData(){
   const btn=document.getElementById('refreshBtn');
