@@ -1,0 +1,20 @@
+{
+  "id": "/ibada-tracker/bustan/",
+  "name": "بستان العبادات",
+  "short_name": "بستان العبادات",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff3dc",
+  "theme_color": "#f8efdf",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
