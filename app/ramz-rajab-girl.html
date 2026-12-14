@@ -383,7 +383,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#384811;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2026.12.14.1";
+window.APP_VERSION = "2026.12.14.2";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -948,7 +948,7 @@ html[data-mode="dark"] .ip-grp .gt a{background:rgba(20,30,64,.85);color:#f0a99f
 .ip-grp .gt{font-size:3.9cqw!important;margin-top:1.2cqw!important}.ip-grp .gt .gdi{font-size:3cqw;opacity:.8}.ip-grp .gt b{font-size:4.6cqw}
 .ip-grp .gd{font-size:3.9cqw!important;margin-top:1.2cqw!important;text-align:center}.ip-grp .gd b{font-size:4.8cqw}
 html[data-mode="dark"] .ip-grp .gn{color:#efe4cc!important}html[data-mode="dark"] .ip-grp #istGoalLine span,html[data-mode="dark"] .ip-grp .gd b{color:#c2d88f}html[data-mode="dark"] .ip-grp .gd{color:#e6dac2}
-td[id^="dbonus"]{white-space:nowrap;padding-left:0!important;padding-right:0!important}td[id^="dbonus"].bn-big{font-size:9.5px!important;line-height:1.05;letter-spacing:-.3px;white-space:normal}td[id^="dbonus"].bn-big i{display:block;font-style:normal;font-size:9px}
+td[id^="dbonus"]{padding-left:0!important;padding-right:0!important;font-size:10px!important;line-height:1.05;letter-spacing:-.3px}td[id^="dbonus"] i{display:block;font-style:normal;font-size:9px}
 </style>
 </head>
 <body>
@@ -1592,7 +1592,7 @@ function recalc(){
   for(let d=1;d<=DAYS;d++){
     const base=getDayBase(d),bonus=getDayBonus(d);
     const elBase=document.getElementById('dt'+d);if(elBase)elBase.textContent=base||'';
-    const elBonus=document.getElementById('dbonus'+d);if(elBonus){elBonus.classList.toggle('bn-big',bonus>=100);elBonus.innerHTML=bonus>0?(bonus>=100?'<i>+</i>'+bonus:'+'+bonus):'';}
+    const elBonus=document.getElementById('dbonus'+d);if(elBonus){elBonus.innerHTML=bonus>0?'<i>+</i>'+bonus:'';}
   }
   const startDay=dayPage*10+1,endDay=startDay+9;
   const ps=periodStats(startDay,endDay);
