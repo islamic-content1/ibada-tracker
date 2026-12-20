@@ -998,6 +998,10 @@ async function loadData(){
       tamaraCycleActive=true;
       const rajabPairsKey='manager_pair_groups_v2_'+currentGroup.id+':tamara-rajab-1448-start:clean-start';
       if(PAIRS_KEY!==rajabPairsKey){PAIRS_KEY=rajabPairsKey;pairGroupsByPeriod=loadPairGroups();}
+      // مجموعات الأيام ١١–٢٠ اللي حددتها منار: بتنضاف بس إذا الفترة فاضية عند الآنسة
+      try{const p1=pairGroupsByPeriod.p1||[];if(!p1.some(g=>g.some(n=>String(n||'').trim()))&&!localStorage.getItem(PAIRS_KEY+':seed-p1')){
+        pairGroupsByPeriod.p1=[['علا','زين سقف الحيط',''],['\u200fزينة 🦋','',''],['تالا','',''],['هيا','عهد',''],['منار','شروق','زين ص']];
+        persistPairGroups();localStorage.setItem(PAIRS_KEY+':seed-p1','1');}}catch(e){}
       applyConfig({...res,config:tamaraRajabConfig(res.config||{})});
       girlsData=mapManagerRows(rows.filter(r=>r.payload?.rajab?.cycle==='tamara-rajab-1448-start'));
       renderTamaraRajab();
