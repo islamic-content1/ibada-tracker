@@ -383,7 +383,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#384811;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2026.12.14.2";
+window.APP_VERSION = "2026.12.20.1";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -2204,7 +2204,7 @@ function chEsc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'
 function chColor(c){return MED_COLORS[c.id%MED_COLORS.length];}
 function chRender(){
   const a=chAll(),today=chToday(),open=a.filter(c=>c.day===today&&!c.st);
-  document.getElementById('chBox').innerHTML=open.map(c=>'<div class="ch-card" id="ch'+c.id+'"><div class="ch-m">'+medSVG(chColor(c))+'</div><div class="ch-b"><small>تحدّي من الآنسة · لآخر اليوم · '+medN(c.n)+'</small><b>'+chEsc(c.t)+'</b><div class="ch-btns"><button type="button" class="y" onclick="chAns('+c.id+',1)">عملته ✓</button><button type="button" class="n" onclick="chAns('+c.id+',0)">ما عملته</button></div></div></div>').join('');
+  document.getElementById('chBox').innerHTML=open.map(c=>'<div class="ch-card" id="ch'+c.id+'"><div class="ch-m">'+medSVG(chColor(c))+'</div><div class="ch-b"><small>تحدّي من الآنسة · '+(c.until&&c.until>today?'مفتوح لآخر بكرة':'لآخر اليوم')+' · '+medN(c.n)+'</small><b>'+chEsc(c.t)+'</b><div class="ch-btns"><button type="button" class="y" onclick="chAns('+c.id+',1)">عملته ✓</button><button type="button" class="n" onclick="chAns('+c.id+',0)">ما عملته</button></div></div></div>').join('');
   const got=a.filter(c=>c.st==='done').reduce((x,c)=>x+c.n,0);document.getElementById('bdPill').textContent=got;
 }
 // التحدّي من الآنسة بدّه اسم البنت قبل ما ينحفظ الجواب
