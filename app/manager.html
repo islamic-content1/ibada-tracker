@@ -1000,8 +1000,12 @@ async function loadData(){
       if(PAIRS_KEY!==rajabPairsKey){PAIRS_KEY=rajabPairsKey;pairGroupsByPeriod=loadPairGroups();}
       // مجموعات الأيام ١١–٢٠ اللي حددتها منار: بتنضاف بس إذا الفترة فاضية عند الآنسة
       try{const p1=pairGroupsByPeriod.p1||[];if(!p1.some(g=>g.some(n=>String(n||'').trim()))&&!localStorage.getItem(PAIRS_KEY+':seed-p1')){
-        pairGroupsByPeriod.p1=[['علا','زين سقف الحيط',''],['\u200fزينة 🦋','',''],['تالا','',''],['هيا','عهد',''],['منار','شروق','زين ص']];
-        persistPairGroups();localStorage.setItem(PAIRS_KEY+':seed-p1','1');}}catch(e){}
+        pairGroupsByPeriod.p1=[['علا','زين سقف الحيط',''],['\u200fزينة 🦋','هيام',''],['تالا','',''],['هيا','عهد',''],['منار','شروق','زين ص']];
+        persistPairGroups();localStorage.setItem(PAIRS_KEY+':seed-p1','1');localStorage.setItem(PAIRS_KEY+':seed-p1-hiyam','1');}}catch(e){}
+      // هيام انضافت بعدين: بتنحط مع زينة إذا مكانها فاضي وما هي بمجموعة تانية
+      try{if(!localStorage.getItem(PAIRS_KEY+':seed-p1-hiyam')){const p1=pairGroupsByPeriod.p1||[];
+        if(!p1.some(g=>g.includes('هيام'))){const g=p1.find(g=>g[0]==='\u200fزينة 🦋'&&!g[1]);if(g){g[1]='هيام';persistPairGroups();}}
+        localStorage.setItem(PAIRS_KEY+':seed-p1-hiyam','1');}}catch(e){}
       applyConfig({...res,config:tamaraRajabConfig(res.config||{})});
       girlsData=mapManagerRows(rows.filter(r=>r.payload?.rajab?.cycle==='tamara-rajab-1448-start'));
       renderTamaraRajab();
