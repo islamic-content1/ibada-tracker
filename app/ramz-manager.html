@@ -526,6 +526,7 @@ html.ramz-rajab[data-mode="dark"] .btn-r,html.ramz-rajab[data-mode="dark"] .pair
 html.ramz-rajab .auth-box button{background:#536c19}html.ramz-rajab .auth-msg.ok{color:#536c19}
 .rjc-past{cursor:pointer}.rjc-past-cnt{margin-top:4px;font-size:12px;color:var(--mu)}.rjc-past-cnt b{color:var(--tx)}.rjc-past-cnt span{font-size:10px;margin-inline-start:4px}
 .rjc-hint{margin:8px 2px 0;font-size:13px;font-weight:700;color:var(--gD,#5c712d)}.rjc-span{display:inline-block;margin-inline-start:6px;padding:1px 8px;border-radius:999px;background:#fff3d6;color:#8a5a12;font-size:11px;font-weight:800;vertical-align:middle}
+.rja-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:12px 12px 4px}.rja-tabs button{flex:1;min-width:60px;padding:7px 6px;border-radius:999px;border:1px solid var(--bd,#e3dccb);background:var(--sf,#fff);font:inherit;font-size:12.5px;font-weight:700;color:var(--mu)}.rja-tabs button.on{background:var(--gD,#5c712d);border-color:var(--gD,#5c712d);color:#fff}.rja-note{margin:4px 14px 8px;font-size:11.5px;color:var(--mu)}.rja-pct{direction:ltr;font-size:20px;font-weight:800;color:var(--gD,#5c712d);white-space:nowrap}.rja-pct small{font-size:11px;font-weight:700;color:var(--mu)}.rja-none{margin:8px 14px 12px;font-size:12px;color:var(--mu)}#rjAvg .rank-item{margin:0 10px 6px}
 </style>
 </head>
 <body>
@@ -596,12 +597,13 @@ html.ramz-rajab .auth-box button{background:#536c19}html.ramz-rajab .auth-msg.ok
   <button class="admin-btn pairs-save" onclick="savePairGroups()">حفظ المجموعات</button>
 </div>
 <div class="rjm-wrap" id="ramzRajab" hidden>
-  <div class="rjm-tabs"><button type="button" id="rjmT1" onclick="rjmTab(1)" aria-expanded="false">الاستغفار</button><button type="button" id="rjmT2" onclick="rjmTab(2)" aria-expanded="false">التحدّيات والأوسمة</button><button type="button" id="rjmT3" onclick="rjmTab(3)" aria-expanded="false">البذور</button></div>
+  <div class="rjm-tabs"><button type="button" id="rjmT1" onclick="rjmTab(1)" aria-expanded="false">الاستغفار</button><button type="button" id="rjmT2" onclick="rjmTab(2)" aria-expanded="false">التحدّيات والأوسمة</button><button type="button" id="rjmT3" onclick="rjmTab(3)" aria-expanded="false">البذور</button><button type="button" id="rjmT4" onclick="rjmTab(4)" aria-expanded="false">المعدل من 100</button></div>
   <div class="rjm-card" id="rjIst" hidden></div>
   <div class="rjm-card" id="rjCh" hidden></div>
   <div class="rjm-card" id="rjSd" hidden></div>
+  <div class="rjm-card" id="rjAvg" hidden></div>
 </div>
-<script>let rjmOpen=0;function rjmTab(n){rjmOpen=rjmOpen===n?0:n;[1,2,3].forEach(k=>{document.getElementById(['','rjIst','rjCh','rjSd'][k]).hidden=rjmOpen!==k;const b=document.getElementById('rjmT'+k);b.classList.toggle('on',rjmOpen===k);b.setAttribute('aria-expanded',rjmOpen===k);});}</script>
+<script>let rjmOpen=0;function rjmTab(n){rjmOpen=rjmOpen===n?0:n;[1,2,3,4].forEach(k=>{document.getElementById(['','rjIst','rjCh','rjSd','rjAvg'][k]).hidden=rjmOpen!==k;const b=document.getElementById('rjmT'+k);b.classList.toggle('on',rjmOpen===k);b.setAttribute('aria-expanded',rjmOpen===k);});}</script>
 <div class="manager-main-tabs" id="managerMainTabs">
   <button class="manager-main-tab active" onclick="setManagerMainTab(0)">1–10</button>
   <button class="manager-main-tab" onclick="setManagerMainTab(1)">11–20</button>
@@ -767,6 +769,29 @@ function calcGirlDayPct(g){
   return Math.min(100,Math.round((baseSum/count)/dayMax*100));
 }
 
+// ===== الترتيب حسب المعدل من 100 (النقاط الأساسية بس، بدون البونص) =====
+let avgPer=-1;
+function calcGirlPctRange(g,s,e){
+  const dayMax=calcDayMax();if(!dayMax)return null;let count=0,sum=0;
+  for(let d=s;d<=e;d++){
+    if(!ROWS.some((r,ri)=>!r.hidden&&((g.state||{})[sk(ri,d)]||0)!==0))continue;
+    count++;sum+=calcGirlDayBase(g,d);
+  }
+  return count?{pct:Math.min(100,Math.round((sum/count)/dayMax*100)),days:count}:null;
+}
+function rjAvgRender(){
+  const el=document.getElementById('rjAvg');if(!el)return;
+  const s=avgPer<0?1:avgPer*10+1,e=avgPer<0?DAYS:Math.min(DAYS,avgPer*10+10);
+  const list=girlsData.map(g=>({g,r:calcGirlPctRange(g,s,e)})).filter(x=>x.r).sort((a,b)=>b.r.pct-a.r.pct||b.r.days-a.r.days);
+  const none=girlsData.filter(g=>!calcGirlPctRange(g,s,e)).map(g=>g.name);
+  const tabs=[[-1,'كل الأيام'],[0,'1–10'],[1,'11–20'],[2,'21–30']].map(([k,t])=>'<button type="button" class="'+(avgPer===k?'on':'')+'" onclick="avgPer='+k+';rjAvgRender()">'+t+'</button>').join('');
+  let rank=0,prev=null;
+  el.innerHTML='<div class="rja-tabs">'+tabs+'</div><p class="rja-note">المعدل من 100 لكل يوم سجّلته البنت (النقاط الأساسية بدون البونص)</p>'
+   +(list.length?list.map((x,i)=>{if(x.r.pct!==prev){rank=i+1;prev=x.r.pct;}
+     return '<div class="rank-item '+rankItemClass(rank)+'"><div class="rnum '+rankNumClass(rank)+'">'+rankMedal(rank)+'</div><div class="rinfo"><div class="rname">'+esc(x.g.name)+'</div><div class="rmeta">سجّلت '+x.r.days+' '+(x.r.days===1?'يوم':x.r.days===2?'يومين':x.r.days<=10?'أيام':'يوم')+'</div></div><div class="rja-pct">'+x.r.pct+'<small>/100</small></div></div>';}).join('')
+     :'<p class="rjc-empty">ما في أيام مسجّلة بهالفترة.</p>')
+   +(none.length&&list.length?'<p class="rja-none">ما سجّلن بهالفترة: '+none.map(esc).join('، ')+'</p>':'');
+}
 function calcGirlDayBase(g,d){
   let t=0;ROWS.forEach((r,ri)=>{if(!r.hidden&&((g.state||{})[sk(ri,d)]||0)===1)t+=getBasePts(g,ri,d);});return t;
 }
@@ -1062,7 +1087,7 @@ function renderRamzRajab(){
   document.getElementById('mhCd').textContent=n===0?'رمضان مبارك':n===1?'باقي يوم واحد على رمضان':n===2?'باقي يومين على رمضان':'باقي '+n+' '+(n<=10?'أيام':'يوماً')+' على رمضان';
   // Only current-cycle activity is shown here; the old roster is confined to the archive.
   ramzStats=girlsData.map(g=>({name:g.name,ist:Math.max(0,Number(g.rajab?.istighfar)||0),seeds:Math.min(30,new Set(Array.isArray(g.rajab?.seeds)?g.rajab.seeds:[]).size)}));
-  rjIstRender();rjSdRender();rjStatsLoad();
+  rjIstRender();rjSdRender();rjAvgRender();rjStatsLoad();
   rjChRender();rjChLoad();
   document.getElementById('followMenu').hidden=false;
 }
