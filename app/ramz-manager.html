@@ -787,26 +787,33 @@ function calcGirlDayPct(g){
 
 // ===== الترتيب حسب المعدل من 100 (النقاط الأساسية بس، بدون البونص) =====
 let avgPer=-1;
+// المعدل عند الآنسة: النقاط الأساسية ÷ كل أيام الفترة اللي مرّت (اليوم الفاضي = صفر)
+const RJ_DAY1=new Date(2026,11,10),RJ_FULL_DAY1=true; // آ. رمز: اليوم الأول ما انعبّى عند البنات، فبينحسب كامل للكل
+function rjDayNow(){const t=new Date();t.setHours(0,0,0,0);return Math.round((t-RJ_DAY1)/864e5)+1;}
 function calcGirlPctRange(g,s,e){
-  const dayMax=calcDayMax();if(!dayMax)return null;let count=0,sum=0;
-  for(let d=s;d<=e;d++){
-    if(!ROWS.some((r,ri)=>!r.hidden&&((g.state||{})[sk(ri,d)]||0)!==0))continue;
-    count++;sum+=calcGirlDayBase(g,d);
+  const dayMax=calcDayMax();if(!dayMax)return null;
+  const last=Math.min(e,DAYS,rjDayNow());const div=last-s+1;if(div<=0)return null;
+  let sum=0,days=0;
+  for(let d=s;d<=last;d++){
+    const has=ROWS.some((r,ri)=>!r.hidden&&((g.state||{})[sk(ri,d)]||0)!==0);
+    if(has)days++;
+    if(d===1&&RJ_FULL_DAY1){sum+=dayMax;continue;}
+    if(has)sum+=Math.min(dayMax,calcGirlDayBase(g,d));
   }
-  return count?{pct:Math.min(100,Math.round((sum/count)/dayMax*100)),days:count}:null;
+  return {pct:Math.min(100,Math.round(sum/div/dayMax*100)),days,div};
 }
 function rjAvgRender(){
   const el=document.getElementById('rjAvg');if(!el)return;
   const s=avgPer<0?1:avgPer*10+1,e=avgPer<0?DAYS:Math.min(DAYS,avgPer*10+10);
   const list=girlsData.map(g=>({g,r:calcGirlPctRange(g,s,e)})).filter(x=>x.r).sort((a,b)=>b.r.pct-a.r.pct||b.r.days-a.r.days);
-  const none=girlsData.filter(g=>!calcGirlPctRange(g,s,e)).map(g=>g.name);
+  const none=[];
   const tabs=[[-1,'كل الأيام'],[0,'1–10'],[1,'11–20'],[2,'21–30']].map(([k,t])=>'<button type="button" class="'+(avgPer===k?'on':'')+'" onclick="avgPer='+k+';rjAvgRender()">'+t+'</button>').join('');
   // كل نفس المعدل بنفس المرتبة واللون؛ أول ٤ مراتب ملوّنة
   let tier=0,prev=null;
-  el.innerHTML='<div class="rja-tabs">'+tabs+'</div><p class="rja-note">المعدل من 100 لكل يوم سجّلته البنت (النقاط الأساسية بدون البونص)</p>'
+  el.innerHTML='<div class="rja-tabs">'+tabs+'</div><p class="rja-note">المعدل على كل أيام الفترة، واليوم اللي ما انعبّى بينحسب صفر (النقاط الأساسية بدون البونص)، واليوم الأول محسوب كامل للكل</p>'
    +(list.length?list.map((x,i)=>{if(x.r.pct!==prev){tier++;prev=x.r.pct;}
      return '<div class="rank-item rja-it'+(tier<=4?' rja-t'+tier:'')+'"><div class="rnum rja-n'+(tier<=4?tier:'')+'">'+(tier===1?'🥇':tier===2?'🥈':tier===3?'🥉':tier)+'</div><div class="rinfo"><div class="rname">'+esc(x.g.name)+'</div><div class="rmeta">سجّلت '+x.r.days+' '+(x.r.days===1?'يوم':x.r.days===2?'يومين':x.r.days<=10?'أيام':'يوم')+'</div></div><div class="rja-pct">'+x.r.pct+'<small>/100</small></div></div>';}).join('')
-     :'<p class="rjc-empty">ما في أيام مسجّلة بهالفترة.</p>')
+     :'<p class="rjc-empty">هالفترة لسا ما بلّشت.</p>')
    +(none.length&&list.length?'<p class="rja-none">ما سجّلن بهالفترة: '+none.map(esc).join('، ')+'</p>':'');
 }
 function calcGirlDayBase(g,d){
@@ -1557,7 +1564,7 @@ function buildPairGroups(){
   }
   const ranked=groups.map((group,gi)=>{
     const selected=group.filter(Boolean);let points=0,pctSum=0,pctCount=0;
-    selected.forEach(name=>{const girl=girlsData.find(g=>String(g.name||'').trim()===name);if(!girl)return;const st=calcPeriodStats(girl,start,end);points+=st.points;if(st.pct!==null){pctSum+=st.pct;pctCount++;}});
+    selected.forEach(name=>{const girl=girlsData.find(g=>String(g.name||'').trim()===name);if(!girl)return;const st=calcPeriodStats(girl,start,end);points+=st.points;const r=calcGirlPctRange(girl,start,end);if(r){pctSum+=r.pct;pctCount++;}});
     return {gi,selected,points,avgPct:pctCount?Math.round(pctSum/pctCount):null};
   }).filter(x=>x.selected.length).sort((a,b)=>(b.avgPct??-1)-(a.avgPct??-1)||b.points-a.points||a.gi-b.gi);
   let tier=0,prev;
