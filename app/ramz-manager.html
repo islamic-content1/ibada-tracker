@@ -527,6 +527,21 @@ html.ramz-rajab .auth-box button{background:#536c19}html.ramz-rajab .auth-msg.ok
 .rjc-past{cursor:pointer}.rjc-past-cnt{margin-top:4px;font-size:12px;color:var(--mu)}.rjc-past-cnt b{color:var(--tx)}.rjc-past-cnt span{font-size:10px;margin-inline-start:4px}
 .rjc-hint{margin:8px 2px 0;font-size:13px;font-weight:700;color:var(--gD,#5c712d)}.rjc-span{display:inline-block;margin-inline-start:6px;padding:1px 8px;border-radius:999px;background:#fff3d6;color:#8a5a12;font-size:11px;font-weight:800;vertical-align:middle}
 .rja-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:12px 12px 4px}.rja-tabs button{flex:1;min-width:60px;padding:7px 6px;border-radius:999px;border:1px solid var(--bd,#e3dccb);background:var(--sf,#fff);font:inherit;font-size:12.5px;font-weight:700;color:var(--mu)}.rja-tabs button.on{background:var(--gD,#5c712d);border-color:var(--gD,#5c712d);color:#fff}.rja-note{margin:4px 14px 8px;font-size:11.5px;color:var(--mu)}.rja-pct{direction:ltr;font-size:20px;font-weight:800;color:var(--gD,#5c712d);white-space:nowrap}.rja-pct small{font-size:11px;font-weight:700;color:var(--mu)}.rja-none{margin:8px 14px 12px;font-size:12px;color:var(--mu)}#rjAvg .rank-item{margin:0 10px 6px}#rjAvg .rja-t1{background:#fff6d8!important;border-color:#e9c75a!important}#rjAvg .rja-t2{background:#f1f3f6!important;border-color:#b9c0cc!important}#rjAvg .rja-t3{background:#fbeee4!important;border-color:#d9a27a!important}#rjAvg .rja-t4{background:#eef4e2!important;border-color:#9fb86a!important}#rjAvg .rja-n4{background:#7c9c3a;color:#fff;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:800}html[data-mode="dark"] #rjAvg .rja-t1{background:rgba(233,199,90,.16)!important}html[data-mode="dark"] #rjAvg .rja-t2{background:rgba(185,192,204,.14)!important}html[data-mode="dark"] #rjAvg .rja-t3{background:rgba(217,162,122,.15)!important}html[data-mode="dark"] #rjAvg .rja-t4{background:rgba(159,184,106,.15)!important}
+#pairsPanel:not(.editing) .pairs-actions,#pairsPanel:not(.editing) .pairs-save{display:none!important}
+#pairsPanel .admin-panel-note{display:none}
+.pairs-edit-btn{display:block;margin:0 0 10px auto;padding:7px 14px;border-radius:999px;border:1px solid var(--bd,#e3dccb);background:var(--sf,#fff);font:inherit;font-size:13px;font-weight:700;color:var(--gD,#5c712d);cursor:pointer}
+.pairs-grid.pg-view,.pairs-grid.pg-edit{display:flex!important;flex-direction:column;gap:8px}
+.pg-card{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid var(--bd,#e3dccb);background:var(--sf,#fff)}
+.pg-card.pg-t1{background:#fff6d8;border-color:#e9c75a}.pg-card.pg-t2{background:#f1f3f6;border-color:#b9c0cc}.pg-card.pg-t3{background:#fbeee4;border-color:#d9a27a}
+html[data-mode="dark"] .pg-card.pg-t1{background:rgba(233,199,90,.16)}html[data-mode="dark"] .pg-card.pg-t2{background:rgba(185,192,204,.14)}html[data-mode="dark"] .pg-card.pg-t3{background:rgba(217,162,122,.15)}
+.pg-m{font-size:22px;width:30px;text-align:center;flex:none}.pg-m i{font-style:normal;font-size:13px;font-weight:800;color:var(--mu);display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--bd2,#eee6d8);align-items:center;justify-content:center}
+.pg-b{flex:1;min-width:0}.pg-b b{display:block;font-size:14.5px;color:var(--tx);line-height:1.5}.pg-b small{font-size:11.5px;color:var(--mu)}
+.pg-bar{height:6px;border-radius:999px;background:var(--bd2,#eee6d8);margin:5px 0 3px;overflow:hidden}.pg-bar span{display:block;height:100%;background:var(--primary,#7c9c3a);border-radius:999px}
+.pg-pct{font-size:20px;font-weight:800;color:var(--gD,#5c712d);flex:none}
+.pg-row{display:flex;gap:6px;align-items:center;padding:8px;border-radius:12px;border:1px solid var(--bd,#e3dccb);background:var(--sf,#fff)}
+.pg-row select{flex:1;min-width:0;padding:8px 4px;border-radius:9px;border:1px solid var(--bd,#e3dccb);background:var(--bg,#fcf7f1);font:inherit;font-size:13px;color:var(--tx)}
+.pg-del{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid rgba(180,72,60,.35);background:#fff;color:#b4483c;font-weight:800;cursor:pointer}
+.pairs-empty{text-align:center;padding:14px;color:var(--mu);font-size:13px}
 </style>
 </head>
 <body>
@@ -592,9 +607,10 @@ html.ramz-rajab .auth-box button{background:#536c19}html.ramz-rajab .auth-msg.ok
   <div class="admin-panel-note" style="margin:0 0 9px">اختاري بنتين لكل مجموعة، ويمكن إضافة بنت ثالثة. لا يمكن تكرار البنت في مجموعتين.</div>
   <div class="pair-period-tabs" id="pairPeriodTabs"><button class="pair-period-btn active" onclick="setPairPeriod(0)">1–10</button><button class="pair-period-btn" onclick="setPairPeriod(1)">11–20</button><button class="pair-period-btn" onclick="setPairPeriod(2)">21–30</button></div>
   <div class="pair-period-caption" id="pairPeriodCaption">جروبات الأيام 1–10 — مستقلة عن باقي الفترات</div>
+  <button type="button" class="pairs-edit-btn" id="pairsEditBtn" onclick="togglePairEdit()">✏️ تعديل المجموعات</button>
   <div class="pairs-actions"><button class="admin-btn pairs-add" onclick="addPairGroup()">＋ إضافة مجموعة</button><button class="admin-btn pairs-clear" onclick="clearAllPairGroups()">🗑 حذف كل المجموعات</button></div>
   <div class="pairs-grid" id="pairsGrid"></div>
-  <button class="admin-btn pairs-save" onclick="savePairGroups()">حفظ المجموعات</button>
+  <button class="admin-btn pairs-save" onclick="savePairGroups()">حفظ ورجوع للترتيب</button>
 </div>
 <div class="rjm-wrap" id="ramzRajab" hidden>
   <div class="rjm-tabs"><button type="button" id="rjmT1" onclick="rjmTab(1)" aria-expanded="false">الاستغفار</button><button type="button" id="rjmT2" onclick="rjmTab(2)" aria-expanded="false">التحدّيات والأوسمة</button><button type="button" id="rjmT3" onclick="rjmTab(3)" aria-expanded="false">البذور</button><button type="button" id="rjmT4" onclick="rjmTab(4)" aria-expanded="false">المعدل من 100</button></div>
@@ -1516,33 +1532,38 @@ function togglePairsPanel(){
   panel.classList.toggle('open');
   if(panel.classList.contains('open'))buildPairGroups();
 }
+// المجموعات: وضع عرض (ترتيب مرتب) ووضع تعديل (قوائم الاختيار)
+let pairEdit=false;
+function togglePairEdit(force){pairEdit=typeof force==='boolean'?force:!pairEdit;const p=document.getElementById('pairsPanel');if(p)p.classList.toggle('editing',pairEdit);const b=document.getElementById('pairsEditBtn');if(b)b.textContent=pairEdit?'↩ رجوع للترتيب':'✏️ تعديل المجموعات';buildPairGroups();}
 function buildPairGroups(){
   const grid=document.getElementById('pairsGrid');if(!grid)return;
   const groups=currentPairGroups(),names=girlsData.map(g=>String(g.name||'').trim()).filter(Boolean).sort((a,b)=>a.localeCompare(b,'ar'));
-  grid.innerHTML='';
-  if(!groups.length){grid.innerHTML='<div class="pairs-empty" style="grid-column:1/-1;text-align:center;padding:14px">لا توجد مجموعات لهذه الفترة — اضغطي «إضافة مجموعة» للبدء.</div>';return;}
+  grid.innerHTML='';grid.className='pairs-grid '+(pairEdit?'pg-edit':'pg-view');
   const start=selectedPairPeriod*10+1,end=start+9;
-  const rankedGroups=groups.map((group,originalIndex)=>{
+  if(!groups.length){grid.innerHTML='<div class="pairs-empty">لا توجد مجموعات لهذه الفترة — اضغطي «'+(pairEdit?'إضافة مجموعة':'تعديل المجموعات')+'» للبدء.</div>';return;}
+  if(pairEdit){
+    groups.forEach((group,gi)=>{
+      const row=document.createElement('div');row.className='pg-row';
+      for(let si=0;si<3;si++){
+        const sel=document.createElement('select');sel.dataset.group=gi;sel.dataset.slot=si;
+        sel.innerHTML='<option value="">'+(si===2?'(اختياري)':'بنت '+(si+1))+'</option>';
+        names.forEach(name=>{const opt=document.createElement('option');opt.value=name;opt.textContent=name;if(group[si]===name)opt.selected=true;sel.appendChild(opt);});
+        sel.onchange=onPairSelection;row.appendChild(sel);
+      }
+      const del=document.createElement('button');del.type='button';del.className='pg-del';del.textContent='✕';del.title='حذف المجموعة';
+      del.onclick=()=>{if(confirm('حذف هذه المجموعة؟'))deletePairGroup(gi);};row.appendChild(del);grid.appendChild(row);
+    });
+    return;
+  }
+  const ranked=groups.map((group,gi)=>{
     const selected=group.filter(Boolean);let points=0,pctSum=0,pctCount=0;
     selected.forEach(name=>{const girl=girlsData.find(g=>String(g.name||'').trim()===name);if(!girl)return;const st=calcPeriodStats(girl,start,end);points+=st.points;if(st.pct!==null){pctSum+=st.pct;pctCount++;}});
-    return {group,originalIndex,selected,points,avgPct:pctCount?Math.round(pctSum/pctCount):null};
-  }).sort((a,b)=>(b.avgPct??-1)-(a.avgPct??-1)||b.points-a.points||a.originalIndex-b.originalIndex);
-  rankedGroups.forEach((entry,rankIndex)=>{
-    const {group,originalIndex:gi,selected,points,avgPct}=entry;
-    const card=document.createElement('div');card.className='pair-card';
-    const title=document.createElement('div');title.className='pair-title';
-    const medal=rankIndex===0?'🥇':rankIndex===1?'🥈':rankIndex===2?'🥉':'#'+(rankIndex+1);
-    title.textContent=medal+' المجموعة '+(gi+1);card.appendChild(title);
-    for(let si=0;si<3;si++){
-      const sel=document.createElement('select');sel.dataset.group=gi;sel.dataset.slot=si;
-      sel.innerHTML='<option value="">'+(si===2?'البنت الثالثة (اختياري)':'اختاري البنت '+(si+1))+'</option>';
-      names.forEach(name=>{const opt=document.createElement('option');opt.value=name;opt.textContent=name;if(group[si]===name)opt.selected=true;sel.appendChild(opt);});
-      sel.onchange=onPairSelection;card.appendChild(sel);
-    }
-    const summary=document.createElement('div');summary.className='pair-summary';summary.innerHTML=selected.length?selected.map(name=>'<span class="pair-chip">'+esc(name)+'</span>').join(''):'<span class="pairs-empty">لم يتم اختيار البنات بعد</span>';card.appendChild(summary);
-    const total=document.createElement('div');total.className='pair-total';total.innerHTML='<span>متوسط المجموعة للفترة '+start+'–'+end+'</span><b>'+(avgPct===null?'—':avgPct+'%')+'</b><small>مجموع نقاط العضوات: '+points+'</small>';card.appendChild(total);
-    const del=document.createElement('button');del.type='button';del.className='pair-delete';del.textContent='حذف هذه المجموعة';del.onclick=()=>deletePairGroup(gi);card.appendChild(del);grid.appendChild(card);
-  });
+    return {gi,selected,points,avgPct:pctCount?Math.round(pctSum/pctCount):null};
+  }).filter(x=>x.selected.length).sort((a,b)=>(b.avgPct??-1)-(a.avgPct??-1)||b.points-a.points||a.gi-b.gi);
+  let tier=0,prev;
+  grid.innerHTML=ranked.map(x=>{if(x.avgPct!==prev){tier++;prev=x.avgPct;}
+    const medal=tier===1?'🥇':tier===2?'🥈':tier===3?'🥉':'<i>'+tier+'</i>';
+    return '<div class="pg-card'+(tier<=3?' pg-t'+tier:'')+'"><div class="pg-m">'+medal+'</div><div class="pg-b"><b>'+x.selected.map(esc).join(' · ')+'</b><div class="pg-bar"><span style="width:'+(x.avgPct||0)+'%"></span></div><small>مجموع النقاط: '+x.points+'</small></div><div class="pg-pct">'+(x.avgPct===null?'—':x.avgPct+'%')+'</div></div>';}).join('')||'<div class="pairs-empty">لسا ما في بنات بالمجموعات</div>';
 }
 function onPairSelection(e){
   const groups=currentPairGroups(),gi=Number(e.target.dataset.group),si=Number(e.target.dataset.slot),name=e.target.value;
@@ -1553,7 +1574,7 @@ function savePairGroups(){
   const groups=currentPairGroups(),duplicateNames=groups.flat().filter(Boolean).filter((name,i,a)=>a.indexOf(name)!==i);
   if(duplicateNames.length){showToast('لا يمكن تكرار البنت في أكثر من مجموعة بنفس الفترة');return;}
   const incomplete=groups.some(group=>group.filter(Boolean).length===1);if(incomplete){showToast('كل مجموعة مستخدمة يجب أن تضم بنتين على الأقل');return;}
-  persistPairGroups();showToast('تم حفظ جروبات هذه الفترة ✓');
+  persistPairGroups();showToast('تم حفظ جروبات هذه الفترة ✓');togglePairEdit(false);
 }
 function populateAdminSelect(){
   const sel=document.getElementById('adminGirlSelect');if(!sel)return;
