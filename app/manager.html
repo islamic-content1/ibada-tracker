@@ -766,14 +766,17 @@ const RJ_DAY1=new Date(2026,11,10),RJ_FULL_DAY1=false; // آ. رمز: اليوم
 function rjDayNow(){const t=new Date();t.setHours(0,0,0,0);return Math.round((t-RJ_DAY1)/864e5)+1;}
 function calcGirlPctRange(g,s,e){
   const dayMax=calcDayMax();if(!dayMax)return null;
-  const last=Math.min(e,DAYS,rjDayNow());const div=last-s+1;if(div<=0)return null;
+  const today=rjDayNow(),last=Math.min(e,DAYS,today);let div=last-s+1;if(div<=0)return null;
   let sum=0,days=0;
   for(let d=s;d<=last;d++){
     const has=ROWS.some((r,ri)=>!r.hidden&&((g.state||{})[sk(ri,d)]||0)!==0);
+    // اليوم الحالي ما بينحسب صفر قبل ما يخلص، إلا إذا البنت عبّته
+    if(d===today&&!has&&!(d===1&&RJ_FULL_DAY1)){div--;continue;}
     if(has)days++;
     if(d===1&&RJ_FULL_DAY1){sum+=dayMax;continue;}
     if(has)sum+=Math.min(dayMax,calcGirlDayBase(g,d));
   }
+  if(div<=0)return null;
   return {pct:Math.min(100,Math.round(sum/div/dayMax*100)),days,div};
 }
 function rjAvgRender(){
