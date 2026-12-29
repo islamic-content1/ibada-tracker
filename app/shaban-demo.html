@@ -780,7 +780,7 @@ html[data-mode="dark"] .bsm-top{color:#e9dcc0}
 .rj-hero .tx .row2{top:27.1cqw}
 
 /* الليلي: صورة كانفا الليلية */
-html[data-mode="dark"] .rj-hero{background-image:url(files/shaban/hdr-shaban.webp?v=5)!important;filter:brightness(.8)}
+html[data-mode="dark"] .rj-hero{background-image:url(files/shaban/hdr-shaban-night.webp?v=1)!important;filter:none!important}
 html[data-mode="dark"] .rj-hero .tx img.qt{filter:brightness(0) invert(1) drop-shadow(0 .3cqw .5cqw rgba(60,30,5,.55))!important}
 html[data-mode="dark"] .rj-hero .tx img.ay{filter:brightness(0) invert(1) sepia(.35) saturate(1.4) brightness(.98)!important}
 html[data-mode="dark"] .rj-hero .sg{background:rgba(20,30,64,.85)}
@@ -957,16 +957,19 @@ html[data-mode="dark"] .rj-lamp .moon{display:block!important}
 .rj-hero .sh-t .sh-gap{margin-right:.07em}
 .rj-lamp .cord{display:none!important}
 .rj-lamp .sky-orb{transform:translateY(var(--pull,0px))!important;margin-top:0;width:auto!important}
-.rj-lamp .sky-orb img{height:22cqw!important;width:auto!important}
+.rj-lamp .sky-orb img{height:15cqw!important;width:auto!important}
 .rj-lamp{width:auto!important;left:4%!important}
 html[data-mode="dark"] .rj-lamp .cord{background:#d8d2b0}
+html[data-mode="dark"] .rj-hero .sh-t,html[data-mode="dark"] .rj-hero .sh-t span{color:#f3dfa2!important;text-shadow:0 1px 8px rgba(0,0,0,.45)!important}
+html[data-mode="dark"] .rj-hero .sh-v p{color:#e9eef6!important;text-shadow:0 1px 6px rgba(0,0,0,.5)!important}
+html[data-mode="dark"] .rj-hero .tx .hj-sign{background:rgba(20,32,64,.85)!important;color:#f1e6c8!important}
 </style>
 </head>
 <body>
 <div id="bootMsg" style="position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:18px;color:var(--mu)">جاري تحميل البرنامج…</div>
 <div class="hdr">
   <div class="rj-hero" id="rjBan">
-    <button type="button" class="rj-lamp" id="rjLamp" aria-label="تشغيل الوضع الليلي" aria-pressed="false" onclick="event.stopPropagation();if(event.detail===0)lampToggle()"><i class="cord"></i><span class="sky-orb" aria-hidden="true"><img class="sun" src="files/shaban/sun.webp?v=3" alt=""><img class="moon" src="files/shaban/moon.webp?v=3" alt=""></span></button>
+    <button type="button" class="rj-lamp" id="rjLamp" aria-label="تشغيل الوضع الليلي" aria-pressed="false" onclick="event.stopPropagation();if(event.detail===0)lampToggle()"><i class="cord"></i><span class="sky-orb" aria-hidden="true"><img class="sun" src="files/shaban/sun.webp?v=4" alt=""><img class="moon" src="files/shaban/moon.webp?v=4" alt=""></span></button>
         <div class="sg" role="button" tabindex="0" aria-label="رحلة رجب وشعبان ورمضان" onclick="event.stopPropagation();rjJourney()" onkeydown="if(event.key==='Enter')rjJourney()"><b id="banT" hidden></b><span id="jrCd"></span><i class="sg-go" aria-hidden="true">‹</i></div>
     <div class="tx"><h1 class="sh-t"><span>شهر القرّ</span><span class="sh-gap">اء</span></h1><div class="sh-v"><p>مضى رجبٌ وما أحسنتَ فيهِ</p><p>وهذا شهرُ شعبانَ المباركْ</p></div><div class="hj-sign" id="hjBadge" aria-label="التاريخ الهجري"></div>
       </div>
