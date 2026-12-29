@@ -926,7 +926,7 @@ html[data-mode="dark"] .ip-grp .gn{color:#efe4cc!important}html[data-mode="dark"
 .rj-hero .sg{display:none!important}
 .rj-hero{border-color:#cfe6de!important}
 .rj-hero .tx{left:5%!important;right:auto!important;width:90%!important;top:2.5%!important;height:38%!important;transform:none!important;gap:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important}
-.rj-hero .sh-t{font-family:Amiri,serif!important;font-weight:700;color:#24563a;font-size:7cqw;line-height:1.25;letter-spacing:.02em;margin:0;padding:0;text-shadow:0 1px 6px rgba(255,255,255,.55)}
+.rj-hero .sh-t{font-family:ArefRuqaa,serif!important;font-weight:700;color:#24563a;font-size:7cqw;line-height:1.25;letter-spacing:.02em;margin:0;padding:0;text-shadow:0 1px 6px rgba(255,255,255,.55)}
 .rj-hero .sh-s{font-family:ArefRuqaa,serif!important;font-weight:700;color:#a4532a;font-size:4cqw;line-height:1.45;letter-spacing:.05em;margin:0;padding:0;text-shadow:0 1px 5px rgba(255,255,255,.6)}
 .rj-hero .sh-v{display:flex;gap:5cqw;justify-content:center;margin-top:.6cqw;padding-top:1cqw;border-top:1px solid rgba(36,86,58,.28);text-align:center}
 .rj-hero .sh-v p{margin:0;font-family:ArefRuqaa,serif!important;font-weight:700;color:#2b3a30;font-size:3.8cqw;line-height:1.5;white-space:nowrap;text-shadow:0 1px 5px rgba(255,255,255,.6)}
@@ -953,6 +953,11 @@ html[data-mode="dark"] .rj-lamp .moon{display:block!important}
 .sl-bar .ip .mb{flex:1!important;width:auto!important;height:8px;border-radius:99px;background:var(--bd2);overflow:hidden}
 .sl-bar .ip .mb i{display:block;height:100%;background:var(--primary)}
 .sl-bar .ip b{color:var(--primary)}
+.rj-hero .sh-t span{display:inline-block;font-family:ArefRuqaa,serif!important}
+.rj-hero .sh-t .sh-gap{margin-right:.07em}
+.rj-lamp .cord{display:block!important;width:1.5px;height:calc(4.5cqw + var(--pull,0px));background:#c9a24a;margin:0 auto}
+.rj-lamp .sky-orb{transform:none!important;margin-top:-1.2cqw}
+html[data-mode="dark"] .rj-lamp .cord{background:#d8d2b0}
 </style>
 </head>
 <body>
@@ -961,7 +966,7 @@ html[data-mode="dark"] .rj-lamp .moon{display:block!important}
   <div class="rj-hero" id="rjBan">
     <button type="button" class="rj-lamp" id="rjLamp" aria-label="تشغيل الوضع الليلي" aria-pressed="false" onclick="event.stopPropagation();if(event.detail===0)lampToggle()"><i class="cord"></i><span class="sky-orb" aria-hidden="true"><img class="sun" src="files/shaban/sun.webp" alt=""><img class="moon" src="files/shaban/moon.webp" alt=""></span></button>
         <div class="sg" role="button" tabindex="0" aria-label="رحلة رجب وشعبان ورمضان" onclick="event.stopPropagation();rjJourney()" onkeydown="if(event.key==='Enter')rjJourney()"><b id="banT" hidden></b><span id="jrCd"></span><i class="sg-go" aria-hidden="true">‹</i></div>
-    <div class="tx"><h1 class="sh-t">شهرُ القُرّاء</h1><div class="sh-v"><p>مضى رجبٌ وما أحسنتَ فيهِ</p><p>وهذا شهرُ شعبانَ المباركْ</p></div><div class="hj-sign" id="hjBadge" aria-label="التاريخ الهجري"></div>
+    <div class="tx"><h1 class="sh-t"><span>شهر القرّ</span><span class="sh-gap">اء</span></h1><div class="sh-v"><p>مضى رجبٌ وما أحسنتَ فيهِ</p><p>وهذا شهرُ شعبانَ المباركْ</p></div><div class="hj-sign" id="hjBadge" aria-label="التاريخ الهجري"></div>
       </div>
   </div>
 
