@@ -955,8 +955,10 @@ html[data-mode="dark"] .rj-lamp .moon{display:block!important}
 .sl-bar .ip b{color:var(--primary)}
 .rj-hero .sh-t span{display:inline-block;font-family:ArefRuqaa,serif!important}
 .rj-hero .sh-t .sh-gap{margin-right:.07em}
-.rj-lamp .cord{display:block!important;width:1.5px;height:calc(4.5cqw + var(--pull,0px));background:#c9a24a;margin:0 auto}
-.rj-lamp .sky-orb{transform:none!important;margin-top:-1.2cqw}
+.rj-lamp .cord{display:none!important}
+.rj-lamp .sky-orb{transform:translateY(var(--pull,0px))!important;margin-top:0;width:auto!important}
+.rj-lamp .sky-orb img{height:22cqw!important;width:auto!important}
+.rj-lamp{width:auto!important;left:4%!important}
 html[data-mode="dark"] .rj-lamp .cord{background:#d8d2b0}
 </style>
 </head>
@@ -964,7 +966,7 @@ html[data-mode="dark"] .rj-lamp .cord{background:#d8d2b0}
 <div id="bootMsg" style="position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:18px;color:var(--mu)">جاري تحميل البرنامج…</div>
 <div class="hdr">
   <div class="rj-hero" id="rjBan">
-    <button type="button" class="rj-lamp" id="rjLamp" aria-label="تشغيل الوضع الليلي" aria-pressed="false" onclick="event.stopPropagation();if(event.detail===0)lampToggle()"><i class="cord"></i><span class="sky-orb" aria-hidden="true"><img class="sun" src="files/shaban/sun.webp?v=2" alt=""><img class="moon" src="files/shaban/moon.webp?v=2" alt=""></span></button>
+    <button type="button" class="rj-lamp" id="rjLamp" aria-label="تشغيل الوضع الليلي" aria-pressed="false" onclick="event.stopPropagation();if(event.detail===0)lampToggle()"><i class="cord"></i><span class="sky-orb" aria-hidden="true"><img class="sun" src="files/shaban/sun.webp?v=3" alt=""><img class="moon" src="files/shaban/moon.webp?v=3" alt=""></span></button>
         <div class="sg" role="button" tabindex="0" aria-label="رحلة رجب وشعبان ورمضان" onclick="event.stopPropagation();rjJourney()" onkeydown="if(event.key==='Enter')rjJourney()"><b id="banT" hidden></b><span id="jrCd"></span><i class="sg-go" aria-hidden="true">‹</i></div>
     <div class="tx"><h1 class="sh-t"><span>شهر القرّ</span><span class="sh-gap">اء</span></h1><div class="sh-v"><p>مضى رجبٌ وما أحسنتَ فيهِ</p><p>وهذا شهرُ شعبانَ المباركْ</p></div><div class="hj-sign" id="hjBadge" aria-label="التاريخ الهجري"></div>
       </div>
