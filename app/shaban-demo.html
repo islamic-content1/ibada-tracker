@@ -933,16 +933,28 @@ html[data-mode="dark"] .ip-grp .gn{color:#efe4cc!important}html[data-mode="dark"
 .rj-hero .tx .hj-sign{position:absolute!important;left:-41cqw!important;top:40.5cqw!important;transform:none!important;margin:0!important;background:rgba(255,252,244,.94)!important;color:#5b4a2e!important;font-size:2.8cqw!important;font-weight:700;padding:.6cqw 2.2cqw!important;border-radius:999px!important;border:none!important;box-shadow:0 1px 3px rgba(0,0,0,.12)!important}
 .rj-hero .tx .row2{position:absolute!important;top:38cqw!important;left:auto!important;right:-2.5cqw!important;transform:none;width:39cqw!important;margin:0!important}
 .rj-lamp{right:auto!important;left:1.5%!important}
+/* ===== زر الوضع الليلي: حبّة شمس/هلال ===== */
+.rj-lamp{left:2.5%!important;right:auto!important;top:4%!important;width:14cqw!important;height:7cqw!important;padding:0!important;border-radius:999px!important;background:rgba(255,252,242,.94)!important;box-shadow:0 1px 4px rgba(0,0,0,.15)!important;display:block!important;animation:none!important;transform:none!important}
+.rj-lamp .cord,.rj-lamp .bulb{display:none!important}
+.rj-lamp .tg-ic{position:absolute;top:50%;transform:translateY(-50%);font-size:3.6cqw;line-height:1;z-index:1;transition:opacity .2s ease}
+.rj-lamp .tg-sun{left:1.6cqw;color:#e0a21b}
+.rj-lamp .tg-moon{right:1.7cqw;color:#7d86a8;font-size:4cqw}
+.rj-lamp .tg-knob{position:absolute;top:.7cqw;left:.7cqw;width:5.6cqw;height:5.6cqw;border-radius:999px;background:#ffd457;box-shadow:0 1px 2px rgba(0,0,0,.18);transition:left .26s cubic-bezier(.3,.9,.35,1),background .26s ease}
+.rj-lamp .tg-sun{opacity:0}
+html[data-mode="dark"] .rj-lamp{background:rgba(28,34,58,.92)!important}
+html[data-mode="dark"] .rj-lamp .tg-knob{left:7.7cqw;background:#e9ecf7}
+html[data-mode="dark"] .rj-lamp .tg-sun{opacity:1;color:#c9a24a}
+html[data-mode="dark"] .rj-lamp .tg-moon{opacity:0}
+.rj-lamp.swing .tg-knob{animation:tgStretch .26s ease}
+@keyframes tgStretch{50%{width:8.4cqw}}
+@media (prefers-reduced-motion:reduce){.rj-lamp .tg-knob{transition:none}.rj-lamp.swing .tg-knob{animation:none}}
 </style>
 </head>
 <body>
 <div id="bootMsg" style="position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:18px;color:var(--mu)">جاري تحميل البرنامج…</div>
 <div class="hdr">
   <div class="rj-hero" id="rjBan">
-    <button type="button" class="rj-lamp" id="rjLamp" aria-label="تشغيل الوضع الليلي" aria-pressed="false" onclick="event.stopPropagation();if(event.detail===0)lampToggle()">
-      <i class="cord"></i>
-      <span class="bulb"><svg viewBox="0 0 40 58" aria-hidden="true"><rect x="13" y="0" width="14" height="11" rx="2.5" class="sk"/><path d="M13 4h14M13 7.5h14" class="skl"/><path d="M14 11h12v5c7 3.5 10 9.5 10 16a16 16 0 1 1-32 0c0-6.5 3-12.5 10-16z" class="gl"/><path d="M17 17l1.6 13q1.4 4 2.8 0L23 17" class="fl"/><ellipse cx="12.5" cy="31" rx="2.4" ry="6" class="hl"/></svg></span>
-    </button>
+    <button type="button" class="rj-lamp" id="rjLamp" aria-label="تشغيل الوضع الليلي" aria-pressed="false" onclick="event.stopPropagation();if(event.detail===0)lampToggle()"><span class="tg-ic tg-sun" aria-hidden="true">☀</span><span class="tg-ic tg-moon" aria-hidden="true">☾</span><i class="tg-knob" aria-hidden="true"></i></button>
         <div class="sg" role="button" tabindex="0" aria-label="رحلة رجب وشعبان ورمضان" onclick="event.stopPropagation();rjJourney()" onkeydown="if(event.key==='Enter')rjJourney()"><b id="banT" hidden></b><span id="jrCd"></span><i class="sg-go" aria-hidden="true">‹</i></div>
     <div class="tx"><h1 class="sh-t">شعبان</h1><p class="sh-s">شهر القرّاء</p><div class="sh-v"><p>مضى رجبٌ وما أحسنتَ فيهِ</p><p>وهذا شهرُ شعبانَ المباركْ</p></div><div class="hj-sign" id="hjBadge" aria-label="التاريخ الهجري"></div>
       <div class="row2 one"><div class="ip" onclick="event.stopPropagation();istOpen()" role="button"><span class="lb">الصلاة على الحبيب ﷺ</span><span class="mb"><i id="istBar2"></i></span><b id="istPill">0%</b></div></div></div>
