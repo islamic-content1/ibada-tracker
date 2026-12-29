@@ -963,6 +963,37 @@ html[data-mode="dark"] .rj-lamp .cord{background:#d8d2b0}
 html[data-mode="dark"] .rj-hero .sh-t,html[data-mode="dark"] .rj-hero .sh-t span{color:#f3dfa2!important;text-shadow:0 1px 8px rgba(0,0,0,.45)!important}
 html[data-mode="dark"] .rj-hero .sh-v p{color:#e9eef6!important;text-shadow:0 1px 6px rgba(0,0,0,.5)!important}
 html[data-mode="dark"] .rj-hero .tx .hj-sign{background:rgba(20,32,64,.85)!important;color:#f1e6c8!important}
+/* الجملة البارزة بصفحة الصلاة على الحبيب */
+.sl-verse{text-align:center;margin:0 auto 3.5cqw;padding:2.4cqw 4cqw;max-width:96%;background:rgba(255,252,244,.9);border-radius:16px;box-shadow:0 2px 10px rgba(60,40,10,.12)}
+.sl-verse p{margin:0;font-family:ArefRuqaa,serif!important;font-weight:700;color:#2e5a3c;font-size:5cqw;line-height:1.6;white-space:nowrap}
+.sl-verse p+p{color:#9a5a2c}
+html[data-mode="dark"] .sl-verse{background:rgba(20,32,64,.85)}
+html[data-mode="dark"] .sl-verse p{color:#f3dfa2}html[data-mode="dark"] .sl-verse p+p{color:#e9eef6}
+.ip-sign.sl-sign{background:none!important;box-shadow:none!important;padding:0!important;width:94%!important}
+.ip-sign.sl-sign::before,.ip-sign.sl-sign::after{display:none!important}
+/* ===== صفحات النوايا ===== */
+.nv-page{position:fixed;inset:0;z-index:9100;overflow-y:auto;background:linear-gradient(180deg,#e9f5ec 0,#fbf6ec 40%);transform:translateX(-100%);transition:transform 300ms cubic-bezier(.32,.72,0,1);direction:rtl}
+.nv-page.show{transform:none}
+.nv-in{max-width:480px;margin:0 auto;padding:64px 18px 40px;position:relative}
+.nv-back{position:absolute!important;top:14px;left:14px}
+.nv-head{text-align:center;margin-bottom:18px}
+.nv-head h2{font-family:ArefRuqaa,serif!important;font-weight:700;color:#24563a;font-size:27px;line-height:1.5;margin:0 0 8px}
+.nv-q{font-family:ArefRuqaa,serif!important;font-weight:700;color:#9a5a2c;font-size:20px;margin:0 0 12px;line-height:1.6}
+.nv-sub{display:inline-block;margin:0;padding:6px 16px;border-radius:999px;background:#fff;border:1px solid var(--bd);color:#2f3a2f;font-weight:700;font-size:15px}
+.nv-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.nv-list li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--bd);border-radius:14px;padding:12px 14px;font-size:16px;line-height:1.75;color:#2f3a2f;opacity:0;transform:translateY(6px);animation:nvIn 260ms ease-out forwards;animation-delay:calc(var(--i)*35ms)}
+.nv-list li b{flex:none;width:28px;height:28px;border-radius:50%;background:#e8f1e2;color:#2e6b46;display:flex;align-items:center;justify-content:center;font-size:14px;margin-top:2px}
+@keyframes nvIn{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.nv-page{transition:none}.nv-list li{animation:none;opacity:1;transform:none}}
+html[data-mode="dark"] .nv-page{background:linear-gradient(180deg,#0f1b3a 0,#141b2c 40%)}
+html[data-mode="dark"] .nv-head h2{color:#f3dfa2}html[data-mode="dark"] .nv-q{color:#e9c9a0}
+html[data-mode="dark"] .nv-sub,html[data-mode="dark"] .nv-list li{background:#1c2438;border-color:#2c3550;color:#e9eef6}
+html[data-mode="dark"] .nv-list li b{background:#24345a;color:#f3dfa2}
+.nv-btn{display:block;margin:3cqw auto 0;background:rgba(255,252,244,.94);border:1px solid #e2d3b5;color:#2e5a3c;font-weight:700;font-size:3.8cqw;padding:2cqw 5cqw;border-radius:999px;box-shadow:0 1px 4px rgba(0,0,0,.08);cursor:pointer}
+.nv-bar{margin:0 0 14px}
+.nv-btn2{position:absolute!important;top:84%;left:50%;transform:translateX(-50%);white-space:nowrap;z-index:2;margin:0!important}
+.nv-open{display:flex;align-items:center;justify-content:space-between;width:100%;box-sizing:border-box;background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:12px 16px;font:inherit;font-size:15px;font-weight:700;color:var(--tx);cursor:pointer}
+.nv-open i{font-style:normal;color:var(--mu);font-size:20px}
 </style>
 </head>
 <body>
@@ -977,6 +1008,7 @@ html[data-mode="dark"] .rj-hero .tx .hj-sign{background:rgba(20,32,64,.85)!impor
 
 </div>
 <div class="sl-bar"><div class="row2 one sl-row"><div class="ip" onclick="event.stopPropagation();istOpen()" role="button"><span class="lb">الصلاة على الحبيب ﷺ</span><span class="mb"><i id="istBar2"></i></span><b id="istPill">0%</b></div></div></div>
+<div class="nv-bar"><button type="button" class="nv-open" onclick="nvOpen('quran')"><span>📖 نوايا قراءة القرآن</span><i aria-hidden="true">‹</i></button></div>
 <div id="chBox"></div>
 <div class="ios-guide" id="iosGuide" hidden>
   <div class="ig-h"><b>عشان يوصلك التذكير ع الآيفون</b><button type="button" class="ig-x" onclick="iosGuideClose()" aria-label="سكّري">✕</button></div>
@@ -1094,22 +1126,23 @@ html[data-mode="dark"] .rj-hero .tx .hj-sign{background:rgba(20,32,64,.85)!impor
 </div></div>
 <div id="istPage" class="ist-page" aria-hidden="true"><div class="ip-scene">
   <button type="button" class="ip-back" onclick="istClose()">رجوع ←</button>
-  <div class="ip-sign"><small>رجب</small><b>شهر الاستغفار</b></div>
+  <div class="ip-sign sl-sign"><div class="sl-verse"><p>كريمٌ رسولُ اللهِ واللهُ أكرمُ</p><p>فهل فقيرٌ بين الكريمين يُحرمُ؟!</p></div></div>
   <div class="ip-grp">
-    <div class="gp"><span>استغفاري</span><b id="istPct">0%</b></div>
+    <div class="gp"><span>صلاتي على الحبيب ﷺ</span><b id="istPct">0%</b></div>
     <div class="rj-bar"><i id="istBar"></i></div>
     <div class="gn"><span id="istGoalLine"></span> · <span id="istMine"></span><span id="istTot" hidden></span><span id="istGoal" hidden></span></div>
     <div class="gt" id="istToday"></div>
   </div>
-  <button type="button" class="tsb" id="tsb" onclick="tsbTap()" aria-label="اضغطي مع كل استغفار">
-    <span class="in"><span class="n" id="tsbN">0</span><span class="l">أستغفر الله</span><span class="cy" id="tsbCy"></span></span>
+  <button type="button" class="tsb" id="tsb" onclick="tsbTap()" aria-label="اضغطي مع كل صلاة على النبي">
+    <span class="in"><span class="n" id="tsbN">0</span><span class="l">اللهم صلِّ على محمد</span><span class="cy" id="tsbCy"></span></span>
     <span class="tsb-arc" id="tsbArc" aria-hidden="true"><svg class="str" viewBox="0 0 100 70" preserveAspectRatio="none"><path id="tsbStr" d=""/></svg></span>
   </button>
   <div class="tsb-row"><button type="button" class="tsb-add" id="tsbAdd" onclick="tsbCommit()">أضيفي لعدّادي</button><a class="tsb-reset" onclick="tsbReset()">تصفير</a></div>
   <div class="ip-out">
-    <div class="q">استغفرتِ خارج البرنامج؟</div>
+    <div class="q">صلّيتِ على النبي ﷺ خارج البرنامج؟</div>
     <div class="qc"><button type="button" onclick="istAdd(1000)">1000</button><button type="button" onclick="istAdd(2000)">2000</button><button type="button" onclick="istAdd(2500)">2500</button><button type="button" onclick="istAskFree()">عدد آخر</button></div>
   </div>
+  <button type="button" class="nv-btn nv-btn2" onclick="nvOpen('salawat')">🤲 نواياي بالصلاة على الحبيب ﷺ</button>
 </div></div>
 <div id="bdPage" class="bd-page" aria-hidden="true">
   <div class="bd-top">
@@ -1149,10 +1182,15 @@ html[data-mode="dark"] .rj-hero .tx .hj-sign{background:rgba(20,32,64,.85)!impor
 </div></div>
 <div id="istAsk" class="ia-ov" onclick="if(event.target===this)istAskClose()"><div class="ia-box">
   <b id="iaT">تقبّل الله ✓</b>
-  <p id="iaP">كم مرة استغفرتِ اليوم؟ بينضاف لعدّادك</p>
+  <p id="iaP">كم مرة صلّيتِ على النبي ﷺ اليوم؟ بينضاف لعدّادك</p>
   <div class="chips" id="iaChips"></div>
   <div class="cust"><input id="iaInp" type="text" inputmode="numeric" placeholder="مثلاً 250" onkeydown="if(event.key==='Enter')istAskCustom()"><button type="button" onclick="istAskCustom()">أضيفي</button></div>
   <a class="ia-skip" id="iaSkip" role="button" tabindex="0" onclick="istAskClose()">لاحقاً</a>
+</div></div>
+<div id="nvPage" class="nv-page" aria-hidden="true"><div class="nv-in">
+  <button type="button" class="ip-back nv-back" onclick="nvClose()">رجوع ←</button>
+  <div class="nv-head"><h2 id="nvT"></h2><p class="nv-q" id="nvQ"></p><p class="nv-sub" id="nvSub"></p></div>
+  <ol class="nv-list" id="nvList"></ol>
 </div></div>
 <div id="istCele" class="ist-cele"><div><span>🎉</span><b id="celeT"></b></div></div>
 <div class="rj-notif" id="rjNotif"><img src="icon.png" alt=""><div class="nt"><b>برنامج عبادة 🌙</b>لسا ما سجّلتي عبادة اليوم.. رجب شهر الزرع، لا يفوتك<br><small>الآن</small></div></div>
@@ -1921,7 +1959,7 @@ async function istFlush(){
   try{const nm=myName();if(nm)await rpc('demo_ist_save',{p_girl:nm,p_ist:istMine()});rjSet('rj_ist_q',[]);}catch(e){}finally{try{istRender();}catch(e){}}
   istFlushing=false;istRender();
 }
-window.addEventListener('online',()=>{istFlush().then(()=>showToast('رجع النت وانبعت الاستغفار ✓'));});
+window.addEventListener('online',()=>{istFlush().then(()=>showToast('رجع النت وانبعتت صلواتك ✓'));});
 // نافذة تأكيد عامة (بدل confirm تبع المتصفح)
 function rjConfirm(title,text,ok,cancel,onOk,onCancel){
   let el=document.getElementById('rjCf');
@@ -1937,14 +1975,14 @@ const IST_MAX=10000,IST_ASK=3000;
 function istAdd(n,silent,ok){
   n=parseInt(n,10);if(!(n>0)){showToast('أدخلي عدد صحيح');return false;}
   if(n>IST_MAX){showToast('أعلى رقم بالمرة الوحدة '+rjFmt(IST_MAX));return false;}
-  if(n>=IST_ASK&&!ok){rjConfirm('متأكدة؟','بدك تضيفي '+rjFmt(n)+' استغفار لعدّادك؟','أضيفي '+rjFmt(n),'لا، رجعيني',()=>istAdd(n,silent,true));return 'wait';}
+  if(n>=IST_ASK&&!ok){rjConfirm('متأكدة؟','بدك تضيفي '+rjFmt(n)+' صلاة لعدّادك؟','أضيفي '+rjFmt(n),'لا، رجعيني',()=>istAdd(n,silent,true));return 'wait';}
   const before=istPct(RJ.demoBase+istMine());
   rjSet('rj_ist_mine',istMine()+n);rjSet('rj_ist_last',n);istTodayAdd(n);
   istQueue(n);const off=!navigator.onLine;istFlush();
   istRender();
   const after=istPct(RJ.demoBase+istMine());
   const ms=[25,50,75,100].find(m=>before<m&&after>=m);
-  if(ms)istCele(ms===100?'وصلتِ هدفك! ٧٠,٠٠٠ استغفار، تقبّل الله منك':'وصلتِ '+ms+'% من هدفك');
+  if(ms)istCele(ms===100?'وصلتِ هدفك! ٧٠,٠٠٠ صلاة على النبي ﷺ، تقبّل الله منك':'وصلتِ '+ms+'% من هدفك');
   else if(off)showToast('انحفظ عندك، وبينبعت لحاله لما يرجع النت');
   else if(!silent)showToast('تقبّل الله، صرتِ '+Math.floor(after)+'% من هدفك');
   return true;
@@ -1955,7 +1993,7 @@ function istCele(t){const c=document.getElementById('istCele');document.getEleme
 // الصفحة الكاملة (بترجع بزر الرجوع تبع الموبايل كمان)
 function istOpen(){const pg=document.getElementById('istPage');pg.querySelector('.ip-scene').classList.add('rjld');istAutoRender();pg.classList.add('show');pg.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';try{history.pushState({ist:1},'');}catch(e){}tsbRender();}
 function istHide(){const pg=document.getElementById('istPage');pg.classList.remove('show');pg.setAttribute('aria-hidden','true');document.body.style.overflow='';}
-function istLeft(){const n=rjGet('rj_tsb',0);if(n>0)rjConfirm('عندك '+rjFmt(n)+' استغفار','ما أضفتيهم لعدّادك لسا. بدك تضيفيهم؟','أضيفيهم','بعدين (بيضلوا محفوظين)',()=>tsbCommit());}
+function istLeft(){const n=rjGet('rj_tsb',0);if(n>0)rjConfirm('عندك '+rjFmt(n)+' صلاة','ما أضفتيهم لعدّادك لسا. بدك تضيفيهم؟','أضيفيهم','بعدين (بيضلوا محفوظين)',()=>tsbCommit());}
 function istClose(){if(history.state&&history.state.ist)history.back();else{istHide();istLeft();}}
 window.addEventListener('popstate',()=>{if(document.getElementById('istPage').classList.contains('show')){istHide();istLeft();}});
 // المسبحة
@@ -1994,7 +2032,7 @@ function arcStep(n){arcInit();const k=n%TSB_N;
   // اكتملت الدورة: آخر خرزة بتنزل، بعدين كلهم بيرجعوا
   tsbBusy=true;const b=TSB_N-1;arcTween([[b,arcS[b],arcTarget(b,TSB_N)]],320,()=>setTimeout(()=>{if(!tsbBusy)return;
     const L=[];for(let i=0;i<TSB_N;i++)L.push([i,arcS[i],arcTarget(i,0)]);arcTween(L,750,()=>{tsbBusy=false;});},380));}
-function tsbCommit(){const n=rjGet('rj_tsb',0);if(!n)return;if(n>=IST_ASK){rjConfirm('متأكدة؟','بدك تضيفي '+rjFmt(n)+' استغفار لعدّادك؟','أضيفي '+rjFmt(n),'لا',()=>{if(istAdd(n,false,true)===true){rjSet('rj_tsb',0);tsbRender();}});return;}if(istAdd(n)===true){rjSet('rj_tsb',0);tsbRender();}}
+function tsbCommit(){const n=rjGet('rj_tsb',0);if(!n)return;if(n>=IST_ASK){rjConfirm('متأكدة؟','بدك تضيفي '+rjFmt(n)+' صلاة لعدّادك؟','أضيفي '+rjFmt(n),'لا',()=>{if(istAdd(n,false,true)===true){rjSet('rj_tsb',0);tsbRender();}});return;}if(istAdd(n)===true){rjSet('rj_tsb',0);tsbRender();}}
 function tsbReset(){const n=rjGet('rj_tsb',0);if(!n)return;rjConfirm('تصفير المسبحة؟','رح ينمسح العدد ('+rjFmt(n)+') وما بينضاف لعدّادك.','صفّري','لا',()=>{rjSet('rj_tsb',0);tsbRender();});}
 // ربط سطر «استغفار» بالجدول: لما تحط ✓ بنسألها كم مرة
 let iaDay=0;
@@ -2009,14 +2047,14 @@ function istAsk(ri,d){
 function istAutoOn(){const b=document.querySelector('#iaChips button.on');rjSet('rj_ist_auto',1);istAutoRender();if(b)b.click();}
 function istAutoOff(){rjSet('rj_ist_auto',0);istAutoRender();showToast('رح نرجع نسألك «كم مرة؟»');}
 function istAutoRender(){const e=document.getElementById('istAutoOff');if(e)e.style.display=rjGet('rj_ist_auto',0)?'':'none';}
-function istAskFree(){iaDay=0;document.getElementById('iaT').textContent='كم استغفرتِ؟';document.getElementById('iaP').textContent='اكتبي العدد وبينضاف لعدّادك';document.getElementById('iaChips').style.display='none';document.getElementById('iaSkip').textContent='إلغاء';document.getElementById('iaInp').value='';document.getElementById('istAsk').classList.add('show');setTimeout(()=>document.getElementById('iaInp').focus(),50);}
+function istAskFree(){iaDay=0;document.getElementById('iaT').textContent='كم صلّيتِ على النبي ﷺ؟';document.getElementById('iaP').textContent='اكتبي العدد وبينضاف لعدّادك';document.getElementById('iaChips').style.display='none';document.getElementById('iaSkip').textContent='إلغاء';document.getElementById('iaInp').value='';document.getElementById('istAsk').classList.add('show');setTimeout(()=>document.getElementById('iaInp').focus(),50);}
 function istAskClose(){document.getElementById('istAsk').classList.remove('show');}
-function istAskPick(v){if(!iaDay){istAskClose();istAdd(v);return;}if(v>=IST_ASK&&!istAskPick.ok){istAskClose();rjConfirm('متأكدة؟','بدك تضيفي '+rjFmt(v)+' استغفار لعدّادك؟','أضيفي '+rjFmt(v),'لا',()=>{istAskPick.ok=1;istAskPick(v);istAskPick.ok=0;});return;}const days=rjGet('rj_ist_days',{});const old=days[iaDay]||0;
+function istAskPick(v){if(!iaDay){istAskClose();istAdd(v);return;}if(v>=IST_ASK&&!istAskPick.ok){istAskClose();rjConfirm('متأكدة؟','بدك تضيفي '+rjFmt(v)+' صلاة لعدّادك؟','أضيفي '+rjFmt(v),'لا',()=>{istAskPick.ok=1;istAskPick(v);istAskPick.ok=0;});return;}const days=rjGet('rj_ist_days',{});const old=days[iaDay]||0;
   if(old){rjSet('rj_ist_mine',Math.max(0,istMine()-old));}
   if(old)istTodayAdd(-old);
   days[iaDay]=v;rjSet('rj_ist_days',days);istAskClose();istAdd(v,false,true);}
 function istAskCustom(){const v=parseInt(document.getElementById('iaInp').value,10);if(!(v>0)){showToast('أدخلي عدد صحيح');return;}if(v>IST_MAX){showToast('أعلى رقم بالمرة الوحدة '+rjFmt(IST_MAX));return;}istAskPick(v);}
-function istDayRemoved(d){const days=rjGet('rj_ist_days',{});const old=days[d]||0;if(!old)return;delete days[d];rjSet('rj_ist_days',days);rjSet('rj_ist_mine',Math.max(0,istMine()-old));istTodayAdd(-old);rjSet('rj_ist_last',0);istRender();showToast('شلنا استغفار هداك اليوم من العدّاد');}
+function istDayRemoved(d){const days=rjGet('rj_ist_days',{});const old=days[d]||0;if(!old)return;delete days[d];rjSet('rj_ist_days',days);rjSet('rj_ist_mine',Math.max(0,istMine()-old));istTodayAdd(-old);rjSet('rj_ist_last',0);istRender();showToast('شلنا صلوات هداك اليوم من العدّاد');}
 // الجدول والاستغفار منفصلين: ✓ بالجدول ما بتضيف للمجموعة، الإضافة بس من صفحة الاستغفار
 
 
@@ -2325,6 +2363,23 @@ function usePastedLink(param,store){
   addEventListener('online',checkDemoUpdate);
   setInterval(checkDemoUpdate,60000);
 })();
+</script>
+<script>
+// صفحات النوايا (القرآن، والصلاة على الحبيب ﷺ): النصوص زي ما هي بالكتاب، بدون نقطة بالآخر
+const NV={
+ quran:{t:'نوايا قراءة القرآن الكريم وحفظه',q:'«تعلّموا النيّةَ، فإنّها أبلغُ من العملِ»',sub:'عند تلاوة القرآن وحفظه أنوي..',items:[
+  'أن أنال محبة الله ورسوله','أنّ تعلُّم آية أفضل من الحصول على ناقة أو ما يساويها من المال','أن أرزق بكل حرف عشر حسنات','أن يشفع لي يوم القيامة','أن يكتب الله لي به الرفعة','أن يكون سببا لنجاتي من الضلال والهلاك فهو حبل الله الممدود من السماء إلى الأرض','أنه نور في الأرض وذخر في السماء','أن أكون من خير الناس وهم من تعلم القرآن وعلمه','أن أكون مع السفرة الكرام البررة','أن قارئ القرآن لا يرد إلى أرذل العمر','أن ألبس تاج الوقار وحلة الكرامة ويرضى الله عني','أن ألبس والداي تاجا من نور وحلة الجنة','أن أكون من أهل الله وخاصته','أن لا يحرقني الله في النار']},
+ salawat:{t:'نوايا الصلاة والسلام على حبيبنا محمد ﷺ',q:'',sub:'عندما أصلي وأسلم عليه ﷺ أنوي:',items:[
+  'أن يصلي الله علي عشر صلوات ويرفعني عشر درجات ويكتب لي عشر حسنات ويمحو عني عشر سيئات','أن تبلغ الملائكة صلاتي وسلامي إلى النبي ﷺ ويقول له ملك موكّل بقبره: يا محمد هذا فلان بن فلان قد صلى عليك','أن يرد الله للنبي ﷺ روحه ليرد السلام علي','أن تصلي علي الملائكة','أن تزكو نفسي ويطهر قلبي','أن يزول همي ويغفر ذنبي','أن أكون أولى الناس بالنبي ﷺ يوم القيامة','أن أكون من أقرب الناس منزلة بالنبي ﷺ يوم القيامة','حتى لا يكون المجلس حسرة علي يوم القيامة','البعد عن الاتصاف بالبخل لمن لم يصل عليه ﷺ عند ذكره','أن من خطئ الصلاة على النبي ﷺ خطئ طريق الجنة','النجاة من دعوة النبي ﷺ وجبريل عليه السلام بالبعد في النار على من لم يصلّ عليه','أن يستجيب الله دعائي']}
+};
+function nvOpen(k){const d=NV[k];if(!d)return;const pg=document.getElementById('nvPage');
+  document.getElementById('nvT').textContent=d.t;const q=document.getElementById('nvQ');q.textContent=d.q;q.hidden=!d.q;
+  document.getElementById('nvSub').textContent=d.sub;
+  const ol=document.getElementById('nvList');ol.innerHTML='';d.items.forEach((t,i)=>{const li=document.createElement('li');li.style.setProperty('--i',i);const n=document.createElement('b');n.textContent=(i+1).toLocaleString('ar-EG');const sp=document.createElement('span');sp.textContent=t;li.append(n,sp);ol.appendChild(li);});
+  pg.dataset.k=k;pg.classList.add('show');pg.setAttribute('aria-hidden','false');pg.scrollTop=0;document.body.style.overflow='hidden';try{history.pushState({nv:1},'');}catch(e){}}
+function nvHide(){const pg=document.getElementById('nvPage');pg.classList.remove('show');pg.setAttribute('aria-hidden','true');if(!document.querySelector('.ist-page.show'))document.body.style.overflow='';}
+function nvClose(){if(history.state&&history.state.nv)history.back();else nvHide();}
+window.addEventListener('popstate',()=>{const pg=document.getElementById('nvPage');if(pg&&pg.classList.contains('show'))nvHide();});
 </script>
 </body>
 </html>
