@@ -1010,6 +1010,14 @@ html[data-mode="dark"] .rj-hero .sh-v p{color:#3f2a14!important;text-shadow:none
 
 .rj-hero .sh-sub{margin:-.6cqw 0 0;font-family:ArslanWessam,serif;font-size:3.3cqw;line-height:1.1;color:#7a4a22}
 .rj-hero .sh-sub b{font-family:Amiri,serif;font-weight:400;font-size:.8em}
+/* عداد الصلاة داخل الهيدر (يمين تحت) */
+.rj-hero .sl-in{position:absolute;right:3%;bottom:4%;width:38%;margin:0;z-index:5}
+.rj-hero .sl-in .ip{background:rgba(255,252,244,.94)!important;border:none!important;border-radius:999px!important;padding:1.3cqw 2.6cqw!important;gap:1.6cqw!important;font-size:2.8cqw!important;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.rj-hero .sl-in .ip .lb{color:#5b4a2e;white-space:nowrap}
+.rj-hero .sl-in .ip .mb{height:1.2cqw!important}
+.rj-hero .sl-in .ip b{font-size:2.8cqw}
+html[data-mode="dark"] .rj-hero .sl-in .ip{background:rgba(20,32,64,.85)!important}
+html[data-mode="dark"] .rj-hero .sl-in .ip .lb{color:#f1e6c8}
 /* مؤقتاً: زر الشمس/القمر مخفي */
 .rj-lamp{display:none!important}
 </style>
@@ -1022,10 +1030,10 @@ html[data-mode="dark"] .rj-hero .sh-v p{color:#3f2a14!important;text-shadow:none
         <div class="sg" role="button" tabindex="0" aria-label="رحلة رجب وشعبان ورمضان" onclick="event.stopPropagation();rjJourney()" onkeydown="if(event.key==='Enter')rjJourney()"><b id="banT" hidden></b><span id="jrCd"></span><i class="sg-go" aria-hidden="true">‹</i></div>
     <div class="tx"><h1 class="sh-t"><span>شهر القرّاء</span></h1><div class="hj-sign" id="hjBadge" aria-label="التاريخ الهجري"></div>
       </div>
+    <div class="sl-bar sl-in"><div class="row2 one sl-row"><div class="ip" onclick="event.stopPropagation();istOpen()" role="button"><span class="lb">الصلاة على الحبيب ﷺ</span><span class="mb"><i id="istBar2"></i></span><b id="istPill">0%</b></div></div></div>
   </div>
 
 </div>
-<div class="sl-bar"><div class="row2 one sl-row"><div class="ip" onclick="event.stopPropagation();istOpen()" role="button"><span class="lb">الصلاة على الحبيب ﷺ</span><span class="mb"><i id="istBar2"></i></span><b id="istPill">0%</b></div></div></div>
 <div class="nv-bar"><button type="button" class="nv-open" onclick="nvOpen('quran')"><span>📖 نوايا قراءة القرآن</span><i aria-hidden="true">‹</i></button></div>
 <div id="chBox"></div>
 <div class="ios-guide" id="iosGuide" hidden>
