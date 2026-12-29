@@ -922,17 +922,17 @@ html[data-mode="dark"] .ip-grp .gt a{background:rgba(20,30,64,.85);color:#f0a99f
 .ip-grp .gt{font-size:3.9cqw!important;margin-top:1.2cqw!important}.ip-grp .gt .gdi{font-size:3cqw;opacity:.8}.ip-grp .gt b{font-size:4.6cqw}
 .ip-grp .gd{font-size:3.9cqw!important;margin-top:1.2cqw!important;text-align:center}.ip-grp .gd b{font-size:4.8cqw}
 html[data-mode="dark"] .ip-grp .gn{color:#efe4cc!important}html[data-mode="dark"] .ip-grp #istGoalLine span,html[data-mode="dark"] .ip-grp .gd b{color:#b5dca8}html[data-mode="dark"] .ip-grp .gd{color:#e6dac2}
-/* ===== شعبان: الكلام بالسما الفاضية يمين الصورة ===== */
+/* ===== شعبان: الكلام بالنص على السما فوق المصحف ===== */
 .rj-hero .sg{display:none!important}
 .rj-hero{border-color:#cfe6de!important}
-.rj-hero .tx{left:44%!important;right:auto!important;width:50%!important;top:7%!important;height:68%!important;transform:none!important;gap:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important}
-.rj-hero .sh-t{font-family:ArefRuqaa,serif!important;font-weight:700;color:#2e5a3c;font-size:10cqw;line-height:1.1;margin:0;padding:0}
-.rj-hero .sh-s{font-family:ArefRuqaa,serif!important;font-weight:700;color:#b05f2e;font-size:4.8cqw;line-height:1.3;margin:0;padding:0}
-.rj-hero .sh-v{margin-top:1.4cqw;padding-top:1.3cqw;border-top:1px solid rgba(46,90,60,.25);width:74%;text-align:center}
-.rj-hero .sh-v p{margin:0;font-family:ArefRuqaa,serif!important;font-weight:700;color:#3d4a3f;font-size:3.6cqw;line-height:1.55;white-space:nowrap}
-.rj-hero .tx .hj-sign{position:absolute!important;left:-41cqw!important;top:40.5cqw!important;transform:none!important;margin:0!important;background:rgba(255,252,244,.94)!important;color:#5b4a2e!important;font-size:2.8cqw!important;font-weight:700;padding:.6cqw 2.2cqw!important;border-radius:999px!important;border:none!important;box-shadow:0 1px 3px rgba(0,0,0,.12)!important}
+.rj-hero .tx{left:5%!important;right:auto!important;width:90%!important;top:5%!important;height:36%!important;transform:none!important;gap:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important}
+.rj-hero .sh-t{font-family:ArefRuqaa,serif!important;font-weight:700;color:#24563a;font-size:7.6cqw;line-height:1.05;margin:0;padding:0;text-shadow:0 1px 6px rgba(255,255,255,.55)}
+.rj-hero .sh-s{font-family:ArefRuqaa,serif!important;font-weight:700;color:#a4532a;font-size:3.6cqw;line-height:1.3;margin:0;padding:0;text-shadow:0 1px 5px rgba(255,255,255,.6)}
+.rj-hero .sh-v{margin-top:.8cqw;padding-top:.8cqw;border-top:1px solid rgba(36,86,58,.28);text-align:center}
+.rj-hero .sh-v p{margin:0;font-family:ArefRuqaa,serif!important;font-weight:700;color:#2b3a30;font-size:3cqw;line-height:1.4;white-space:nowrap;text-shadow:0 1px 5px rgba(255,255,255,.6)}
+.rj-hero .sh-sep{font-style:normal;color:#b08a3a;margin:0 1.6cqw;font-size:2.6cqw}
+.rj-hero .tx .hj-sign{position:absolute!important;left:-2cqw!important;top:40cqw!important;transform:none!important;margin:0!important;background:rgba(255,252,244,.94)!important;color:#5b4a2e!important;font-size:2.8cqw!important;font-weight:700;padding:.6cqw 2.2cqw!important;border-radius:999px!important;border:none!important;box-shadow:0 1px 3px rgba(0,0,0,.12)!important}
 .rj-hero .tx .row2{position:absolute!important;top:38cqw!important;left:auto!important;right:-2.5cqw!important;transform:none;width:39cqw!important;margin:0!important}
-.rj-lamp{right:auto!important;left:1.5%!important}
 /* ===== زر الوضع الليلي: حبّة شمس/هلال ===== */
 .rj-lamp{left:2.5%!important;right:auto!important;top:4%!important;width:14cqw!important;height:7cqw!important;padding:0!important;border-radius:999px!important;background:rgba(255,252,242,.94)!important;box-shadow:0 1px 4px rgba(0,0,0,.15)!important;display:block!important;animation:none!important;transform:none!important}
 .rj-lamp .cord,.rj-lamp .bulb{display:none!important}
@@ -956,7 +956,7 @@ html[data-mode="dark"] .rj-lamp .tg-moon{opacity:0}
   <div class="rj-hero" id="rjBan">
     <button type="button" class="rj-lamp" id="rjLamp" aria-label="تشغيل الوضع الليلي" aria-pressed="false" onclick="event.stopPropagation();if(event.detail===0)lampToggle()"><span class="tg-ic tg-sun" aria-hidden="true">☀</span><span class="tg-ic tg-moon" aria-hidden="true">☾</span><i class="tg-knob" aria-hidden="true"></i></button>
         <div class="sg" role="button" tabindex="0" aria-label="رحلة رجب وشعبان ورمضان" onclick="event.stopPropagation();rjJourney()" onkeydown="if(event.key==='Enter')rjJourney()"><b id="banT" hidden></b><span id="jrCd"></span><i class="sg-go" aria-hidden="true">‹</i></div>
-    <div class="tx"><h1 class="sh-t">شعبان</h1><p class="sh-s">شهر القرّاء</p><div class="sh-v"><p>مضى رجبٌ وما أحسنتَ فيهِ</p><p>وهذا شهرُ شعبانَ المباركْ</p></div><div class="hj-sign" id="hjBadge" aria-label="التاريخ الهجري"></div>
+    <div class="tx"><h1 class="sh-t">شعبان</h1><p class="sh-s">شهر القرّاء</p><div class="sh-v"><p>مضى رجبٌ وما أحسنتَ فيهِ<i class="sh-sep">۞</i>وهذا شهرُ شعبانَ المباركْ</p></div><div class="hj-sign" id="hjBadge" aria-label="التاريخ الهجري"></div>
       <div class="row2 one"><div class="ip" onclick="event.stopPropagation();istOpen()" role="button"><span class="lb">الصلاة على الحبيب ﷺ</span><span class="mb"><i id="istBar2"></i></span><b id="istPill">0%</b></div></div></div>
   </div>
 
