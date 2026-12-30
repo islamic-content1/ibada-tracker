@@ -372,7 +372,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#1e4a30;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2026.12.30.22";
+window.APP_VERSION = "2026.12.30.24";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1059,10 +1059,13 @@ html:not([data-mode="dark"]){--done-bg:#e1f0f3;--done-border:#7fb7c5;--done-text
 .nv-tabs button{flex:1;border:0;background:transparent;border-radius:10px;padding:9px 6px;font-weight:800;font-size:14px;color:var(--mu);cursor:pointer}
 .nv-tabs button.on{background:#fff;color:var(--primary-dark);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 html[data-mode="dark"] .nv-tabs button.on{background:#24305a;color:#f3dfa2}
-.nv-page{background:linear-gradient(180deg,#e3f0f3 0,#fbf6ec 40%)!important}
+.nv-page{background:#fdf5ea url(files/shaban/bg-niya.webp?v=1) center top/cover no-repeat fixed!important}
 html[data-mode="dark"] .nv-page{background:linear-gradient(180deg,#0f1b3a 0,#141b2c 40%)!important}
 html:not([data-mode="dark"]) .nv-head h2{color:var(--primary-dark)!important}
 html:not([data-mode="dark"]) .nv-list li b{background:var(--primary-light)!important;color:var(--primary)!important}
+/* فوتر شعبان: شط البحيرة */
+.rj-foot{aspect-ratio:3/1!important;background-image:url(files/shaban/foot-lake.webp?v=1)!important;background-position:center bottom!important;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 40%);mask-image:linear-gradient(180deg,transparent 0,#000 40%)}
+html[data-mode="dark"] .rj-foot{background-image:url(files/shaban/foot-lake.webp?v=1)!important;filter:brightness(.6) saturate(.85)!important}
 /* مؤقتاً: زر الشمس/القمر مخفي */
 .rj-lamp{display:none!important}
 </style>
