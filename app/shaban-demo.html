@@ -372,7 +372,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#1f5568;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2026.12.30.32";
+window.APP_VERSION = "2026.12.30.33";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1079,6 +1079,14 @@ html:not([data-mode="dark"]) .btn-send{background:#4f9cb3!important;border-color
 /* الرسائل المنبثقة: كحلي لابق للصفحة */
 html:not([data-mode="dark"]) #toast{background:#1f3b4d!important;color:#fdf7ec!important;box-shadow:0 6px 18px rgba(31,59,77,.3)}
 html:not([data-mode="dark"]) .status-bar.ok{background:#e1f0f3!important;color:#1f5568!important;border-color:#7fb7c5!important}
+/* صفحة الصلاة على الحبيب: خلفية المدينة المنورة */
+.ist-page{background:linear-gradient(180deg,#fdf6ea 0,#fbe9d6 55%,#f4c9a0 100%)!important}
+.ip-scene.rjld{background-image:url(files/shaban/bg-madina.webp?v=1)!important;background-size:cover!important;background-position:center bottom!important}
+/* البيت عالسما مباشرة بدون بطاقة */
+.ip-sign.sl-sign .sl-verse{background:none!important;box-shadow:none!important;padding:0!important}
+.ip-sign.sl-sign{top:7.5%!important;left:3%!important;width:94%!important}
+.sl-verse p{font-size:6.4cqw!important;color:#8a4a1e!important;text-shadow:0 0 1.2cqw rgba(255,248,232,.95),0 0 3cqw rgba(255,240,215,.8)!important}
+.sl-verse p+p{color:#1f5568!important}
 /* مؤقتاً: زر الشمس/القمر مخفي */
 .rj-lamp{display:none!important}
 </style>
@@ -1209,7 +1217,7 @@ html:not([data-mode="dark"]) .status-bar.ok{background:#e1f0f3!important;color:#
   <div class="jr-cd"><span id="jrCd2"></span><div class="rj-bar"><i id="jrBar"></i></div></div>
 </div></div>
 <div id="istPage" class="ist-page" aria-hidden="true"><div class="ip-scene">
-  <button type="button" class="ip-back" onclick="istClose()">رجوع ←</button>
+  <button type="button" class="ip-back nv-back" onclick="istClose()" aria-label="رجوع"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M19 12H6M11 6.5L5.5 12 11 17.5" fill="none" stroke="url(#nvArG)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <div class="ip-sign sl-sign"><div class="sl-verse"><p>كريمٌ رسولُ اللهِ واللهُ أكرمُ</p><p>فهل فقيرٌ بين الكريمين يُحرمُ؟!</p></div></div>
   <div class="ip-grp">
     <div class="gp"><span>صلاتي على الحبيب ﷺ</span><b id="istPct">0%</b></div>
