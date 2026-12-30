@@ -9,7 +9,7 @@
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>شعبان — تجريبي</title>
-<link rel="manifest" href="rajab-demo.webmanifest">
+<link rel="manifest" href="shaban-demo.webmanifest">
 <script>
 // ملف التثبيت حسب الرابط الحالي (كود المجموعة / رمز الآنسة)
 (function(){
@@ -361,7 +361,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="برنامج عبادة">
-<meta name="theme-color" content="#2e6b46">
+<meta name="theme-color" content="#2a6f85">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✓</text></svg>">
 <link rel="apple-touch-icon" href="icon.png">
 
@@ -372,7 +372,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#1e4a30;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2026.12.30.24";
+window.APP_VERSION = "2026.12.30.25";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1066,6 +1066,13 @@ html:not([data-mode="dark"]) .nv-list li b{background:var(--primary-light)!impor
 /* فوتر شعبان: شط البحيرة */
 .rj-foot{aspect-ratio:3/1!important;background-image:url(files/shaban/foot-lake.webp?v=1)!important;background-position:center bottom!important;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 40%);mask-image:linear-gradient(180deg,transparent 0,#000 40%)}
 html[data-mode="dark"] .rj-foot{background-image:url(files/shaban/foot-lake.webp?v=1)!important;filter:brightness(.6) saturate(.85)!important}
+/* زر إرسال نتائجي أفتح */
+html:not([data-mode="dark"]) .btn-send{background:#4f9cb3!important;border-color:#4f9cb3!important}
+/* الفوتر: البحيرة أعلى */
+.rj-foot{background-position:center 75%!important;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%)!important;mask-image:linear-gradient(180deg,transparent 0,#000 14%)!important;aspect-ratio:2.5/1!important;background-size:125% auto!important;background-position:center bottom!important}
+/* صفحة النوايا: الحديث فوق التبويبات، والرجوع سهم بس */
+.nv-top-q{font-family:ArefRuqaa,serif!important;font-weight:700;color:#9a5a2c;font-size:20px;line-height:1.6;text-align:center;margin:0 0 14px}
+.nv-back{font-size:20px!important;padding:6px 14px!important;line-height:1}
 /* مؤقتاً: زر الشمس/القمر مخفي */
 .rj-lamp{display:none!important}
 </style>
@@ -1259,7 +1266,8 @@ html[data-mode="dark"] .rj-foot{background-image:url(files/shaban/foot-lake.webp
   <a class="ia-skip" id="iaSkip" role="button" tabindex="0" onclick="istAskClose()">لاحقاً</a>
 </div></div>
 <div id="nvPage" class="nv-page" aria-hidden="true"><div class="nv-in">
-  <button type="button" class="ip-back nv-back" onclick="nvClose()">رجوع ←</button>
+  <button type="button" class="ip-back nv-back" onclick="nvClose()" aria-label="رجوع">→</button>
+  <p class="nv-top-q">«تعلّموا النيّةَ، فإنّها أبلغُ من العملِ»</p>
   <div class="nv-tabs" role="tablist"><button type="button" role="tab" data-k="salawat" onclick="nvRender('salawat')">الصلاة على الحبيب ﷺ</button><button type="button" role="tab" data-k="quran" onclick="nvRender('quran')">قراءة القرآن</button></div>
   <div class="nv-head"><h2 id="nvT"></h2><p class="nv-q" id="nvQ"></p><p class="nv-sub" id="nvSub"></p></div>
   <ol class="nv-list" id="nvList"></ol>
@@ -1320,7 +1328,7 @@ function updateThemeColor(){
   const mode=document.documentElement.dataset.mode==='dark'?'dark':'light';
   const theme=document.documentElement.dataset.theme||'green';
   const meta=document.querySelector('meta[name="theme-color"]');
-  const colors={green:"#3f8656",rose:'#a44763',blue:'#376f9b',purple:'#7652a6',beige:'#80654a'};
+  const colors={green:"#2a6f85",rose:'#a44763',blue:'#376f9b',purple:'#7652a6',beige:'#80654a'};
   const color=mode==='dark'?'#2c3036':(colors[theme]||colors.green);
   if(meta)meta.setAttribute('content',color);
   document.documentElement.style.background=color=== '#2c3036' ? '#2c3036' : getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
@@ -2439,7 +2447,7 @@ function usePastedLink(param,store){
 <script>
 // صفحات النوايا (القرآن، والصلاة على الحبيب ﷺ): النصوص زي ما هي بالكتاب، بدون نقطة بالآخر
 const NV={
- quran:{t:'نوايا قراءة القرآن الكريم وحفظه',q:'«تعلّموا النيّةَ، فإنّها أبلغُ من العملِ»',sub:'عند تلاوة القرآن وحفظه أنوي..',items:[
+ quran:{t:'نوايا قراءة القرآن الكريم وحفظه',q:'',sub:'عند تلاوة القرآن وحفظه أنوي..',items:[
   'أن أنال محبة الله ورسوله','أنّ تعلُّم آية أفضل من الحصول على ناقة أو ما يساويها من المال','أن أرزق بكل حرف عشر حسنات','أن يشفع لي يوم القيامة','أن يكتب الله لي به الرفعة','أن يكون سببا لنجاتي من الضلال والهلاك فهو حبل الله الممدود من السماء إلى الأرض','أنه نور في الأرض وذخر في السماء','أن أكون من خير الناس وهم من تعلم القرآن وعلمه','أن أكون مع السفرة الكرام البررة','أن قارئ القرآن لا يرد إلى أرذل العمر','أن ألبس تاج الوقار وحلة الكرامة ويرضى الله عني','أن ألبس والداي تاجا من نور وحلة الجنة','أن أكون من أهل الله وخاصته','أن لا يحرقني الله في النار']},
  salawat:{t:'نوايا الصلاة والسلام على حبيبنا محمد ﷺ',q:'',sub:'عندما أصلي وأسلم عليه ﷺ أنوي:',items:[
   'أن يصلي الله علي عشر صلوات ويرفعني عشر درجات ويكتب لي عشر حسنات ويمحو عني عشر سيئات','أن تبلغ الملائكة صلاتي وسلامي إلى النبي ﷺ ويقول له ملك موكّل بقبره: يا محمد هذا فلان بن فلان قد صلى عليك','أن يرد الله للنبي ﷺ روحه ليرد السلام علي','أن تصلي علي الملائكة','أن تزكو نفسي ويطهر قلبي','أن يزول همي ويغفر ذنبي','أن أكون أولى الناس بالنبي ﷺ يوم القيامة','أن أكون من أقرب الناس منزلة بالنبي ﷺ يوم القيامة','حتى لا يكون المجلس حسرة علي يوم القيامة','البعد عن الاتصاف بالبخل لمن لم يصل عليه ﷺ عند ذكره','أن من خطئ الصلاة على النبي ﷺ خطئ طريق الجنة','النجاة من دعوة النبي ﷺ وجبريل عليه السلام بالبعد في النار على من لم يصلّ عليه','أن يستجيب الله دعائي']}
