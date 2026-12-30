@@ -372,7 +372,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#1f5568;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2026.12.30.52";
+window.APP_VERSION = "2026.12.30.53";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1124,7 +1124,16 @@ html:not([data-mode="dark"]){--done-bg:#fcdcbf!important;--done-border:#e08a4c!i
 a.note-link{display:inline-block;margin-top:2px;padding:7px 18px;border-radius:999px;background:var(--primary);color:#fff!important;text-decoration:none;font-weight:800}
 /* ===== ختماتي ===== */
 .kh-btn .kh-img{width:26px;height:26px;display:block;object-fit:contain}
-.kh-page{background:#fdf5ea url(files/shaban/bg-niya.webp?v=1) center top/cover no-repeat fixed!important}
+/* خلفية النوايا ثابتة ورا المحتوى (بتشتغل كمان على الآيفون) */
+.nv-page,.kh-page{background:#fdf5ea!important}
+.nv-page::before{content:"";position:fixed;inset:0;z-index:-1;background:url(files/shaban/bg-niya.webp?v=1) center/cover no-repeat;pointer-events:none}
+.nv-page>.nv-in{position:relative;z-index:0}
+html[data-mode="dark"] .nv-page::before{display:none}
+/* تصفّح أيام خُلُق القرآن (للتجربة) */
+.ak-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
+.ak-nav button{border:1px solid #efd9c0;background:rgba(255,251,243,.92);color:var(--primary-dark);font-weight:800;border-radius:999px;padding:7px 14px;cursor:pointer;font-size:14px}
+.ak-nav button:disabled{opacity:.35}
+.ak-nav span{font-size:13px;font-weight:700;color:var(--mu)}
 .kh-in{text-align:center;min-height:100%;box-sizing:border-box}
 .kh-hero{width:120px;height:120px;margin:6px auto 4px;display:block;filter:drop-shadow(0 8px 14px rgba(120,60,20,.25))}
 .kh-lbl{font-weight:800;color:var(--mu);font-size:16px}
@@ -1366,6 +1375,7 @@ a.note-link{display:inline-block;margin-top:2px;padding:7px 18px;border-radius:9
   <div class="ak-count"><b id="akCount">0</b><span>آية تدبّرتها وطبّقتها من ٣٠</span><i class="ak-bar"><i id="akBar"></i></i></div>
   <p class="nv-top-q">«كان خُلُقُه القرآن» ﷺ</p>
   <p class="ak-sub">كل يوم آية من جزء، وخُلُق نتعلّمه منها ونطبّقه</p>
+  <div class="ak-nav"><button type="button" onclick="akGo(-1)" id="akPrev">→ السابق</button><span>تجربة: تنقّلي بين الأيام</span><button type="button" onclick="akGo(1)" id="akNext">التالي ←</button></div>
   <div class="ak-card" id="akToday"></div>
   <details class="ak-past" id="akPastBox"><summary>الأيام اللي فاتت</summary><div id="akPast"></div></details>
   <div class="kh-box">
@@ -2703,7 +2713,9 @@ function akPaint(){const n=akDone().length;const p=document.getElementById('khPi
 function akCard(o,isToday){const done=akDone().includes(o.j);
   return '<span class="ak-tag">اليوم '+o.j+' · الجزء '+o.j+'</span><div class="ak-k">'+o.k+'</div><p class="ak-ayah">﴿'+o.t+'﴾</p><div class="ak-ref">'+o.s+': '+o.a+'</div><p class="ak-row"><b>طبّقيها اليوم: </b>'+o.ap+'</p><p class="ak-en">'+o.en+'</p>'+
   '<button type="button" class="ak-done'+(done?' on':'')+'" onclick="akToggle('+o.j+')">'+(done?'طبّقتها ✓':'طبّقتها')+'</button>';}
-function akRender(){const d=akDay();const t=AKHLAQ.find(o=>o.j===d);document.getElementById('akToday').innerHTML=akCard(t,true);
+let akView=0;
+function akGo(k){akView=Math.min(30,Math.max(1,(akView||akDay())+k));akRender();}
+function akRender(){const d=akView||akDay();const pv=document.getElementById('akPrev'),nx=document.getElementById('akNext');if(pv)pv.disabled=d<=1;if(nx)nx.disabled=d>=30;const t=AKHLAQ.find(o=>o.j===d);document.getElementById('akToday').innerHTML=akCard(t,true);
   const past=AKHLAQ.filter(o=>o.j<d).reverse();document.getElementById('akPastBox').hidden=!past.length;
   document.getElementById('akPast').innerHTML=past.map(o=>'<div class="ak-card">'+akCard(o,false)+'</div>').join('');akPaint();}
 function akToggle(j){let a=akDone();if(a.includes(j))a=a.filter(x=>x!==j);else{a.push(j);try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}}try{_ls.setItem(AK_KEY,JSON.stringify(a))}catch(e){}akRender();}
