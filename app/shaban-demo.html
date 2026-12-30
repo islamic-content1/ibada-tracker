@@ -372,7 +372,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#1f5568;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2026.12.30.33";
+window.APP_VERSION = "2026.12.30.36";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1087,6 +1087,21 @@ html:not([data-mode="dark"]) .status-bar.ok{background:#e1f0f3!important;color:#
 .ip-sign.sl-sign{top:7.5%!important;left:3%!important;width:94%!important}
 .sl-verse p{font-size:6.4cqw!important;color:#8a4a1e!important;text-shadow:0 0 1.2cqw rgba(255,248,232,.95),0 0 3cqw rgba(255,240,215,.8)!important}
 .sl-verse p+p{color:#1f5568!important}
+/* صفحة الصلاة: بدون مسبحة، وكل الكبسات بالسما فوق القبة */
+#istPage .tsb,#istPage .tsb-row{display:none!important}
+/* الصفحة بتنعرض كاملة على قد الشاشة بدون سكرول */
+#istPage .ip-scene{aspect-ratio:auto!important;height:100vh!important;height:100dvh!important;min-height:560px}
+#istPage{overflow:hidden!important}
+.sl-verse p{font-size:7.4cqw!important;white-space:nowrap;line-height:1.45!important}
+/* المحتوى مرتب فوق بعض بالسما، والقبة تحت بالخلفية */
+#istPage .ip-scene{display:flex!important;flex-direction:column;align-items:center;padding:calc(16cqw + env(safe-area-inset-top)) 0 0;box-sizing:border-box}
+#istPage .ip-sign.sl-sign,#istPage .ip-grp,#istPage .ip-out,#istPage .nv-btn2{position:static!important;transform:none!important;top:auto!important;left:auto!important;right:auto!important;height:auto!important}
+#istPage .ip-sign.sl-sign{width:100%!important;margin:0 0 3cqw}
+#istPage .ip-grp{width:80%;margin:0 0 3.5cqw}
+#istPage .ip-out{width:86%;margin:0 0 3.5cqw}
+#istPage .nv-btn2{margin:0!important}
+/* شاشات أقصر: نضغط المسافات عشان ما نغطي القبة */
+@media (max-height:760px){#istPage .ip-scene{padding-top:calc(13cqw + env(safe-area-inset-top))}#istPage .sl-verse p{font-size:6.6cqw!important}#istPage .ip-sign.sl-sign{margin-bottom:1.5cqw}#istPage .ip-grp,#istPage .ip-out{margin-bottom:2cqw}#istPage .ip-grp .gt{margin-top:.5cqw}}
 /* مؤقتاً: زر الشمس/القمر مخفي */
 .rj-lamp{display:none!important}
 </style>
