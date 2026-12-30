@@ -372,7 +372,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#1f5568;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2026.12.30.45";
+window.APP_VERSION = "2026.12.30.46";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1119,6 +1119,11 @@ td.cc{background:#fcecdd!important;color:#8f4318!important}
 html:not([data-mode="dark"]){--done-bg:#fcdcbf!important;--done-border:#e08a4c!important;--done-text:#8f4318!important;--gL:#fcdcbf;--gM:#e08a4c;--miss-bg:#d9e9f6!important;--miss-border:#6f9fcf!important;--miss-text:#2f5f93!important}
 /* أزرار بديل/ملاحظة/ملف: الكلمة بس بدون أيقونة */
 .ic-img{display:none!important}
+/* صفوف القرآن مميزة بلون دهبي */
+tr.qr-row td.cc{background:#f6e3a8!important;color:#7a5410!important}
+tr.qr-row td.ic,tr.qr-row td.pc{background:#fdf6dc!important}
+html[data-mode="dark"] tr.qr-row td.cc{background:#5a4a1e!important;color:#f6e3a8!important}
+html[data-mode="dark"] tr.qr-row td.ic,html[data-mode="dark"] tr.qr-row td.pc{background:#3a3424!important}
 /* مؤقتاً: زر الشمس/القمر مخفي */
 .rj-lamp{display:none!important}
 </style>
@@ -1607,6 +1612,9 @@ function build(){
   // الصفوف المعروضة بالجدول الأساسي: بدون البونص، والأذكار الثلاثة بصف واحد
   const mainRows=ROWS.map((r,ri)=>ri).filter(ri=>!ROWS[ri].hidden&&!ROWS[ri].bonus&&!(AZKAR_TRIO&&(ri===1||ri===2)));
   const bonusRows=ROWS.map((r,ri)=>ri).filter(ri=>!ROWS[ri].hidden&&ROWS[ri].bonus);
+  // سماع قرآن بينعرض تحت حفظ قرآن (ترتيب العرض بس)
+  {const m=mainRows.findIndex(i=>ROWS[i].ibada==='سماع قرآن'),h=mainRows.findIndex(i=>ROWS[i].ibada==='حفظ قرآن');
+   if(m>=0&&h>=0){const [ri]=mainRows.splice(m,1);mainRows.splice(mainRows.findIndex(i=>ROWS[i].ibada==='حفظ قرآن')+1,0,ri);}}
   // Place repentance next to the existing need prayer in display order only.
   [mainRows,bonusRows].forEach(indices=>{
     const h=indices.findIndex(i=>ROWS[i].ibada==='ركعتين حاجة');
@@ -1660,7 +1668,7 @@ function build(){
   // الجدول الأساسي
   let lastCat='';
   mainRows.forEach(ri=>{
-    const r=ROWS[ri];const tr=document.createElement('tr');
+    const r=ROWS[ri];const tr=document.createElement('tr');if(r.cat==='القرآن')tr.classList.add('qr-row');
     if(r.cat!==lastCat){
       const td=document.createElement('td');td.className='cc';td.rowSpan=mainRows.filter(x=>ROWS[x].cat===r.cat).length;
       td.innerHTML='<span class="cat-v">'+(abbr[r.cat]||r.cat)+'</span>';tr.appendChild(td);lastCat=r.cat;
@@ -1700,7 +1708,7 @@ function build(){
     categories.forEach(cat=>{
       const indices=grouped.get(cat);
       indices.forEach((ri,i)=>{
-        const r=ROWS[ri],tr=document.createElement('tr');
+        const r=ROWS[ri],tr=document.createElement('tr');if(r.cat==='القرآن')tr.classList.add('qr-row');
         if(i===0){
           const label=document.createElement('td');label.className='cc';label.rowSpan=indices.length;
           const title=document.createElement('span');title.className='cat-v';title.textContent=abbr[cat]||cat;
@@ -1998,6 +2006,10 @@ function rjPatchCfg(cfg){
   // Rajab-only replacement alternatives. Keep all point values and row indices intact.
   const alternatives={"ثلث البقرة":{"badil":"صيغ الحوقلة ٣ مرات"},"جزء قرآن":{"badil":"١٠٠ بسملة مع دعائها"},"ركعتين حاجة":{"badil":"دعاء الكرب ١٠ مرات للحاجة والتوبة معاً (١٠ مرات بالمجموع، وليس لكل واحدة)","badilText":["إلهي: كيف أدعوك وأنا أنا وأنت أنت، وكيف أقطع رجائي منك وأنت أنت.","إلهي: إن لم أسألك فتعطني، فمن ذا الذي أسأل فيعطيني.","إلهي: إن لم أدعك فتستجيب لي، فمن ذا الذي أدعوه فيستجيب لي.","إلهي: إن لم أتضرع إليك فترحمني، فمن ذا الذي أتضرع إليه فيرحمني.","إلهي: وكما فرقت البحر لموسى، فنجيته من الغرق، فصل وسلم يا رب على محمد وآل محمد، ونجني مما أنا فيه من كرب بفرج منك عاجل غير آجل برحمتك يا أرحم الراحمين."]},"ركعتين توبة":{"badil":"دعاء الكرب ١٠ مرات للحاجة والتوبة معاً (١٠ مرات بالمجموع، وليس لكل واحدة)","badilText":["إلهي: كيف أدعوك وأنا أنا وأنت أنت، وكيف أقطع رجائي منك وأنت أنت.","إلهي: إن لم أسألك فتعطني، فمن ذا الذي أسأل فيعطيني.","إلهي: إن لم أدعك فتستجيب لي، فمن ذا الذي أدعوه فيستجيب لي.","إلهي: إن لم أتضرع إليك فترحمني، فمن ذا الذي أتضرع إليه فيرحمني.","إلهي: وكما فرقت البحر لموسى، فنجيته من الغرق، فصل وسلم يا رب على محمد وآل محمد، ونجني مما أنا فيه من كرب بفرج منك عاجل غير آجل برحمتك يا أرحم الراحمين."]},"ركعات ضحى":{"badil":"ورد يا لطيف"},"ركعات أوابين":{"badil":"دعاء الطائف ١٠ مرات","badilText":["اللهم إني أشكو إليك ضعف قوّتي وقلة حيلتي وهواني على الناس يا أرحم الراحمين أنت رب المستضعفين وأنت ربي إلى من تكلني إلى بعيد يتجهّمني أو إلى عدوّ ملكته أمري","إن لم يكن بك عليّ غضب فلا أبالِ ولكن عافيتك هي أوسع لي، أعوذ بنور وجهك الذي أشرقت له الظلمات، وصلح عليه أمر الدنيا والآخرة، مِن أن تُنزِل بي غضبك أو تُحِلَّ علي سخطك،","لك العتبى حتى ترضى، ولا حول ولا قوة إلا بك"]}};
   R.forEach(r=>{if(Object.prototype.hasOwnProperty.call(alternatives,r.ibada))Object.assign(r,alternatives[r.ibada]);});
+  // شعبان: صفوف القرآن الجديدة (بتنضاف بالآخر عشان ما تتغير أرقام الصفوف المحفوظة)
+  if(find('سماع قرآن')<0)R.push({cat:'القرآن',ibada:'سماع قرآن',pts:3});
+  if(find('تدبّر قرآن')<0)R.push({cat:'القرآن',ibada:'تدبّر قرآن',pts:5,bonus:true});
+  cfg.IBADA_NOTES['تدبّر قرآن']='مثل: سماع تفسير، تعلّم معنى جديد، أو درس عن القرآن';
   cfg.ROWS=R;return cfg;
 }
 function applyConfig(cfg){
