@@ -372,7 +372,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#1f5568;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2026.12.30.37";
+window.APP_VERSION = "2026.12.30.38";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1099,6 +1099,14 @@ html:not([data-mode="dark"]) .status-bar.ok{background:#e1f0f3!important;color:#
 #istPage .ip-sign.sl-sign{width:100%!important;margin:0 0 3cqw}
 #istPage .ip-grp{width:80%;margin:0 0 3.5cqw}
 #istPage .ip-out{width:86%;margin:0 0 3.5cqw}
+#istPage .ip-scene{padding-top:calc(13cqw + env(safe-area-inset-top))!important}
+#istPage .ip-sign.sl-sign{margin-bottom:1.5cqw!important}
+#istPage .ip-grp .gn{font-size:5cqw!important;margin-top:1.5cqw}
+#istPage .ip-grp .gn b,#istPage .ip-grp .gn span{font-size:inherit}
+#istPage .ip-grp .gt{font-size:4.4cqw!important;margin-top:1cqw}
+#istPage .ip-out .qc{flex-wrap:wrap;justify-content:center}
+#istPage .ip-out .qc button{flex:1 1 28%}
+#istPage .ip-out .qc button:last-child{flex:0 0 46%;margin-top:.5cqw}
 #istPage .nv-btn2{margin:0!important;position:absolute!important;left:50%!important;transform:translateX(-50%)!important;top:auto!important;bottom:calc(4.5% + env(safe-area-inset-bottom))!important}
 /* شاشات أقصر: نضغط المسافات عشان ما نغطي القبة */
 @media (max-height:760px){#istPage .ip-scene{padding-top:calc(13cqw + env(safe-area-inset-top))}#istPage .sl-verse p{font-size:6.6cqw!important}#istPage .ip-sign.sl-sign{margin-bottom:1.5cqw}#istPage .ip-grp,#istPage .ip-out{margin-bottom:2cqw}#istPage .ip-grp .gt{margin-top:.5cqw}}
