@@ -372,7 +372,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#1f5568;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2026.12.30.48";
+window.APP_VERSION = "2026.12.30.49";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -2004,8 +2004,8 @@ function rjPatchCfg(cfg){
   R.forEach(r=>{if(Object.prototype.hasOwnProperty.call(alternatives,r.ibada))Object.assign(r,alternatives[r.ibada]);});
   // شعبان: صفوف القرآن الجديدة (بتنضاف بالآخر عشان ما تتغير أرقام الصفوف المحفوظة)
   if(find('سماع قرآن')<0)R.push({cat:'القرآن',ibada:'سماع قرآن',pts:3});
-  if(find('تدبّر قرآن')<0)R.push({cat:'القرآن',ibada:'تدبّر قرآن',pts:5,bonus:true});
-  cfg.IBADA_NOTES['تدبّر قرآن']='مثل: سماع تفسير، تعلّم معنى جديد، أو درس عن القرآن';
+  if(find('سماع سلسلة تذوق العبادات')<0)R.push({cat:'التزكية',ibada:'سماع سلسلة تذوق العبادات',pts:5,bonus:true});
+  cfg.IBADA_NOTES['سماع سلسلة تذوق العبادات']='سلسلة «تذوق العبادات» مع د. أحمد العربي (بودكاست فاهم): ٤ حلقات (الصلاة، القرآن، الدعاء، الذكر)، كل حلقة حوالي ساعة ونص، يعني ٦ ساعات تقريباً<br>عشان تخلصيها بشهر: اسمعي ١٢ دقيقة باليوم على الأقل<br><a href="https://www.youtube.com/playlist?list=PLSFJcWy6euuDj6XSqBM-MmKhCyrXK_ywv" target="_blank" rel="noopener">رابط السلسلة على يوتيوب</a>';
   cfg.ROWS=R;return cfg;
 }
 function applyConfig(cfg){
