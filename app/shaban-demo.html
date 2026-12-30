@@ -372,7 +372,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#1f5568;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2026.12.30.43";
+window.APP_VERSION = "2026.12.30.45";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1603,11 +1603,19 @@ function build(){
   const days=visibleDays();
   const dayHeads=days.map(d=>'<th class="td">'+d+'</th>').join('');
   const head=document.getElementById('tableHead');if(head)head.innerHTML='<th class="tc">الفئة</th><th class="ti">العبادة</th><th class="tp">نقاط</th>'+dayHeads;
-  const bHead=document.getElementById('bonusHead');if(bHead)bHead.innerHTML='<th class="ti" colspan="2">العبادة</th><th class="tp">نقاط</th>'+dayHeads;
+  const bHead=document.getElementById('bonusHead');if(bHead)bHead.innerHTML='<th class="tc">الفئة</th><th class="ti">العبادة</th><th class="tp">نقاط</th>'+dayHeads;
   // الصفوف المعروضة بالجدول الأساسي: بدون البونص، والأذكار الثلاثة بصف واحد
   const mainRows=ROWS.map((r,ri)=>ri).filter(ri=>!ROWS[ri].hidden&&!ROWS[ri].bonus&&!(AZKAR_TRIO&&(ri===1||ri===2)));
   const bonusRows=ROWS.map((r,ri)=>ri).filter(ri=>!ROWS[ri].hidden&&ROWS[ri].bonus);
-  const abbr={'بونص':'بونص','الأذكار':'أذكار','القرآن':'قرآن','القيام':'قيام','الصلاة':'صلاة','الذكر':'ذكر','صدقة':'صدقة'};
+  // Place repentance next to the existing need prayer in display order only.
+  [mainRows,bonusRows].forEach(indices=>{
+    const h=indices.findIndex(i=>ROWS[i].ibada==='ركعتين حاجة');
+    const t=indices.findIndex(i=>ROWS[i].ibada==='ركعتين توبة');
+    if(h<0||t<0)return;
+    const [ri]=indices.splice(t,1);
+    indices.splice(indices.findIndex(i=>ROWS[i].ibada==='ركعتين حاجة')+1,0,ri);
+  });
+  const abbr={'بونص':'بونص','الأذكار':'أذكار','القرآن':'قرآن','القيام':'قيام','الصلاة':'صلاة','الذكر':'ذكر','التزكية':'تزكية','صدقة':'صدقة'};
 
   function ibadaCell(r){
     const ti=document.createElement('td');ti.className='ic';
@@ -1618,7 +1626,9 @@ function build(){
       badilHtml='<div style="color:var(--gold);font-size:10px;line-height:1.4;margin-top:3px">🔄 بديل: القراءة من كتاب "لا يرد القدر إلا الدعاء"</div>'
         +'<button class="pdf-btn" style="margin-top:3px" onclick="openPdf(\'book\',\'لا يرد القدر إلا الدعاء\')">📖 افتحي الكتاب</button>';
     }else if(r.badil){
-      badilHtml='<div style="color:var(--gold);font-size:10px;line-height:1.4;margin-top:2px">🔄 '+r.badil+'</div>';
+      const escapeAlt=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      badilHtml='<div style="color:var(--gold);font-size:10px;line-height:1.4;margin-top:2px">🔄 '+escapeAlt(r.badil)+'</div>';
+      if(Array.isArray(r.badilText)&&r.badilText.length)badilHtml+='<div class="rajab-dua-text" dir="rtl">'+r.badilText.map(p=>'<p>'+escapeAlt(p)+'</p>').join('')+'</div>';
     }
     const pdfHtml=r.pdfLink?'<button class="pdf-btn" onclick="openPdf(\''+r.pdfLink+'\',\''+r.pdfTitle+'\')">📄 افتحي الملف</button>':'';
     const extra=noteHtml+badilHtml+(r.negative?'':pdfHtml);
@@ -1676,10 +1686,29 @@ function build(){
 
   // ملحق البونص
   if(bb){
+    // Group visually without reordering ROWS or changing saved cell keys.
+    const grouped=new Map();
     bonusRows.forEach(ri=>{
-      const r=ROWS[ri];const tr=document.createElement('tr');
-      const ti=ibadaCell(r);ti.colSpan=2;tr.appendChild(ti);
-      tr.appendChild(ptsCell(r,'+'+r.pts));dayCells(tr,ri);bb.appendChild(tr);
+      const cat=ROWS[ri].cat||'بونص';
+      if(!grouped.has(cat))grouped.set(cat,[]);
+      grouped.get(cat).push(ri);
+    });
+    const categories=[...grouped.keys()].sort((a,b)=>{
+      const rank=c=>c==='القيام'?0:c==='التزكية'?1:2;
+      return rank(a)-rank(b);
+    });
+    categories.forEach(cat=>{
+      const indices=grouped.get(cat);
+      indices.forEach((ri,i)=>{
+        const r=ROWS[ri],tr=document.createElement('tr');
+        if(i===0){
+          const label=document.createElement('td');label.className='cc';label.rowSpan=indices.length;
+          const title=document.createElement('span');title.className='cat-v';title.textContent=abbr[cat]||cat;
+          label.appendChild(title);tr.appendChild(label);
+        }
+        tr.appendChild(ibadaCell(r));
+        tr.appendChild(ptsCell(r,'+'+r.pts));dayCells(tr,ri);bb.appendChild(tr);
+      });
     });
     const tb2=document.createElement('tr');tb2.className='tr-day';
     const blbl=document.createElement('td');blbl.className='lbl';blbl.colSpan=3;blbl.style.cssText='background:var(--gold-l);color:var(--gold);font-size:12.5px;border-color:var(--gold-bd)';blbl.innerHTML='⭐ مجموع البونص<div style="font-size:10.5px;font-weight:400;color:var(--mu)">يشمل الزيادة فوق هدفك</div>';tb2.appendChild(blbl);
@@ -1931,16 +1960,44 @@ function quoteStep(d){setQuote(quoteIdx+d);}
 const TASBIH_FORMS=['سبحان الأحد الصمد','سبحان الله الرؤوف','سبحان الحي القيوم'];
 function rjPatchCfg(cfg){
   cfg=JSON.parse(JSON.stringify(cfg));const R=cfg.ROWS||[];const find=n=>R.findIndex(r=>r&&r.ibada===n);
-  const hj=find('ركعتين حاجة');if(hj>=0)R[hj].ibadaHtml='ركعتين حاجة <b class="rj-yas">بسورة يس</b>';
+  const hj=find('ركعتين حاجة');
+  if(hj>=0){delete R[hj].ibadaHtml;}
+  // Hide the former activity without shifting existing saved cell indices.
+  const motherRows=[];
+  R.forEach((r,i)=>{
+    const label=String(r.ibada||'').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا');
+    if(/مساعدة\s+الام/.test(label)){r.hidden=true;motherRows.push(i);}
+  });
+  if(motherRows.length){
+    cfg.GOAL_ITEMS=(cfg.GOAL_ITEMS||[]).filter(g=>!motherRows.includes(g.ri));
+    cfg.VARIABLE_BONUS_ROWS=(cfg.VARIABLE_BONUS_ROWS||[]).filter(i=>!motherRows.includes(i));
+    cfg.EDITABLE_BASIC_ROWS=(cfg.EDITABLE_BASIC_ROWS||[]).filter(i=>!motherRows.includes(i));
+  }
   const qy=find('ركعات القيام');if(qy>=0){R[qy].hidden=true;if(cfg.qiyamRow===qy)cfg.qiyamRow=-1;cfg.GOAL_ITEMS=(cfg.GOAL_ITEMS||[]).filter(g=>g.ri!==qy);cfg.VARIABLE_BONUS_ROWS=(cfg.VARIABLE_BONUS_ROWS||[]).filter(i=>i!==qy);}
-  const ts=find('ركعتين تسابيح');if(ts>=0){R[ts].bonus=true;R[ts].cat='بونص';}
+  const ts=find('ركعتين تسابيح');if(ts>=0){R[ts].bonus=true;R[ts].cat='القيام';}
   const sb=find('سبحان الله وبحمده ٢٠٠');if(sb>=0){R[sb].ibada='تسبيح';R[sb].tasbih=true;R[sb].bonus=false;R[sb].cat='الذكر';}
   cfg.IBADA_NOTES=Object.assign({},cfg.IBADA_NOTES||{});
+  delete cfg.IBADA_NOTES['ركعتين حاجة'];
   cfg.IBADA_NOTES['تسبيح']='١٠٠ صباحاً و١٠٠ مساءً<br>أيام ١–١٠: سبحان الأحد الصمد<br>أيام ١١–٢٠: سبحان الله الرؤوف<br>أيام ٢١–٣٠: سبحان الحي القيوم';
   cfg.IBADA_NOTES['ركعتين تسابيح']='تُصلّى وقت القيام';
   cfg.IBADA_NOTES['قضاء فرض']='تُصلّى وقت القيام — لكل فرض علامتان، مثلاً فرضين = ٤. حطي ✓ وبعدين اضغطي على الرقم وعدّليه';
-  R.push({cat:'بونص',ibada:'قضاء فرض',pts:2,bonus:true,perFard:true});
-  R.push({cat:'بونص',ibada:'صيام',pts:10,bonus:true});
+  if(find('قضاء فرض')<0)R.push({cat:'القيام',ibada:'قضاء فرض',pts:2,bonus:true,perFard:true});
+  if(find('صيام')<0)R.push({cat:'التزكية',ibada:'صيام',pts:10,bonus:true});
+  // Keep row indices intact: only classify the existing bonus activities.
+  R.forEach(r=>{
+    if(!r.bonus)return;
+    const name=String(r.ibada||'').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا');
+    if(/خواتيم\s+ال\s*عمران/.test(name)){
+      r.cat='القيام';
+      r.ibadaHtml='قراءة خواتيم آل عمران';
+    }else if(/تسابيح|قضاء\s+فرض/.test(name))r.cat='القيام';
+    else if(/طلب\s+علم|صيام/.test(name))r.cat='التزكية';
+  });
+  // Append after the existing Rajab additions to preserve all saved row indices.
+  if(hj>=0&&find('ركعتين توبة')<0)R.push({cat:R[hj].cat||'القيام',ibada:'ركعتين توبة',pts:R[hj].pts,bonus:!!R[hj].bonus});
+  // Rajab-only replacement alternatives. Keep all point values and row indices intact.
+  const alternatives={"ثلث البقرة":{"badil":"صيغ الحوقلة ٣ مرات"},"جزء قرآن":{"badil":"١٠٠ بسملة مع دعائها"},"ركعتين حاجة":{"badil":"دعاء الكرب ١٠ مرات للحاجة والتوبة معاً (١٠ مرات بالمجموع، وليس لكل واحدة)","badilText":["إلهي: كيف أدعوك وأنا أنا وأنت أنت، وكيف أقطع رجائي منك وأنت أنت.","إلهي: إن لم أسألك فتعطني، فمن ذا الذي أسأل فيعطيني.","إلهي: إن لم أدعك فتستجيب لي، فمن ذا الذي أدعوه فيستجيب لي.","إلهي: إن لم أتضرع إليك فترحمني، فمن ذا الذي أتضرع إليه فيرحمني.","إلهي: وكما فرقت البحر لموسى، فنجيته من الغرق، فصل وسلم يا رب على محمد وآل محمد، ونجني مما أنا فيه من كرب بفرج منك عاجل غير آجل برحمتك يا أرحم الراحمين."]},"ركعتين توبة":{"badil":"دعاء الكرب ١٠ مرات للحاجة والتوبة معاً (١٠ مرات بالمجموع، وليس لكل واحدة)","badilText":["إلهي: كيف أدعوك وأنا أنا وأنت أنت، وكيف أقطع رجائي منك وأنت أنت.","إلهي: إن لم أسألك فتعطني، فمن ذا الذي أسأل فيعطيني.","إلهي: إن لم أدعك فتستجيب لي، فمن ذا الذي أدعوه فيستجيب لي.","إلهي: إن لم أتضرع إليك فترحمني، فمن ذا الذي أتضرع إليه فيرحمني.","إلهي: وكما فرقت البحر لموسى، فنجيته من الغرق، فصل وسلم يا رب على محمد وآل محمد، ونجني مما أنا فيه من كرب بفرج منك عاجل غير آجل برحمتك يا أرحم الراحمين."]},"ركعات ضحى":{"badil":"ورد يا لطيف"},"ركعات أوابين":{"badil":"دعاء الطائف ١٠ مرات","badilText":["اللهم إني أشكو إليك ضعف قوّتي وقلة حيلتي وهواني على الناس يا أرحم الراحمين أنت رب المستضعفين وأنت ربي إلى من تكلني إلى بعيد يتجهّمني أو إلى عدوّ ملكته أمري","إن لم يكن بك عليّ غضب فلا أبالِ ولكن عافيتك هي أوسع لي، أعوذ بنور وجهك الذي أشرقت له الظلمات، وصلح عليه أمر الدنيا والآخرة، مِن أن تُنزِل بي غضبك أو تُحِلَّ علي سخطك،","لك العتبى حتى ترضى، ولا حول ولا قوة إلا بك"]}};
+  R.forEach(r=>{if(Object.prototype.hasOwnProperty.call(alternatives,r.ibada))Object.assign(r,alternatives[r.ibada]);});
   cfg.ROWS=R;return cfg;
 }
 function applyConfig(cfg){
