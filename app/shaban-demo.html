@@ -361,7 +361,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="برنامج عبادة">
-<meta name="theme-color" content="#2a6f85">
+<meta name="theme-color" content="#c4662f">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✓</text></svg>">
 <link rel="apple-touch-icon" href="icon.png">
 
@@ -372,7 +372,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#1f5568;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2026.12.30.38";
+window.APP_VERSION = "2026.12.30.39";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1110,6 +1110,11 @@ html:not([data-mode="dark"]) .status-bar.ok{background:#e1f0f3!important;color:#
 #istPage .nv-btn2{margin:0!important;position:absolute!important;left:50%!important;transform:translateX(-50%)!important;top:auto!important;bottom:calc(4.5% + env(safe-area-inset-bottom))!important}
 /* شاشات أقصر: نضغط المسافات عشان ما نغطي القبة */
 @media (max-height:760px){#istPage .ip-scene{padding-top:calc(13cqw + env(safe-area-inset-top))}#istPage .sl-verse p{font-size:6.6cqw!important}#istPage .ip-sign.sl-sign{margin-bottom:1.5cqw}#istPage .ip-grp,#istPage .ip-out{margin-bottom:2cqw}#istPage .ip-grp .gt{margin-top:.5cqw}}
+/* تجربة: لون البرنامج برتقالي من ألوان الشروق */
+html:not([data-mode="dark"]),html[data-theme="green"]:not([data-mode="dark"]){--primary:#c4662f!important;--primary-dark:#8f4318!important;--primary-light:#fcecdd!important;--gD:#c4662f;--gDD:#8f4318}
+html:not([data-mode="dark"]) .btn-send{background:#dd8a52!important;border-color:#dd8a52!important}
+thead th{background:#fcecdd!important;color:#8f4318!important;border-bottom-color:#f2d3b6!important}
+td.cc{background:#fcecdd!important;color:#8f4318!important}
 /* مؤقتاً: زر الشمس/القمر مخفي */
 .rj-lamp{display:none!important}
 </style>
@@ -1365,7 +1370,7 @@ function updateThemeColor(){
   const mode=document.documentElement.dataset.mode==='dark'?'dark':'light';
   const theme=document.documentElement.dataset.theme||'green';
   const meta=document.querySelector('meta[name="theme-color"]');
-  const colors={green:"#2a6f85",rose:'#a44763',blue:'#376f9b',purple:'#7652a6',beige:'#80654a'};
+  const colors={green:"#c4662f",rose:'#a44763',blue:'#376f9b',purple:'#7652a6',beige:'#80654a'};
   const color=mode==='dark'?'#2c3036':(colors[theme]||colors.green);
   if(meta)meta.setAttribute('content',color);
   document.documentElement.style.background=color=== '#2c3036' ? '#2c3036' : getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
