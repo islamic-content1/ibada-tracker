@@ -372,7 +372,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#1e4a30;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2026.12.30.25";
+window.APP_VERSION = "2026.12.30.26";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1073,6 +1073,8 @@ html:not([data-mode="dark"]) .btn-send{background:#4f9cb3!important;border-color
 /* صفحة النوايا: الحديث فوق التبويبات، والرجوع سهم بس */
 .nv-top-q{font-family:ArefRuqaa,serif!important;font-weight:700;color:#9a5a2c;font-size:20px;line-height:1.6;text-align:center;margin:0 0 14px}
 .nv-back{font-size:20px!important;padding:6px 14px!important;line-height:1}
+/* شعبان: البذرة انشالت، بدالها المطر */
+#sdBtn{display:none!important}
 /* مؤقتاً: زر الشمس/القمر مخفي */
 .rj-lamp{display:none!important}
 </style>
@@ -1757,9 +1759,8 @@ async function sendToManager(){
     try{await rpc('demo_result_save',{p_girl:name,p_payload:{state,editedPts,counter:counterVal,personalGoals}});}catch(e){done();showToast('ما انبعتت النتائج، تأكدي من النت');return;}
     try{rpc('demo_ist_save',{p_girl:name,p_ist:istMine()}).catch(()=>{});}catch(e){}
     done();
-    // Before Rajab, allow one seed per actual date for the demo trial.
-    if(today<start||todayFilled){sdAward(name);return;}
-    if(dayNo>=1&&dayNo<=DAYS&&today<RJ.shaban){showToast('انبعتت نتائجك ✓ — بذرة اليوم بتكون بعد تعبئة يوم '+dayNo+' من رجب');return;}
+    // شعبان: بدل البذرة، بينزل مطر على الصفحة، وكميته حسب تعبئة اليوم
+    rainShow(rainRatio(dayNo));
     showToast('انبعتت نتائجك ✓');return;
     try{_ls.removeItem('ibada_fresh_start');}catch(e){}
 
@@ -2463,6 +2464,47 @@ function nvOpen(k){nvRender(k||'salawat');const pg=document.getElementById('nvPa
 function nvHide(){const pg=document.getElementById('nvPage');pg.classList.remove('show');pg.setAttribute('aria-hidden','true');if(!document.querySelector('.ist-page.show'))document.body.style.overflow='';}
 function nvClose(){if(history.state&&history.state.nv)history.back();else nvHide();}
 window.addEventListener('popstate',()=>{const pg=document.getElementById('nvPage');if(pg&&pg.classList.contains('show'))nvHide();});
+</script>
+<script>
+// ===== مطر شعبان: بينزل لما البنت ترسل نتائجها =====
+// نسبة تعبئة اليوم (لو اليوم برا الجدول، بناخد آخر يوم معبّى)
+function rainRatio(dayNo){
+  let d=(dayNo>=1&&dayNo<=DAYS)?dayNo:0;
+  if(!d||!ROWS.some((r,ri)=>!r.hidden&&(state[sk(ri,d)]||0)!==0)){
+    for(let k=DAYS;k>=1;k--){if(ROWS.some((r,ri)=>!r.hidden&&(state[sk(ri,k)]||0)!==0)){d=k;break;}}
+  }
+  if(!d)return 0;
+  const vis=ROWS.filter(r=>!r.hidden&&!r.bonus).length||1;
+  let ok=0;ROWS.forEach((r,ri)=>{if(!r.hidden&&!r.bonus&&Number(state[sk(ri,d)]||0)===1)ok++;});
+  return Math.min(1,ok/vis);
+}
+// رسم المطر على كانفس فوق الصفحة
+function rainShow(ratio){
+  const old=document.getElementById('rainCv');if(old)old.remove();
+  const cv=document.createElement('canvas');cv.id='rainCv';cv.setAttribute('aria-hidden','true');
+  cv.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9500;transition:opacity .8s';
+  document.body.appendChild(cv);
+  const dpr=Math.min(2,window.devicePixelRatio||1),W=innerWidth,H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;
+  const c=cv.getContext('2d');c.scale(dpr,dpr);
+  const n=Math.round(35+ratio*320),dur=2600+ratio*2200,t0=performance.now();
+  const drops=Array.from({length:n},()=>({x:Math.random()*W*1.2,y:-Math.random()*H,l:10+Math.random()*16,v:8+Math.random()*7+ratio*5,a:.35+Math.random()*.45,w:Math.random()<.5?1.2:1.8}));
+  const splash=[];
+  (function frame(now){
+    const el=now-t0;c.clearRect(0,0,W,H);
+    // لمعة ضو خفيفة لما يكون المطر غزير
+    if(ratio>.6){c.fillStyle='rgba(255,236,190,'+(0.10*Math.max(0,1-el/dur))+')';c.fillRect(0,0,W,H);}
+    drops.forEach(d=>{
+      d.y+=d.v;d.x-=d.v*.18;
+      if(d.y>H){if(el<dur){splash.push({x:d.x,y:H-4-Math.random()*40,r:1,a:.5});d.y=-d.l-Math.random()*60;d.x=Math.random()*W*1.2;}}
+      c.strokeStyle='rgba(120,190,215,'+d.a+')';c.lineWidth=d.w;c.lineCap='round';
+      c.beginPath();c.moveTo(d.x,d.y);c.lineTo(d.x+d.l*.18,d.y-d.l);c.stroke();
+    });
+    for(let i=splash.length-1;i>=0;i--){const s=splash[i];s.r+=.9;s.a-=.03;if(s.a<=0){splash.splice(i,1);continue;}
+      c.strokeStyle='rgba(120,190,215,'+s.a+')';c.lineWidth=1;c.beginPath();c.ellipse(s.x,s.y,s.r*1.8,s.r*.6,0,0,Math.PI*2);c.stroke();}
+    if(el<dur+1400)requestAnimationFrame(frame);else cv.remove();
+    if(el>dur)cv.style.opacity='0';
+  })(t0);
+}
 </script>
 </body>
 </html>
