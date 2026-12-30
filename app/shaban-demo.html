@@ -372,7 +372,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#1f5568;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2026.12.30.50";
+window.APP_VERSION = "2026.12.30.51";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1122,6 +1122,29 @@ html:not([data-mode="dark"]){--done-bg:#fcdcbf!important;--done-border:#e08a4c!i
 /* صفوف القرآن مميزة بلون دهبي */
 /* رابط الملاحظة بشكل كبسة بلون البرنامج */
 a.note-link{display:inline-block;margin-top:2px;padding:7px 18px;border-radius:999px;background:var(--primary);color:#fff!important;text-decoration:none;font-weight:800}
+/* ===== ختماتي ===== */
+.kh-btn .kh-img{width:26px;height:26px;display:block;object-fit:contain}
+.kh-page{background:#fdf5ea url(files/shaban/bg-niya.webp?v=1) center top/cover no-repeat fixed!important}
+.kh-in{text-align:center;min-height:100%;box-sizing:border-box}
+.kh-hero{width:120px;height:120px;margin:6px auto 4px;display:block;filter:drop-shadow(0 8px 14px rgba(120,60,20,.25))}
+.kh-lbl{font-weight:800;color:var(--mu);font-size:16px}
+.kh-num{font-size:64px;font-weight:900;color:var(--primary-dark);line-height:1.1;margin:2px 0 18px;font-variant-numeric:tabular-nums}
+.kh-num.bump{animation:khBump .5s ease}
+@keyframes khBump{40%{transform:scale(1.25)}}
+.kh-hold{position:relative;overflow:hidden;width:min(320px,86%);height:62px;border:0;border-radius:999px;background:#fff6ec;box-shadow:0 0 0 2px #e9c39a inset,0 6px 16px rgba(160,80,30,.18);color:var(--primary-dark);font-size:20px;font-weight:900;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+.kh-hold span{position:relative;z-index:1}
+.kh-hold .kh-fill{position:absolute;inset:0;transform-origin:right center;transform:scaleX(0);background:linear-gradient(270deg,#f2b27a,#d8743a)}
+.kh-hold.on .kh-fill{transform:scaleX(1);transition:transform 1.5s linear}
+.kh-hold.on span,.kh-hold.done span{color:#fff}
+.kh-hint{font-size:13px;color:var(--mu);margin:10px 0 0}
+.kh-undo{margin-top:14px;border:0;background:none;color:var(--primary-dark);font-weight:800;text-decoration:underline;font-size:14px;cursor:pointer}
+.kh-cele{position:fixed;inset:0;z-index:9600;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(circle at center,rgba(255,246,228,.98) 0,rgba(255,236,205,.9) 38%,rgba(255,225,185,.4) 65%,rgba(255,220,170,0) 85%)}
+.kh-cele.show{opacity:1}
+.kh-cele div{text-align:center;transform:scale(.85);transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+.kh-cele.show div{transform:scale(1)}
+.kh-cele b{display:block;font-family:ArefRuqaa,serif!important;font-size:40px;color:#8f4318;text-shadow:0 0 12px #fff}
+.kh-cele small{display:block;margin-top:6px;font-size:16px;font-weight:800;color:#7a4a1c}
+@media (prefers-reduced-motion:reduce){.kh-hold.on .kh-fill{transition:none}.kh-num.bump{animation:none}}
 /* مؤقتاً: زر الشمس/القمر مخفي */
 .rj-lamp{display:none!important}
 </style>
@@ -1163,7 +1186,8 @@ a.note-link{display:inline-block;margin-top:2px;padding:7px 18px;border-radius:9
 <div class="appearance-bar">
   <button class="appearance-btn nv-niya" type="button" onclick="nvOpen('salawat')" aria-label="النيّة مطيّة">النيّة مطيّة</button>
   <button class="appearance-btn rj-seed" id="sdBtn" type="button" onclick="sdOpen()" aria-label="بستاني"><img src="files/rajab/sprout.webp" alt="" class="sd-img"><b id="sdPill">0</b></button>
-  <button class="appearance-btn rj-med" type="button" onclick="bdOpen()" aria-label="أوسمتي"><img src="files/medals/medal-0.webp" alt="" class="med-img"><b id="bdPill">0</b></button>
+  <button class="appearance-btn rj-med kh-btn" type="button" onclick="khOpen()" aria-label="ختماتي"><img src="files/shaban/mushaf.png?v=1" alt="" class="kh-img"><b id="khPill">0</b></button>
+  <button class="appearance-btn rj-med" style="display:none" type="button" onclick="bdOpen()" aria-label="أوسمتي"><img src="files/medals/medal-0.webp" alt="" class="med-img"><b id="bdPill">0</b></button>
   <button class="appearance-btn rj-bell" id="rjBtn" type="button" onclick="bellTap()" aria-label="الإشعارات: مش مفعّلة"><img src="files/icons/bell-off.webp" alt="" class="bell-img"></button>
 </div>
 <button type="button" id="demoRefreshBtn" onclick="refreshDemoApp()" aria-label="تحديث التطبيق إلى أحدث نسخة" style="display:block;width:100%;margin:0 0 8px;padding:8px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--sf);color:var(--primary);font-size:13px;font-weight:700;cursor:pointer">↻ تحديث التطبيق</button>
@@ -1314,6 +1338,17 @@ a.note-link{display:inline-block;margin-top:2px;padding:7px 18px;border-radius:9
   <div class="cust"><input id="iaInp" type="text" inputmode="numeric" placeholder="مثلاً 250" onkeydown="if(event.key==='Enter')istAskCustom()"><button type="button" onclick="istAskCustom()">أضيفي</button></div>
   <a class="ia-skip" id="iaSkip" role="button" tabindex="0" onclick="istAskClose()">لاحقاً</a>
 </div></div>
+<div id="khPage" class="nv-page kh-page" aria-hidden="true"><div class="nv-in kh-in">
+  <button type="button" class="ip-back nv-back" onclick="khClose()" aria-label="رجوع"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M19 12H6M11 6.5L5.5 12 11 17.5" fill="none" stroke="url(#nvArG)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <p class="nv-top-q">﴿وَرَتِّلِ القُرآنَ تَرتيلًا﴾</p>
+  <img class="kh-hero" src="files/shaban/mushaf.png?v=1" alt="">
+  <div class="kh-lbl">ختماتي بشهر شعبان</div>
+  <div class="kh-num" id="khNum">0</div>
+  <button type="button" class="kh-hold" id="khHold" aria-label="اضغطي مطوّلاً إذا ختمتِ ختمة"><i class="kh-fill"></i><span>ختمت ختمة</span></button>
+  <p class="kh-hint">اضغطي مطوّلاً لحتى تتعبّى الكبسة</p>
+  <button type="button" class="kh-undo" id="khUndo" onclick="khUndo()" hidden>تراجع</button>
+</div></div>
+<div id="khCele" class="kh-cele" aria-live="polite"><div><b id="khCeleT"></b><small>بارك الله لكِ وتقبّل منكِ</small></div></div>
 <div id="nvPage" class="nv-page" aria-hidden="true"><div class="nv-in">
   <button type="button" class="ip-back nv-back" onclick="nvClose()" aria-label="رجوع"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><defs><linearGradient id="nvArG" x1="0" x2="1"><stop offset="0" stop-color="#a5552a"/><stop offset=".55" stop-color="#c99a5a"/><stop offset="1" stop-color="#3f93a8"/></linearGradient></defs><path d="M19 12H6M11 6.5L5.5 12 11 17.5" fill="none" stroke="url(#nvArG)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <p class="nv-top-q">«تعلّموا النيّةَ، فإنّها أبلغُ من العملِ»</p>
@@ -1835,7 +1870,7 @@ async function sendToManager(){
     const done=()=>{btn.textContent='☁️ إرسال نتائجي';btn.disabled=false;};
     if(!filled){done();showToast('عبّي يوم من البرنامج أول، وبعدين ابعتي');return;}
     // بالتجربة: النتائج بتروح لصفحة الآنسة التجريبية بس
-    try{await rpc('demo_result_save',{p_girl:name,p_payload:{state,editedPts,counter:counterVal,personalGoals}});}catch(e){done();showToast('ما انبعتت النتائج، تأكدي من النت');return;}
+    try{await rpc('demo_result_save',{p_girl:name,p_payload:{state,editedPts,counter:counterVal,personalGoals,khatmas:khGet()}});}catch(e){done();showToast('ما انبعتت النتائج، تأكدي من النت');return;}
     try{rpc('demo_ist_save',{p_girl:name,p_ist:istMine()}).catch(()=>{});}catch(e){}
     done();
     // شعبان: بدل البذرة، بينزل مطر على الصفحة، وكميته حسب تعبئة اليوم
@@ -2628,6 +2663,36 @@ function rainShow(ratio){
     if(el<dur+1000)requestAnimationFrame(frame);else cv.remove();
   })(t0);
 }
+</script>
+<script>
+// ===== ختماتي: عدّاد الختمات بالضغط المطوّل =====
+const KH_KEY='shaban_khatmas_v1';
+function khGet(){try{return Math.max(0,parseInt(_ls.getItem(KH_KEY),10)||0)}catch(e){return 0}}
+function khSet(n){try{_ls.setItem(KH_KEY,String(Math.max(0,n)))}catch(e){}khPaint();}
+function khPaint(){const n=khGet();const p=document.getElementById('khPill');if(p)p.textContent=n;const e=document.getElementById('khNum');if(e)e.textContent=n;}
+function khOpen(){khPaint();const pg=document.getElementById('khPage');pg.classList.add('show');pg.setAttribute('aria-hidden','false');pg.scrollTop=0;document.body.style.overflow='hidden';try{history.pushState({kh:1},'')}catch(e){}}
+function khHide(){const pg=document.getElementById('khPage');pg.classList.remove('show');pg.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+function khClose(){if(history.state&&history.state.kh)history.back();else khHide();}
+window.addEventListener('popstate',()=>{const pg=document.getElementById('khPage');if(pg&&pg.classList.contains('show'))khHide();});
+let khT=null,khUndoT=null;
+function khDone(){
+  const btn=document.getElementById('khHold');btn.classList.remove('on');btn.classList.add('done');setTimeout(()=>btn.classList.remove('done'),600);
+  const n=khGet()+1;khSet(n);const num=document.getElementById('khNum');num.classList.remove('bump');void num.offsetWidth;num.classList.add('bump');
+  document.getElementById('khCeleT').textContent='ختمتك رقم '+n;
+  const c=document.getElementById('khCele');c.classList.add('show');setTimeout(()=>c.classList.remove('show'),2600);
+  try{navigator.vibrate&&navigator.vibrate([40,60,40])}catch(e){}
+  try{rainShow(.5)}catch(e){}
+  const u=document.getElementById('khUndo');u.hidden=false;clearTimeout(khUndoT);khUndoT=setTimeout(()=>u.hidden=true,10000);
+}
+function khUndo(){khSet(khGet()-1);document.getElementById('khUndo').hidden=true;showToast('رجّعنا العدد');}
+(function(){const b=document.getElementById('khHold');if(!b)return;
+  const start=e=>{e.preventDefault();clearTimeout(khT);b.classList.add('on');khT=setTimeout(khDone,1500);};
+  const stop=()=>{if(b.classList.contains('on')){clearTimeout(khT);b.classList.remove('on');}};
+  b.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,stop));
+  b.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat)start(e);});b.addEventListener('keyup',stop);
+  b.addEventListener('contextmenu',e=>e.preventDefault());
+  khPaint();
+})();
 </script>
 </body>
 </html>
