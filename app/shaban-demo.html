@@ -372,7 +372,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#1e4a30;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2026.12.30.27";
+window.APP_VERSION = "2026.12.30.28";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -2479,31 +2479,41 @@ function rainRatio(dayNo){
   let ok=0;ROWS.forEach((r,ri)=>{if(!r.hidden&&!r.bonus&&Number(state[sk(ri,d)]||0)===1)ok++;});
   return Math.min(1,ok/vis);
 }
-// رسم المطر على كانفس فوق الصفحة
+// رسم المطر على كانفس فوق الصفحة: طبقة مطر مائية (صورة) بتنزل + نقاط كبيرة لامعة
+const RAIN_IMG=new Image();RAIN_IMG.src='files/shaban/rain-layer.webp?v=1';
+const DROP_IMG=new Image();DROP_IMG.src='files/shaban/rain-drop.png?v=1';
 function rainShow(ratio){
   const old=document.getElementById('rainCv');if(old)old.remove();
   const cv=document.createElement('canvas');cv.id='rainCv';cv.setAttribute('aria-hidden','true');
-  cv.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9500;transition:opacity .8s';
+  cv.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9500;transition:opacity .9s';
   document.body.appendChild(cv);
   const dpr=Math.min(2,window.devicePixelRatio||1),W=innerWidth,H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;
   const c=cv.getContext('2d');c.scale(dpr,dpr);
-  const n=Math.round(35+ratio*320),dur=2600+ratio*2200,t0=performance.now();
-  const drops=Array.from({length:n},()=>({x:Math.random()*W*1.2,y:-Math.random()*H,l:10+Math.random()*16,v:8+Math.random()*7+ratio*5,a:.35+Math.random()*.45,w:Math.random()<.5?1.2:1.8}));
-  const splash=[];
+  const dur=2800+ratio*2400,t0=performance.now();
+  // طبقات المطر: كل ما زادت التعبئة بتزيد الطبقات وبتصير أكثف وأسرع
+  const layers=[{w:W*1.05,v:9+ratio*4,a:.55+ratio*.3,y:0}];
+  if(ratio>.35)layers.push({w:W*.75,v:13+ratio*5,a:.5+ratio*.3,y:H*.3});
+  if(ratio>.7)layers.push({w:W*.55,v:17+ratio*5,a:.45+ratio*.3,y:H*.6});
+  // نقاط كبيرة لامعة بين المطر
+  const nb=Math.round(2+ratio*12);
+  const big=Array.from({length:nb},()=>({x:Math.random()*W,y:-60-Math.random()*H*1.2,s:22+Math.random()*24,v:6+Math.random()*4+ratio*3}));
+  const rip=[];
   (function frame(now){
-    const el=now-t0;c.clearRect(0,0,W,H);
-    // لمعة ضو خفيفة لما يكون المطر غزير
-    if(ratio>.6){c.fillStyle='rgba(255,236,190,'+(0.10*Math.max(0,1-el/dur))+')';c.fillRect(0,0,W,H);}
-    drops.forEach(d=>{
-      d.y+=d.v;d.x-=d.v*.18;
-      if(d.y>H){if(el<dur){splash.push({x:d.x,y:H-4-Math.random()*40,r:1,a:.5});d.y=-d.l-Math.random()*60;d.x=Math.random()*W*1.2;}}
-      c.strokeStyle='rgba(120,190,215,'+d.a+')';c.lineWidth=d.w;c.lineCap='round';
-      c.beginPath();c.moveTo(d.x,d.y);c.lineTo(d.x+d.l*.18,d.y-d.l);c.stroke();
-    });
-    for(let i=splash.length-1;i>=0;i--){const s=splash[i];s.r+=.9;s.a-=.03;if(s.a<=0){splash.splice(i,1);continue;}
-      c.strokeStyle='rgba(120,190,215,'+s.a+')';c.lineWidth=1;c.beginPath();c.ellipse(s.x,s.y,s.r*1.8,s.r*.6,0,0,Math.PI*2);c.stroke();}
-    if(el<dur+1400)requestAnimationFrame(frame);else cv.remove();
+    const el=now-t0,k=Math.min(1,el/400);c.clearRect(0,0,W,H);
+    if(RAIN_IMG.complete&&RAIN_IMG.naturalWidth){
+      layers.forEach(L=>{const h=L.w*2;L.y=(L.y+L.v)%h;c.globalAlpha=L.a*k;
+        for(let x=-L.w*.1;x<W;x+=L.w)for(let y=L.y-h;y<H;y+=h)c.drawImage(RAIN_IMG,x,y,L.w,h);});
+    }
+    c.globalAlpha=k;
+    if(DROP_IMG.complete&&DROP_IMG.naturalWidth){
+      big.forEach(b=>{b.y+=b.v;if(b.y>H-20){if(el<dur){rip.push({x:b.x+b.s/2,y:H-18-Math.random()*30,r:2,a:.6});b.y=-60-Math.random()*200;b.x=Math.random()*W;}}
+        c.drawImage(DROP_IMG,b.x,b.y,b.s,b.s);});
+    }
+    for(let i=rip.length-1;i>=0;i--){const r=rip[i];r.r+=1.1;r.a-=.025;if(r.a<=0){rip.splice(i,1);continue;}
+      c.globalAlpha=r.a;c.strokeStyle='#7fc0d4';c.lineWidth=1.2;c.beginPath();c.ellipse(r.x,r.y,r.r*2,r.r*.65,0,0,Math.PI*2);c.stroke();}
+    c.globalAlpha=1;
     if(el>dur)cv.style.opacity='0';
+    if(el<dur+1500)requestAnimationFrame(frame);else cv.remove();
   })(t0);
 }
 </script>
