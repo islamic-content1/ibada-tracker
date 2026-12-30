@@ -372,7 +372,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#1e4a30;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2026.12.30.21";
+window.APP_VERSION = "2026.12.30.22";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1050,6 +1050,19 @@ td.cc{background:#e6f1f4!important;color:#1f5568!important}
 .rj-hero .sh-t .sh-b{margin-top:-3.2cqw!important}
 /* لون البرنامج: فيروزي البحيرة (تم يبقى أخضر، لم يتم أحمر) */
 html:not([data-mode="dark"]),html[data-theme="green"]:not([data-mode="dark"]){--primary:#2a6f85;--primary-dark:#1f5568;--primary-light:#e6f1f4;--gD:#2a6f85;--gDD:#1f5568}
+/* الصح والغلط من عيلة الفيروزي */
+html:not([data-mode="dark"]){--done-bg:#e1f0f3;--done-border:#7fb7c5;--done-text:#1f5568;--gL:#e1f0f3;--gM:#7fb7c5;--miss-bg:#fde2da;--miss-border:#e98a74;--miss-text:#c4442c}
+/* كبسة النيّة مطيّة */
+.appearance-btn.nv-niya{width:auto!important;padding:0 14px!important;font-weight:800;font-size:14px;color:var(--primary-dark);white-space:nowrap}
+/* تبويبات صفحة النوايا */
+.nv-tabs{display:flex;gap:6px;background:var(--soft);border:1px solid var(--bd);border-radius:14px;padding:4px;margin:0 0 18px}
+.nv-tabs button{flex:1;border:0;background:transparent;border-radius:10px;padding:9px 6px;font-weight:800;font-size:14px;color:var(--mu);cursor:pointer}
+.nv-tabs button.on{background:#fff;color:var(--primary-dark);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+html[data-mode="dark"] .nv-tabs button.on{background:#24305a;color:#f3dfa2}
+.nv-page{background:linear-gradient(180deg,#e3f0f3 0,#fbf6ec 40%)!important}
+html[data-mode="dark"] .nv-page{background:linear-gradient(180deg,#0f1b3a 0,#141b2c 40%)!important}
+html:not([data-mode="dark"]) .nv-head h2{color:var(--primary-dark)!important}
+html:not([data-mode="dark"]) .nv-list li b{background:var(--primary-light)!important;color:var(--primary)!important}
 /* مؤقتاً: زر الشمس/القمر مخفي */
 .rj-lamp{display:none!important}
 </style>
@@ -1066,7 +1079,6 @@ html:not([data-mode="dark"]),html[data-theme="green"]:not([data-mode="dark"]){--
   </div>
 
 </div>
-<div class="nv-bar"><button type="button" class="nv-open" onclick="nvOpen('quran')"><span>📖 نوايا قراءة القرآن</span><i aria-hidden="true">‹</i></button></div>
 <div id="chBox"></div>
 <div class="ios-guide" id="iosGuide" hidden>
   <div class="ig-h"><b>عشان يوصلك التذكير ع الآيفون</b><button type="button" class="ig-x" onclick="iosGuideClose()" aria-label="سكّري">✕</button></div>
@@ -1090,9 +1102,7 @@ html:not([data-mode="dark"]),html[data-theme="green"]:not([data-mode="dark"]){--
 <div class="nr"><label>الاسم:</label><input type="text" id="userName" placeholder="اسمك هنا…"/></div>
 <div id="statusBar" class="status-bar"></div>
 <div class="appearance-bar">
-  <select class="theme-select" id="themeSelect" onchange="setTheme(this.value)" aria-label="اختيار الثيم">
-    <option value="green">أخضر</option><option value="rose">وردي</option><option value="blue">أزرق</option><option value="purple">بنفسجي</option><option value="beige">بيج</option>
-  </select>
+  <button class="appearance-btn nv-niya" type="button" onclick="nvOpen('salawat')" aria-label="النيّة مطيّة">🤲 النيّة مطيّة</button>
   <button class="appearance-btn rj-seed" id="sdBtn" type="button" onclick="sdOpen()" aria-label="بستاني"><img src="files/rajab/sprout.webp" alt="" class="sd-img"><b id="sdPill">0</b></button>
   <button class="appearance-btn rj-med" type="button" onclick="bdOpen()" aria-label="أوسمتي"><img src="files/medals/medal-0.webp" alt="" class="med-img"><b id="bdPill">0</b></button>
   <button class="appearance-btn rj-bell" id="rjBtn" type="button" onclick="bellTap()" aria-label="الإشعارات: مش مفعّلة"><img src="files/icons/bell-off.webp" alt="" class="bell-img"></button>
@@ -1247,6 +1257,7 @@ html:not([data-mode="dark"]),html[data-theme="green"]:not([data-mode="dark"]){--
 </div></div>
 <div id="nvPage" class="nv-page" aria-hidden="true"><div class="nv-in">
   <button type="button" class="ip-back nv-back" onclick="nvClose()">رجوع ←</button>
+  <div class="nv-tabs" role="tablist"><button type="button" role="tab" data-k="salawat" onclick="nvRender('salawat')">الصلاة على الحبيب ﷺ</button><button type="button" role="tab" data-k="quran" onclick="nvRender('quran')">قراءة القرآن</button></div>
   <div class="nv-head"><h2 id="nvT"></h2><p class="nv-q" id="nvQ"></p><p class="nv-sub" id="nvSub"></p></div>
   <ol class="nv-list" id="nvList"></ol>
 </div></div>
@@ -1312,7 +1323,7 @@ function updateThemeColor(){
   document.documentElement.style.background=color=== '#2c3036' ? '#2c3036' : getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
   document.body.style.background=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
 }
-function setTheme(theme){const allowed=['green','rose','blue','purple','beige'];theme=allowed.includes(theme)?theme:'green';document.documentElement.dataset.theme=theme;try{_ls.setItem('ibada_theme_v1',theme)}catch(e){}const sel=document.getElementById('themeSelect');if(sel)sel.value=theme;updateThemeColor();}
+function setTheme(theme){theme='green';/* شعبان: لون واحد ثابت، بدون اختيار لون */document.documentElement.dataset.theme=theme;try{_ls.setItem('ibada_theme_v1',theme)}catch(e){}const sel=document.getElementById('themeSelect');if(sel)sel.value=theme;updateThemeColor();}
 function applyMode(mode){mode=mode==='dark'?'dark':'light';document.documentElement.dataset.mode=mode;try{_ls.setItem('ibada_mode_v1',mode)}catch(e){}const btn=document.getElementById('modeBtn');if(btn)btn.textContent=mode==='dark'?'☀️ الوضع النهاري':'🌙 الوضع الليلي';const lp=document.getElementById('rjLamp');if(lp){lp.setAttribute('aria-pressed',mode==='dark');lp.setAttribute('aria-label',mode==='dark'?'الرجوع للوضع النهاري':'تشغيل الوضع الليلي');}updateThemeColor();}
 function toggleMode(){applyMode(document.documentElement.dataset.mode==='dark'?'light':'dark');}
 // سحب اللمبة: بتنزل مع الإصبع، ولما تنفلت بتضوي/بتطفي وبتتمرجح
@@ -2430,11 +2441,14 @@ const NV={
  salawat:{t:'نوايا الصلاة والسلام على حبيبنا محمد ﷺ',q:'',sub:'عندما أصلي وأسلم عليه ﷺ أنوي:',items:[
   'أن يصلي الله علي عشر صلوات ويرفعني عشر درجات ويكتب لي عشر حسنات ويمحو عني عشر سيئات','أن تبلغ الملائكة صلاتي وسلامي إلى النبي ﷺ ويقول له ملك موكّل بقبره: يا محمد هذا فلان بن فلان قد صلى عليك','أن يرد الله للنبي ﷺ روحه ليرد السلام علي','أن تصلي علي الملائكة','أن تزكو نفسي ويطهر قلبي','أن يزول همي ويغفر ذنبي','أن أكون أولى الناس بالنبي ﷺ يوم القيامة','أن أكون من أقرب الناس منزلة بالنبي ﷺ يوم القيامة','حتى لا يكون المجلس حسرة علي يوم القيامة','البعد عن الاتصاف بالبخل لمن لم يصل عليه ﷺ عند ذكره','أن من خطئ الصلاة على النبي ﷺ خطئ طريق الجنة','النجاة من دعوة النبي ﷺ وجبريل عليه السلام بالبعد في النار على من لم يصلّ عليه','أن يستجيب الله دعائي']}
 };
-function nvOpen(k){const d=NV[k];if(!d)return;const pg=document.getElementById('nvPage');
+function nvRender(k){const d=NV[k];if(!d)return;const pg=document.getElementById('nvPage');
+  document.querySelectorAll('.nv-tabs button').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
   document.getElementById('nvT').textContent=d.t;const q=document.getElementById('nvQ');q.textContent=d.q;q.hidden=!d.q;
   document.getElementById('nvSub').textContent=d.sub;
   const ol=document.getElementById('nvList');ol.innerHTML='';d.items.forEach((t,i)=>{const li=document.createElement('li');li.style.setProperty('--i',i);const n=document.createElement('b');n.textContent=(i+1).toLocaleString('ar-EG');const sp=document.createElement('span');sp.textContent=t;li.append(n,sp);ol.appendChild(li);});
-  pg.dataset.k=k;pg.classList.add('show');pg.setAttribute('aria-hidden','false');pg.scrollTop=0;document.body.style.overflow='hidden';try{history.pushState({nv:1},'');}catch(e){}}
+  pg.dataset.k=k;pg.scrollTop=0;}
+// فتح صفحة «النيّة مطيّة» على التبويب المطلوب
+function nvOpen(k){nvRender(k||'salawat');const pg=document.getElementById('nvPage');if(pg.classList.contains('show'))return;pg.classList.add('show');pg.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';try{history.pushState({nv:1},'');}catch(e){}}
 function nvHide(){const pg=document.getElementById('nvPage');pg.classList.remove('show');pg.setAttribute('aria-hidden','true');if(!document.querySelector('.ist-page.show'))document.body.style.overflow='';}
 function nvClose(){if(history.state&&history.state.nv)history.back();else nvHide();}
 window.addEventListener('popstate',()=>{const pg=document.getElementById('nvPage');if(pg&&pg.classList.contains('show'))nvHide();});
