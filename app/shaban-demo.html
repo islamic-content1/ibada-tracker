@@ -372,7 +372,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#1f5568;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2026.12.30.63";
+window.APP_VERSION = "2026.12.30.64";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1195,6 +1195,7 @@ html[data-mode="dark"] .nv-page::before{display:none}
 .ak-row{font-size:14.5px;line-height:1.7;margin:6px 0;color:var(--tx)}.ak-row b{color:var(--primary-dark)}
 .ak-en{font-size:14px;color:#8f4318;font-weight:700;margin-top:8px}
 .ak-done{margin-top:12px;width:100%;border:0;border-radius:999px;padding:11px;font-size:16px;font-weight:900;background:var(--primary);color:#fff;cursor:pointer}
+.ak-done.off{background:#efe8de;color:#9a8d7a;cursor:default}
 .ak-done.on{background:#e6f1e4;color:#336b45;box-shadow:0 0 0 1.5px #94c29c inset}
 .ak-past{margin:16px 0 0;text-align:right}
 .ak-past summary{cursor:pointer;font-weight:800;color:var(--primary-dark);padding:10px 14px;background:rgba(255,251,243,.9);border:1px solid #efd9c0;border-radius:14px;list-style:none}
@@ -2737,15 +2738,15 @@ const AKHLAQ=[{"j": 1, "s": "البقرة", "a": 83, "t": "وَقُولُواْ 
 function akDone(){try{return JSON.parse(_ls.getItem(AK_KEY)||'[]')}catch(e){return []}}
 function akDay(){const t=rjToday(),s=RJ.shaban;const n=Math.round((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-Date.UTC(s.getFullYear(),s.getMonth(),s.getDate()))/86400000)+1;return Math.min(30,Math.max(1,n));}
 function akPaint(){const n=akDone().length;const p=document.getElementById('khPill');if(p)p.textContent=n;const c=document.getElementById('akCount');if(c)c.textContent=n;const b=document.getElementById('akBar');if(b)b.style.width=(n/30*100)+'%';}
-function akCard(o,isToday){const done=akDone().includes(o.j);
+function akCard(o,isToday){const done=akDone().includes(o.j);const cur=akView||akDay();const open=o.j>=cur-1&&o.j<=cur;/* اليوم وإمبارح بس */
   return '<span class="ak-tag">اليوم '+o.j+' · الجزء '+o.j+'</span><div class="ak-k">'+o.k+'</div><p class="ak-ayah">﴿'+o.t+'﴾</p><div class="ak-ref">'+o.s+': '+o.a+'</div><p class="ak-row"><b>طبّقيها اليوم: </b>'+o.ap+'</p><p class="ak-en">'+o.en+'</p>'+
-  '<button type="button" class="ak-done'+(done?' on':'')+'" onclick="akToggle('+o.j+')">'+(done?'طبّقتها ✓':'طبّقتها')+'</button>';}
+  (open?'<button type="button" class="ak-done'+(done?' on':'')+'" onclick="akToggle('+o.j+')">'+(done?'طبّقتها ✓':'طبّقتها')+'</button>':'<button type="button" class="ak-done'+(done?' on':' off')+'" disabled>'+(done?'طبّقتها ✓':'فات وقتها')+'</button>');}
 let akView=0;
 function akGo(k){akView=Math.min(30,Math.max(1,(akView||akDay())+k));akRender();}
 function akRender(){const d=akView||akDay();const pv=document.getElementById('akPrev'),nx=document.getElementById('akNext');if(pv)pv.disabled=d<=1;if(nx)nx.disabled=d>=30;const t=AKHLAQ.find(o=>o.j===d);document.getElementById('akToday').innerHTML=akCard(t,true);
   const past=AKHLAQ.filter(o=>o.j<d).reverse();document.getElementById('akPastBox').hidden=!past.length;
   document.getElementById('akPast').innerHTML=past.map(o=>'<div class="ak-card">'+akCard(o,false)+'</div>').join('');akPaint();}
-function akToggle(j){let a=akDone();if(a.includes(j))a=a.filter(x=>x!==j);else{a.push(j);try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}}try{_ls.setItem(AK_KEY,JSON.stringify(a))}catch(e){}akRender();}
+function akToggle(j){const cur=akView||akDay();if(j<cur-1||j>cur)return;let a=akDone();if(a.includes(j))a=a.filter(x=>x!==j);else{a.push(j);try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}}try{_ls.setItem(AK_KEY,JSON.stringify(a))}catch(e){}akRender();}
 function khGet(){try{return Math.max(0,parseInt(_ls.getItem(KH_KEY),10)||0)}catch(e){return 0}}
 function khSet(n){try{_ls.setItem(KH_KEY,String(Math.max(0,n)))}catch(e){}khPaint();}
 function khPaint(){const n=khGet();const e=document.getElementById('khNum');if(e)e.textContent=n;akPaint();}
