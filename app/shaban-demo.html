@@ -372,7 +372,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#1f5568;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2026.12.30.60";
+window.APP_VERSION = "2026.12.30.61";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1155,11 +1155,28 @@ html[data-mode="dark"] .nv-page::before{display:none}
 .kh-cele small{display:block;margin-top:6px;font-size:16px;font-weight:800;color:#7a4a1c}
 @media (prefers-reduced-motion:reduce){.kh-hold.on .kh-fill{transition:none}.kh-num.bump{animation:none}}
 /* ===== خُلُق القرآن ===== */
+/* مرتّبة ومضغوطة عشان المصحف بالخلفية يضل مبيّن تحت */
+#khPage .nv-in{padding-top:58px!important;padding-bottom:40px!important}
+#khPage .nv-back{top:10px!important}
+#khPage .ak-count{display:flex;align-items:center;gap:10px;padding:7px 14px;margin:0 auto 8px;max-width:300px}
+#khPage .ak-count b{font-size:24px;display:inline}#khPage .ak-count span{font-size:12.5px;white-space:nowrap}
+#khPage .ak-count .ak-bar{flex:1;margin:0}
+#khPage .nv-top-q{font-size:22px!important;margin:0 0 2px!important}
+#khPage .ak-sub{margin:0 0 8px;font-size:12px}
+#khPage .ak-nav{margin:0 0 8px}#khPage .ak-nav button{padding:4px 12px;font-size:13px}#khPage .ak-nav span{font-size:11.5px}
+#khPage .ak-card{padding:12px 14px 12px}
+#khPage .ak-k{margin:4px 0 2px!important;font-size:25px!important}
+#khPage .ak-ayah{font-size:21px!important;line-height:1.75!important;margin:2px 0 0!important}
+#khPage .ak-ref{margin-bottom:6px}
+#khPage .ak-row{font-size:15.5px!important;line-height:1.6!important;margin:4px 0!important}
+#khPage .ak-en{font-size:15px!important;margin-top:4px!important}
+#khPage .ak-done{padding:9px;margin-top:10px}
+#khPage .ak-past{margin-top:10px}#khPage .ak-past summary{padding:8px 14px}
 #khPage::before{background-image:url(files/shaban/bg-akhlaq.webp?v=1)!important}
 .ak-card .ak-row{font-size:16.5px!important}
 .ak-card .ak-en{font-size:16px!important;text-align:center}
 /* بطاقة اليوم بطول ثابت، عشان «الأيام اللي فاتت» تضل بنفس المكان */
-#akToday{min-height:var(--akh,425px);display:flex;flex-direction:column;box-sizing:border-box}
+#akToday{min-height:var(--akh,318px);display:flex;flex-direction:column;box-sizing:border-box}
 #akToday .ak-tag{align-self:flex-start}
 #akToday .ak-done{margin-top:auto}
 .ak-card .ak-k{font-size:28px!important}
