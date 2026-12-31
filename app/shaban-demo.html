@@ -363,7 +363,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 <meta name="apple-mobile-web-app-title" content="برنامج عبادة">
 <meta name="theme-color" content="#c4662f">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✓</text></svg>">
-<link rel="apple-touch-icon" href="icon.png">
+<link rel="apple-touch-icon" href="files/shaban/icon-shaban-192.png?v=2">
 
 <style>
 .update-toast{position:fixed;left:12px;right:12px;bottom:16px;z-index:99999;background:#1f5568;color:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 6px 24px rgba(0,0,0,.25);display:none;align-items:center;gap:10px;justify-content:space-between;font-family:'Tufuli','TajDigits',sans-serif!important}
@@ -372,7 +372,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#1f5568;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2026.12.31.6";
+window.APP_VERSION = "2026.12.31.7";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -672,7 +672,7 @@ html[data-mode="dark"] .ig-i{background:var(--soft);color:#4ea1ff}
 .rj-hero .bp:active{transform:scale(.97)}
 .rj-hero .bp::after{content:"";position:absolute;inset:-12px -6px}
 .rj-hero .bp b{color:#a8762a;font-variant-numeric:tabular-nums}
-.bp-m{width:3.4cqw;height:4.6cqw;background:url(files/medals/medal-0.webp) center/contain no-repeat}
+.bp-m{width:3.4cqw;height:4.6cqw;background:url(files/shaban/medal-0.webp?v=1) center/contain no-repeat}
 html[data-mode="dark"] .rj-hero .bp{background:rgba(20,30,64,.85);color:#cfd6ea}
 html[data-mode="dark"] .rj-hero .bp b{color:#f3c57c}
 .med{display:block;width:100%;height:auto}
@@ -1237,7 +1237,7 @@ tfoot td,tr.tot td{background:#fdf3e6!important}
   <ol>
     <li><span class="ig-i"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>اضغطي زر <b>المشاركة</b> تحت بسفاري.<small>إذا ما لقيتيه، اضغطي <b>⋯</b> وبعدين «مشاركة».</small></span></li>
     <li><span class="ig-i"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8.5v7M8.5 12h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>انزلي واختاري <b>«إضافة إلى الشاشة الرئيسية»</b>، وبعدين «إضافة».</span></li>
-    <li><span class="ig-i"><img src="files/icons/bell.png" alt="" width="20" height="20"></span><span>افتحي البرنامج من <b>الأيقونة الجديدة</b>، واضغطي الجرس.</span></li>
+    <li><span class="ig-i"><img src="files/shaban/bell.png?v=1" alt="" width="20" height="20"></span><span>افتحي البرنامج من <b>الأيقونة الجديدة</b>، واضغطي الجرس.</span></li>
   </ol>
   <button type="button" class="ig-ok" onclick="iosGuideClose()">تمام</button>
 </div>
@@ -1256,8 +1256,8 @@ tfoot td,tr.tot td{background:#fdf3e6!important}
   <button class="appearance-btn nv-niya" type="button" onclick="nvOpen('salawat')" aria-label="النيّة مطيّة">النيّة مطيّة</button>
   <button class="appearance-btn rj-seed" id="sdBtn" type="button" onclick="sdOpen()" aria-label="بستاني"><img src="files/rajab/sprout.webp" alt="" class="sd-img"><b id="sdPill">0</b></button>
   <button class="appearance-btn rj-med kh-btn" type="button" onclick="khOpen()" aria-label="خُلُق القرآن"><img src="files/shaban/mushaf.png?v=2" alt="" class="kh-img"><b id="khPill">0</b></button>
-  <button class="appearance-btn rj-med" style="display:none" type="button" onclick="bdOpen()" aria-label="أوسمتي"><img src="files/medals/medal-0.webp" alt="" class="med-img"><b id="bdPill">0</b></button>
-  <button class="appearance-btn rj-bell" id="rjBtn" type="button" onclick="bellTap()" aria-label="الإشعارات: مش مفعّلة"><img src="files/icons/bell-off.webp" alt="" class="bell-img"></button>
+  <button class="appearance-btn rj-med" style="display:none" type="button" onclick="bdOpen()" aria-label="أوسمتي"><img src="files/shaban/medal-0.webp?v=1" alt="" class="med-img"><b id="bdPill">0</b></button>
+  <button class="appearance-btn rj-bell" id="rjBtn" type="button" onclick="bellTap()" aria-label="الإشعارات: مش مفعّلة"><img src="files/shaban/bell-off.webp?v=1" alt="" class="bell-img"></button>
 </div>
 <button type="button" id="demoRefreshBtn" onclick="refreshDemoApp()" aria-label="تحديث التطبيق إلى أحدث نسخة" style="display:block;width:100%;margin:0 0 8px;padding:8px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--sf);color:var(--primary);font-size:13px;font-weight:700;cursor:pointer">↻ تحديث التطبيق</button>
 <div class="how-box" id="goalsBox">
@@ -1432,7 +1432,7 @@ tfoot td,tr.tot td{background:#fdf3e6!important}
   <ol class="nv-list" id="nvList"></ol>
 </div></div>
 <div id="istCele" class="ist-cele"><div><span>🎉</span><b id="celeT"></b></div></div>
-<div class="rj-notif" id="rjNotif"><img src="icon.png" alt=""><div class="nt"><b>برنامج عبادة 🌙</b>لسا ما سجّلتي عبادة اليوم.. رجب شهر الزرع، لا يفوتك<br><small>الآن</small></div></div>
+<div class="rj-notif" id="rjNotif"><img src="files/shaban/icon-shaban-192.png?v=2" alt=""><div class="nt"><b>برنامج عبادة 🌙</b>لسا ما سجّلتي عبادة اليوم.. رجب شهر الزرع، لا يفوتك<br><small>الآن</small></div></div>
 
 <div id="extraSheet" class="ex-ov" onclick="if(event.target===this)closeExtra()"><div class="ex-box"><div class="ex-head"><b id="exTitle"></b><button type="button" onclick="closeExtra()">✕</button></div><div class="ex-body" id="exBody"></div></div></div>
 <div id="toast"></div>
@@ -2366,7 +2366,7 @@ function istDayRemoved(d){const days=rjGet('rj_ist_days',{});const old=days[d]||
 // ===== تحدّيات الآنسة = أوسمة (تجريبي) =====
 // كل تحدّي: يوم واحد لآخر اليوم، بدون نقاط. عملته = وسام، ما عملته/ما ردّت = فاتني
 const MED_COLORS=['#2a6f85','#24407a','#6b3d8f','#8b2d3a','#1f6f78','#a8662a','#3d5a2a','#7a2d6b'];
-function medSVG(color,missed){const i=0;return '<img class="med'+(missed?' miss':'')+'" src="files/medals/medal-'+(missed?'missed':i)+'.webp" alt="" width="240" height="320" loading="lazy">';}
+function medSVG(color,missed){const i=0;return '<img class="med'+(missed?' miss':'')+'" src="files/shaban/medal-'+(missed?'missed':i)+'.webp?v=1" alt="" width="240" height="320" loading="lazy">';}
 
 function medN(n){return n===1?'عليه وسام':n===2?'عليه وسامان':'عليه '+n+' أوسمة';}
 function medStack(c,missed){let h='<span class="mstack mstack'+Math.min(3,c.n)+'">';for(let k=0;k<Math.min(3,c.n);k++)h+=medSVG('',missed);return h+'</span>';}
@@ -2518,7 +2518,7 @@ function rjKey(b){const p='='.repeat((4-b.length%4)%4),r=atob((b+p).replace(/-/g
 function bellState(){return rjGet('rj_bell','off');}
 function bellPaint(){const b=document.getElementById('rjBtn');if(!b)return;let st=bellState();
   if('Notification' in window&&Notification.permission==='denied')st='off';
-  b.classList.toggle('b-off',st==='off');b.classList.toggle('b-mute',st==='mute');const im=b.querySelector('.bell-img');if(im)im.src='files/icons/bell-'+st+'.webp';
+  b.classList.toggle('b-off',st==='off');b.classList.toggle('b-mute',st==='mute');const im=b.querySelector('.bell-img');if(im)im.src='files/shaban/bell-'+st+'.webp?v=1';
   b.setAttribute('aria-label',st==='on'?'الإشعارات مفعّلة — اكبسي لكتمها':st==='mute'?'الإشعارات مكتومة — اكبسي لتفعيلها':'الإشعارات مش مفعّلة — اكبسي لتفعيلها');}
 async function bellSub(){const reg=await navigator.serviceWorker.register('rajab-sw.js',{scope:'rajab-demo.html'});
   if(!reg.active)await new Promise(r=>{const w=reg.installing||reg.waiting;if(!w)return r();w.addEventListener('statechange',()=>{if(w.state==='activated')r();});});
