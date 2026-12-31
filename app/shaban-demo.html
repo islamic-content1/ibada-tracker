@@ -372,7 +372,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#1f5568;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2026.12.30.58";
+window.APP_VERSION = "2026.12.30.59";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1159,7 +1159,8 @@ html[data-mode="dark"] .nv-page::before{display:none}
 .ak-card .ak-row{font-size:16.5px!important}
 .ak-card .ak-en{font-size:16px!important;text-align:center}
 /* بطاقة اليوم بطول ثابت، عشان «الأيام اللي فاتت» تضل بنفس المكان */
-#akToday{min-height:520px;display:flex;flex-direction:column;box-sizing:border-box}
+#akToday{min-height:var(--akh,425px);display:flex;flex-direction:column;box-sizing:border-box}
+#akToday .ak-tag{align-self:flex-start}
 #akToday .ak-done{margin-top:auto}
 .ak-card .ak-k{font-size:28px!important}
 .ak-card .ak-ayah{font-size:23px!important}
