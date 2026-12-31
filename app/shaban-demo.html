@@ -372,7 +372,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#8f4318;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2027.01.01.3";
+window.APP_VERSION = "2027.01.01.4";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1215,8 +1215,13 @@ td.cc{background:#fff1de!important;color:#9a4f1c!important}
 thead th{background:#fbe6cc!important;color:#8f4318!important;border-bottom-color:#efcfa6!important}
 tfoot td,tr.tot td{background:#fdf3e6!important}
 /* أحداث شعبان: مسكّرة افتراضياً، وحدث اليوم مميّز */
-.ev-body{display:none;padding:4px 14px 14px}
-.ev-box.open .ev-body{display:block}
+#evPage .ev-body{display:block;padding:0 0 40px}
+#evPage::before{background-image:url(files/shaban/bg-akhlaq-meadow.webp?v=1)!important}
+#evPage .ev-title{font-size:38px!important;line-height:1.5!important;margin:6px 0 4px!important}
+#evPage .ev-item{background:rgba(255,250,243,.95)}
+#evPage .ev-item.today{background:#fde3c3}
+#evPage .ev-gh{background:rgba(255,250,243,.9);display:inline-block;padding:3px 12px;border-radius:999px}
+#evDot{background:#c4662f!important}
 .ev-tag{font-size:11px;font-weight:700;color:#fff;background:#dd8a52;border-radius:999px;padding:2px 8px;margin-inline-start:6px;vertical-align:middle}
 .ev-item{position:relative;padding:10px 12px 10px 12px;margin-top:8px;border-radius:12px;background:#fffaf3;border:1px solid #f1dfc6}
 .ev-item h4{margin:0 0 5px;font-size:17px;font-weight:800;color:#8f4318;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -1256,10 +1261,6 @@ tfoot td,tr.tot td{background:#fdf3e6!important}
   </ol>
   <button type="button" class="ig-ok" onclick="iosGuideClose()">تمام</button>
 </div>
-<div class="how-box ev-box" id="evBox">
-  <div class="how-hdr" onclick="evToggle()"><span>أحداث شعبان <small id="evTodayTag" class="ev-tag" hidden>فيه حدث اليوم</small></span><span id="evArr">▼</span></div>
-  <div class="ev-body" id="evBody"></div>
-</div>
 <div class="how-box">
   <div class="how-hdr" onclick="toggleHow()"><span>كيف تُحسب النقاط؟</span><span id="howArr">▼</span></div>
   <div class="how-body" id="howBody"></div>
@@ -1275,6 +1276,7 @@ tfoot td,tr.tot td{background:#fdf3e6!important}
   <button class="appearance-btn nv-niya" type="button" onclick="nvOpen('salawat')" aria-label="النيّة مطيّة">النيّة مطيّة</button>
   <button class="appearance-btn rj-seed" id="sdBtn" type="button" onclick="sdOpen()" aria-label="بستاني"><img src="files/rajab/sprout.webp" alt="" class="sd-img"><b id="sdPill">0</b></button>
   <button class="appearance-btn rj-med kh-btn" type="button" onclick="khOpen()" aria-label="خُلُق القرآن"><img src="files/shaban/mushaf.png?v=2" alt="" class="kh-img"><b id="khPill">0</b></button>
+  <button class="appearance-btn rj-med kh-btn ev-btn" type="button" onclick="evOpen()" aria-label="أحداث شعبان"><img src="files/shaban/events-scroll.png?v=1" alt="" class="kh-img"><b id="evDot" hidden>1</b></button>
   <button class="appearance-btn rj-med" style="display:none" type="button" onclick="bdOpen()" aria-label="أوسمتي"><img src="files/shaban/medal-0.webp?v=1" alt="" class="med-img"><b id="bdPill">0</b></button>
   <button class="appearance-btn rj-bell" id="rjBtn" type="button" onclick="bellTap()" aria-label="الإشعارات: مش مفعّلة"><img src="files/shaban/bell-off.webp?v=1" alt="" class="bell-img"></button>
 </div>
@@ -1425,6 +1427,12 @@ tfoot td,tr.tot td{background:#fdf3e6!important}
   <div class="chips" id="iaChips"></div>
   <div class="cust"><input id="iaInp" type="text" inputmode="numeric" placeholder="مثلاً 250" onkeydown="if(event.key==='Enter')istAskCustom()"><button type="button" onclick="istAskCustom()">أضيفي</button></div>
   <a class="ia-skip" id="iaSkip" role="button" tabindex="0" onclick="istAskClose()">لاحقاً</a>
+</div></div>
+<div id="evPage" class="nv-page kh-page" aria-hidden="true"><div class="nv-in kh-in">
+  <button type="button" class="ip-back nv-back" onclick="evClose()" aria-label="رجوع"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M19 12H6M11 6.5L5.5 12 11 17.5" fill="none" stroke="url(#nvArG)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <p class="nv-top-q ev-title">أحداث شعبان</p>
+  <p class="ak-sub">فضل الشهر، وأحداث صارت فيه من السيرة</p>
+  <div class="ev-body" id="evBody"></div>
 </div></div>
 <div id="khPage" class="nv-page kh-page" aria-hidden="true"><div class="nv-in kh-in">
   <button type="button" class="ip-back nv-back" onclick="khClose()" aria-label="رجوع"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M19 12H6M11 6.5L5.5 12 11 17.5" fill="none" stroke="url(#nvArG)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -2785,8 +2793,11 @@ function evRender(){const box=document.getElementById('evBody');if(!box)return;c
  const card=e=>{const td=e.d&&e.d===dd;if(td)hit=true;
   return '<div class="ev-item'+(td?' today':'')+'"><h4>'+(e.y?'<span class="ev-y">'+e.y+'</span>':'')+e.t+(e.d?' <span class="ev-d">'+(td?'اليوم · ':'')+e.dl+'</span>':'')+'</h4><p>'+e.p+'</p>'+(e.s?'<span class="ev-src">'+e.s+'</span>':'')+'</div>';};
  box.innerHTML='<div class="ev-gh">فضل شعبان</div>'+SH_EVENTS.filter(e=>e.g==='f').map(card).join('')+'<div class="ev-gh">أحداث صارت بشعبان (بالترتيب)</div>'+SH_EVENTS.filter(e=>e.g==='e').map(card).join('');
- document.getElementById('evTodayTag').hidden=!hit;}
-function evToggle(){const b=document.getElementById('evBox');b.classList.toggle('open');document.getElementById('evArr').textContent=b.classList.contains('open')?'▲':'▼';}
+ const dot=document.getElementById('evDot');if(dot)dot.hidden=!hit;}
+function evOpen(){evRender();const pg=document.getElementById('evPage');pg.classList.add('show');pg.setAttribute('aria-hidden','false');pg.scrollTop=0;document.body.style.overflow='hidden';try{history.pushState({ev:1},'')}catch(e){}}
+function evHide(){const pg=document.getElementById('evPage');pg.classList.remove('show');pg.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+function evClose(){if(history.state&&history.state.ev)history.back();else evHide();}
+window.addEventListener('popstate',()=>{const pg=document.getElementById('evPage');if(pg&&pg.classList.contains('show'))evHide();});
 document.addEventListener('DOMContentLoaded',evRender);
 function akDay(){const t=rjToday(),s=RJ.shaban;const n=Math.round((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-Date.UTC(s.getFullYear(),s.getMonth(),s.getDate()))/86400000)+1;return Math.min(30,Math.max(1,n));}
 function akPaint(){const n=akDone().length;const p=document.getElementById('khPill');if(p)p.textContent=n;const c=document.getElementById('akCount');if(c)c.textContent=n;const ap=document.getElementById('akPts');if(ap)ap.textContent=(n*AK_PTS)+' نقطة';const b=document.getElementById('akBar');if(b)b.style.width=(n/30*100)+'%';}
