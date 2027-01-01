@@ -1288,7 +1288,6 @@ function renderPeriodPage(period,sorted,maxG){
   let html='';
   html+=renderPeriodChart(start,end);
   html+='<div class="period-girl-title">تفاصيل البنات — الأيام '+start+'–'+end+'</div>';
-  if(period===Math.floor((akDay()-1)/10))html+=notSentHtml();
   // نفس ترتيب قائمة الفترة: اللي إلها بيانات أول حسب النقاط، وبعدها اللي ما سجلت بهالفترة
   const order=girlsData.map((g,gi)=>({g,gi,...periodMetrics(g,start,end)})).sort((a,b)=>(b.daysWithData>0)-(a.daysWithData>0)||b.points-a.points||(b.pct||0)-(a.pct||0));
   let rk=0;
