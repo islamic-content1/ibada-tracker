@@ -1739,7 +1739,7 @@ function rjAkRender(){
   const has=rank.filter(x=>x.c>0);
   el.innerHTML='<div class="akm-days" role="tablist" aria-label="أيام خُلُق القرآن">'+days.map(x=>'<button type="button" role="tab" aria-selected="'+(x===d)+'" class="'+(x===d?'on':'')+'" onclick="akSel='+x+';rjAkRender()">'+(x===last?'اليوم':x)+'</button>').join('')+'</div>'
    +'<div class="akm-day"><b>'+esc(k.k)+'</b><p class="akm-ay">﴿'+esc(k.t)+'﴾ <small>['+esc(k.s)+': '+k.a+']</small></p></div>'
-   +'<div class="akm-who"><div class="akm-yes"><span>طبّقنه ('+yes.length+')</span><p>'+(yes.map(esc).join('، ')||'—')+'</p></div><div class="akm-no"><span>لسا ما طبّقنه ('+no.length+')</span><p>'+(no.map(esc).join('، ')||'—')+'</p></div></div>'
+   +'<div class="akm-who"><div class="akm-yes"><span>طبّقنه ('+yes.length+')</span><p>'+(yes.map(esc).join('، ')||'لسا ولا بنت')+'</p></div></div>'
    +'<div class="rjm-ttl"><span>مجموع الآيات</span><small>'+AK_PTS+' نقاط لكل آية</small></div>'
    +'<div class="rjm-list">'+(has.length?(akAll?has:has.slice(0,6)).map((x,i)=>'<div class="rjm-row'+(i<3?' r'+(i+1):'')+'"><span class="rk">'+(i+1)+'</span><div class="nm"><b>'+esc(x.n)+'</b><div class="mini"><i style="width:'+Math.round(x.c/30*100)+'%"></i></div><small class="rji-sub">'+(x.c*AK_PTS)+' نقطة</small></div><div class="vl"><b>'+x.c+'</b><small>من 30</small></div></div>').join(''):'<p class="rjc-empty">لسا ولا بنت طبّقت آية.</p>')
    +(has.length>6?'<button type="button" class="rjm-all" onclick="akAll=!akAll;rjAkRender()">'+(akAll?'إخفاء':'عرض الكل ('+has.length+')')+'</button>':'')+'</div>';
