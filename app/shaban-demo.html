@@ -372,7 +372,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#8f4318;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2027.01.01.22";
+window.APP_VERSION = "2027.01.01.23";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1260,7 +1260,7 @@ button:active{transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){button,button:active{transition:none;transform:none}}
 /* التباين: كل كتابة ≥ 4.5 (WCAG AA). البرتقالي أغمق شوي للكتابة والكبسات */
 html:not([data-mode="dark"]){--primary:#a9521f!important;--gD:#a9521f!important;--gold:#95531f!important;--mu:#6b614f!important}
-html:not([data-mode="dark"]) .btn-send{background:#2f6b5a!important;border-color:#2f6b5a!important;color:#fff!important;font-weight:700} /* أخضر المرج */
+html:not([data-mode="dark"]) .btn-send{background:#1f3b4d!important;border-color:#1f3b4d!important;color:#fff!important;font-weight:700} /* كحلي */
 .ev-y,.ak-count .ak-pts{background:#a9521f!important}
 .btn-reset{display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .ic-trash{flex:0 0 auto}
@@ -1286,6 +1286,14 @@ body>.tw{margin-bottom:16px!important}
 .send-dock.show{transform:none}
 .send-dock button{display:block;width:100%;max-width:728px;margin:0 auto;min-height:48px;border:none;border-radius:14px;background:#2f6b5a;color:#fff;font-family:inherit;font-size:17px;font-weight:700;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.send-dock{transition:none}}
+/* الجدول الأساسي بطول شاشة وحدة */
+body>.tw:not(.bonus-tw) thead th{padding:6px 2px!important}
+body>.tw td.ic{padding:3px 6px 3px 2px!important;line-height:1.25!important}
+body>.tw td.cell,body>.tw .cell-inner,body>.tw .qiyam-cell{height:36px!important}
+body>.tw .azkar-btn{height:20px!important}
+body>.tw .azkar-stack{gap:2px!important}
+body>.tw tr.tr-day td{padding:6px 1px!important}
+body>.tw td.cc{padding:2px 1px!important}
 /* مؤقتاً: زر الشمس/القمر مخفي */
 .rj-lamp{display:none!important}
 </style>
@@ -1863,7 +1871,7 @@ function build(){
     }
     if(AZKAR_TRIO&&ri===0){
       const ti=document.createElement('td');ti.className='ic';
-      ti.innerHTML='<div>أذكار الصباح والمساء والنوم</div><div class="azkar-key">ص = صباح · م = مساء · ن = نوم</div>';
+      ti.innerHTML='<div>أذكار الصباح والمساء والنوم</div>';
       tr.appendChild(ti);
       tr.appendChild(ptsCell(r,ROWS[0].pts+ROWS[1].pts+ROWS[2].pts));
       for(const d of days){const tc=document.createElement('td');tc.className='cell azkar-cell';renderAzkarCell(tc,d);tr.appendChild(tc);}
@@ -2901,14 +2909,6 @@ function khUndo(){khSet(khGet()-1);document.getElementById('khUndo').hidden=true
   b.addEventListener('contextmenu',e=>e.preventDefault());
   khPaint();
 })();
-</script>
-<div id="sendDock" class="send-dock" aria-hidden="true"><button type="button" tabindex="-1" onclick="sendToManager()">إرسال نتائجي</button></div>
-<script>
-// كبسة الإرسال الثابتة: بتطلع لما البنت تنزل تحت الهيدر وكبسة الإرسال الأصلية مش ظاهرة
-(function(){const dock=document.getElementById('sendDock'),btn=document.getElementById('sendBtn'),hdr=document.querySelector('.hdr');if(!dock||!btn||!('IntersectionObserver' in window))return;
- let btnVis=false,hdrVis=true;const upd=()=>{const on=!btnVis&&!hdrVis;dock.classList.toggle('show',on);dock.setAttribute('aria-hidden',on?'false':'true');dock.querySelector('button').tabIndex=on?0:-1;};
- new IntersectionObserver(e=>{btnVis=e[0].isIntersecting;upd();}).observe(btn);
- if(hdr)new IntersectionObserver(e=>{hdrVis=e[0].isIntersecting;upd();}).observe(hdr);})();
 </script>
 </body>
 </html>
