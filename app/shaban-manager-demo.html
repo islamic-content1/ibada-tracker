@@ -592,7 +592,7 @@ html[data-mode="dark"] .akm-day{background:#1f2a4d}html[data-mode="dark"] .akm-l
 .stats{grid-template-columns:1fr 1fr!important}
 .ns-line{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:var(--sf);border:1px solid var(--bd)}.ns-line span{display:block;font-size:12px;font-weight:700;color:#b4483c;margin-bottom:2px}.ns-line p{margin:0;font-size:15px;line-height:1.7;color:var(--tx)}
 html[data-mode="dark"] .ns-line span{color:#f0a090}
-.tr{font-style:normal;font-size:12px;margin-inline-start:4px}.tr.up{color:var(--gD)}.tr.dn{color:#b4483c}
+.tr{font-size:12px;font-weight:700;margin-top:2px}.tr.up{color:var(--gD)}.tr.dn{color:#b4483c}
 html[data-mode="dark"] .tr.up{color:#f0c98a}html[data-mode="dark"] .tr.dn{color:#f0a090}
 .sh-qr{margin:10px 2px 2px}.sh-qt{font-size:12px;font-weight:700;color:var(--mu);margin-bottom:6px}
 .sh-qi{display:flex;flex-wrap:wrap;gap:6px}.sh-qi span{font-size:12px;color:var(--mu);background:var(--goldL);border:1px solid var(--bd);border-radius:999px;padding:3px 10px}.sh-qi b{color:var(--gD);font-size:15px;font-variant-numeric:tabular-nums}
@@ -609,6 +609,8 @@ html[data-mode="dark"] [style*="color:#a9521f"]{color:#f0c98a!important}html[dat
 html[data-mode="dark"] .gc-last.old{color:#f0a090}
 html[data-mode="dark"] .rja-tabs button.on{color:#121a31!important}
 .dd.e,.dd.e .dn{color:#766b58!important}html[data-mode="dark"] .dd.e,html[data-mode="dark"] .dd.e .dn{color:#a9a08e!important}
+/* جدول البنت بياخد كل عرض الكرت عشان ما يصغر كتير */
+.details .rjv-wrap{margin-left:-14px!important;margin-right:-14px!important;width:calc(100% + 28px)!important}
 #toast{background:#1f3b4d!important;color:#fdf7ec!important;box-shadow:0 6px 18px rgba(31,59,77,.3)}
 button:active{transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){button:active{transform:none}}
@@ -1466,10 +1468,10 @@ function girlCard(g,gi,sorted,maxG,per){
   // راس الكرت: بالتبويبات بيعرض نقاط ومعدل الفترة نفسها
   const hp=per?per.pct:dayPct,hpts=per?per.points:g.grand;
   const hpc=hp!=null?(hp>=80?'#a9521f':hp>=50?'#8a6508':'#c0392b'):'#aaa';
-  const hpl=hp!=null?'<span style="background:#e8f6ee;border:1px solid var(--bd);border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700;color:'+hpc+'">'+hp+'%'+trendHtml(per)+'</span>':'';
+  const hpl=hp!=null?'<span style="background:#e8f6ee;border:1px solid var(--bd);border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700;color:'+hpc+'">'+hp+'%</span>':'';
   return '<div class="girl-card" id="gcard_'+gi+'" data-name="'+esc(g.name)+'">'
     +'<div class="gc-hdr" onclick="toggleGirlCard('+gi+')">'
-    +'<div class="gc-name">'+medal+' '+esc(g.name)+lastSeen(g)+'</div>'
+    +'<div class="gc-name">'+medal+' '+esc(g.name)+lastSeen(g)+trendHtml(per)+'</div>'
     +'<div style="display:flex;align-items:center;gap:6px">'+hpl+'<div class="gc-pts">'+hpts+' نقطة</div><span id="garr_'+gi+'" style="color:#a8e6c0;font-size:12px">▼</span></div>'
     +'</div>'
     +'<div class="gc-body" id="gbody_'+gi+'" style="display:none">'
@@ -1763,7 +1765,7 @@ function notSentHtml(){const t=new Date().toDateString();const gs=(typeof girlsD
   return gs.length?'<div class="ns-line"><span>لم يُرسلن اليوم ('+gs.length+')</span><p>'+gs.map(esc).join('، ')+'</p></div>':'';}
 // سهم التحسّن: معدل هالفترة مقابل اللي قبلها
 function trendHtml(per){if(!per||per.pct==null||per.prevPct==null)return '';const d=per.pct-per.prevPct;if(Math.abs(d)<3)return '';
-  return '<i class="tr '+(d>0?'up':'dn')+'" title="'+(d>0?'تحسّن':'تراجع')+' بمقدار '+Math.abs(d)+'% عن الفترة السابقة">'+(d>0?'▲':'▼')+'</i>';}
+  return '<div class="tr '+(d>0?'up':'dn')+'">'+(d>0?'تحسّنت':'تراجعت')+' عن الفترة السابقة '+Math.abs(d)+'%</div>';}
 // القرآن بشعبان: كم يوم عملت كل ورد
 function quranHtml(g){const rows=ROWS.map((r,ri)=>({r,ri})).filter(x=>!x.r.hidden&&x.r.cat==='القرآن');if(!rows.length)return '';
   const items=rows.map(x=>{let n=0;for(let d=1;d<=DAYS;d++)if(((g.state||{})[sk(x.ri,d)]||0)===1)n++;return '<span>'+esc(String(x.r.ibadaHtml||x.r.ibada).replace(/<[^>]+>/g,''))+' <b>'+n+'</b></span>';}).join('');
