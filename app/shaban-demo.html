@@ -372,7 +372,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#8f4318;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2027.01.01.13";
+window.APP_VERSION = "2027.01.01.14";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1274,7 +1274,7 @@ button:active{transform:scale(.97)}
   </div>
 
 </div>
-<div id="chBox"></div>
+<div id="chBox" hidden></div>
 <div class="ios-guide" id="iosGuide" hidden>
   <div class="ig-h"><b>عشان يوصلك التذكير ع الآيفون</b><button type="button" class="ig-x" onclick="iosGuideClose()" aria-label="سكّري">✕</button></div>
   <p>ضيفي البرنامج ع الشاشة الرئيسية، مرة وحدة بس:</p>
@@ -2441,7 +2441,10 @@ function chAll(){
   return a;
 }
 function chColor(c){return MED_COLORS[c.id%MED_COLORS.length];}
+// شعبان: شلنا التحديات والأوسمة
+const CH_OFF=true;
 function chRender(){
+  if(CH_OFF){const bx=document.getElementById('chBox');if(bx)bx.innerHTML='';return;}
   const a=chAll(),today=chToday(),open=a.filter(c=>c.day===today&&!c.st);
   document.getElementById('chBox').innerHTML=open.map(c=>'<div class="ch-card" id="ch'+c.id+'"><div class="ch-m">'+medSVG(chColor(c))+'</div><div class="ch-b"><small>تحدّي من الآنسة · لآخر اليوم · '+medN(c.n)+'</small><b>'+c.t+'</b><div class="ch-btns"><button type="button" class="y" onclick="chAns('+c.id+',1)">عملته ✓</button><button type="button" class="n" onclick="chAns('+c.id+',0)">ما عملته</button></div></div></div>').join('');
   const got=a.filter(c=>c.st==='done').reduce((x,c)=>x+c.n,0);document.getElementById('bdPill').textContent=got;
@@ -2543,14 +2546,14 @@ async function chSync(){if(chSyncBusy){chSyncAgain=true;return;}chSyncBusy=true;
     if(ok){const f=chAll(),x=f.find(y=>y.id===c.id);if(x&&x.st===c.st){x.sync=1;rjSet('rj_ch',f);}}
   }
 }catch(e){}finally{chSyncBusy=false;if(chSyncAgain){chSyncAgain=false;setTimeout(chSync,50);}}}
-async function chServer(){chSync();if(chSrvBusy)return;chSrvBusy=true;try{const rows=await rpc('demo_ch_list',{});if(Array.isArray(rows)&&rows.length){
+async function chServer(){if(CH_OFF)return;chSync();if(chSrvBusy)return;chSrvBusy=true;try{const rows=await rpc('demo_ch_list',{});if(Array.isArray(rows)&&rows.length){
   const a=chAll();let added=0;rows.forEach(r=>{const id=1e6+Number(r.id);if(!a.some(c=>c.id===id)){a.unshift({id,day:r.day,t:r.t,st:'',n:r.n||1});added++;}});
   if(added){rjSet('rj_ch',a);chRender();try{bdRender();}catch(e){}showToast(added===1?'وصلك تحدّي جديد من الآنسة 🏅':'وصلك '+added+' تحدّيات جديدة من الآنسة 🏅');
     const b=document.getElementById('chBox');if(b&&b.firstElementChild)b.firstElementChild.scrollIntoView({behavior:'smooth',block:'center'});}}}catch(e){}chSrvBusy=false;}
 // إذا الجرس مفعّل من قبل، بنحفظ الاشتراك عشان يوصله إشعار التحدّي
 (async function(){try{if(!('serviceWorker' in navigator))return;const reg=await navigator.serviceWorker.getRegistration('rajab-demo.html');if(!reg)return;const sub=await reg.pushManager.getSubscription();if(sub&&rjGet('rj_bell','off')!=='mute'){rpc('demo_sub_save',{p_sub:sub.toJSON()}).catch(()=>{});if(rjGet('rj_bell','off')==='off'&&Notification.permission==='granted'){rjSet('rj_bell','on');bellPaint();}}else if(!sub&&rjGet('rj_bell','off')==='on'){rjSet('rj_bell','off');bellPaint();}}catch(e){}})();
 setInterval(()=>{if(!document.hidden)chServer();},30000);
-function chInbox(){chServer();let ib=[];try{ib=JSON.parse(localStorage.getItem('rjdemo_inbox')||'[]');}catch(e){}if(!ib.length)return;
+function chInbox(){if(CH_OFF)return;chServer();let ib=[];try{ib=JSON.parse(localStorage.getItem('rjdemo_inbox')||'[]');}catch(e){}if(!ib.length)return;
   const a=chAll();let added=0;ib.forEach(x=>{if(!a.some(c=>c.id===x.id)){a.unshift({id:x.id,day:x.day,t:x.t,st:'',n:x.n||1});added++;}});
   if(added){rjSet('rj_ch',a);chRender();try{bdRender();}catch(e){}showToast(added===1?'وصلك تحدّي جديد من الآنسة 🏅':'وصلك '+added+' تحدّيات جديدة من الآنسة 🏅');
     const b=document.getElementById('chBox');if(b&&b.firstElementChild)b.firstElementChild.scrollIntoView({behavior:'smooth',block:'center'});}}
