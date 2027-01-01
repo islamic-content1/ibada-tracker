@@ -372,7 +372,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#8f4318;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2027.01.01.10";
+window.APP_VERSION = "2027.01.01.11";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1121,7 +1121,7 @@ html:not([data-mode="dark"]){--done-bg:#fde3c3!important;--done-border:#e6a05c!i
 .ic-img{display:none!important}
 /* صفوف القرآن مميزة بلون دهبي */
 /* رابط الملاحظة بشكل كبسة بلون البرنامج */
-a.note-link{display:inline-block;margin-top:2px;padding:7px 18px;border-radius:999px;background:var(--primary);color:#fff!important;text-decoration:none;font-weight:800}
+a.note-link{display:inline-block;margin:2px 0 4px;padding:7px 18px;border-radius:999px;background:var(--primary);color:#fff!important;text-decoration:none;font-weight:800}
 /* ===== ختماتي ===== */
 .kh-btn .kh-img{width:26px;height:26px;display:block;object-fit:contain}
 /* خلفية النوايا ثابتة ورا المحتوى (بتشتغل كمان على الآيفون) */
@@ -2155,7 +2155,7 @@ function rjPatchCfg(cfg){
   // شعبان: طلب العلم الشرعي انشال (بنخفيه بس عشان ما تتغير أرقام الصفوف)
   {const tl=R.findIndex(r=>r&&/طلب\s+علم/.test(String(r.ibada||'')));if(tl>=0)R[tl].hidden=true;}
   if(find('سماع سلسلة تذوق العبادات')<0)R.push({cat:'التزكية',ibada:'سماع سلسلة تذوق العبادات',pts:5,bonus:true});
-  cfg.IBADA_NOTES['سماع سلسلة تذوق العبادات']='سلسلة «تذوّق العبادات» للدكتور أحمد العربي، من بودكاست فاهم<br><br>فيها ٤ حلقات: الصلاة، القرآن، الدعاء، الذكر<br>كل حلقة حوالي ساعة ونص<br><br><b>عشان تخلصيها بشهر شعبان، اسمعي ١٢ دقيقة كل يوم على الأقل</b><br><br><a class="note-link" href="https://www.youtube.com/playlist?list=PLSFJcWy6euuDj6XSqBM-MmKhCyrXK_ywv" target="_blank" rel="noopener">افتحي السلسلة</a>';
+  cfg.IBADA_NOTES['سماع سلسلة تذوق العبادات']='سلسلة «تذوّق العبادات» للدكتور أحمد العربي، من بودكاست فاهم<br><br>فيها ٤ حلقات: الصلاة، القرآن، الدعاء، الذكر<br>ومعها حلقة «أنا صاحبك القرآن» للدكتور أحمد العربي مع د. هيثم طلعت<br>كل حلقة حوالي ساعة ونص<br><br><b>عشان تخلصيهم بشهر شعبان، اسمعي ١٥ دقيقة كل يوم على الأقل</b><br><br><a class="note-link" href="https://www.youtube.com/playlist?list=PLSFJcWy6euuDj6XSqBM-MmKhCyrXK_ywv" target="_blank" rel="noopener">افتحي السلسلة</a> <a class="note-link" href="https://youtu.be/lkX6mcCD3CI" target="_blank" rel="noopener">أنا صاحبك القرآن</a>';
   cfg.ROWS=R;return cfg;
 }
 function applyConfig(cfg){
