@@ -695,16 +695,18 @@ async function realRpc(fn,args){const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{m
 async function rpc(fn,args){
   if(fn==='mgr_get')return demoMgrGet();
   if(fn==='get_program')return realRpc(fn,args);
-  showToast('صفحة تجريبية — ما بيتغيّر إشي');return null;}
+  showToast('صفحة تجريبية — لن يتغيّر شيء');return null;}
+// يوم شعبان: ١ شعبان = ١٠ كانون الثاني ٢٠٢٧. قبلها (تجربة) بنعرض كأنه اليوم الخامس عشان تبين أكتر من يوم، و ?day=N بيختار يوم
+function akDay(){const q=parseInt(new URLSearchParams(location.search).get('day'),10);if(q>=1&&q<=30)return q;const t=new Date(),s=new Date(2027,0,10);if(t<s)return 5;const n=Math.round((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-Date.UTC(s.getFullYear(),s.getMonth(),s.getDate()))/864e5)+1;return Math.min(30,Math.max(1,n));}
 let _seed=7;function rnd(){_seed=(_seed*16807)%2147483647;return (_seed-1)/2147483646;}
 const DEMO_GIRLS=[['آلاء',.92],['مريم',.88],['نور الهدى',.85],['ليان',.8],['تسنيم',.76],['بتول',.72],['هبة',.68],['شهد',.62],['رغد',.58],['يارا',.5],['جنى',.42],['سلمى',.35],['رهف',.25],['ملك',.15]];
 async function demoMgrGet(){
   _seed=7;
   const p=await realRpc('get_program',{p_code:'g1-c2b05'});
-  const cfg=shabanConfig((p&&p.config)||p);const rows=[];const filledDays=12;const now=Date.now();
+  const cfg=shabanConfig((p&&p.config)||p);const rows=[];const filledDays=akDay();const now=Date.now();
   DEMO_GIRLS.forEach(([name,dil],gi)=>{
     const state={__schemaVersion:2};
-    const days=Math.max(2,Math.round(filledDays*(0.5+dil/2)));
+    const days=Math.max(1,Math.min(filledDays,Math.round(filledDays*(0.55+dil/2))));
     for(let d=1;d<=days;d++){(cfg.ROWS||[]).forEach((r,ri)=>{if(r.hidden)return;const x=rnd();
       if(r.negative){if(x<0.25)state[ri+'-'+d]=1;return;}
       state[ri+'-'+d]=x<dil?1:(x<dil+0.15?2:0);});}
@@ -862,7 +864,7 @@ function calcGirlDayPct(g){
 let avgPer=null; // بيفتح على الفترة الحالية
 // المعدل عند الآنسة: النقاط الأساسية ÷ كل أيام الفترة اللي مرّت (اليوم الفاضي = صفر)
 const RJ_DAY1=new Date(2026,11,10),RJ_FULL_DAY1=false; // آ. رمز: اليوم الأول ما انعبّى عند البنات، فبينحسب كامل للكل
-function rjDayNow(){const t=new Date();t.setHours(0,0,0,0);return Math.round((t-RJ_DAY1)/864e5)+1;}
+function rjDayNow(){return akDay();}
 function calcGirlPctRange(g,s,e){
   const dayMax=calcDayMax();if(!dayMax)return null;
   const today=rjDayNow(),last=Math.min(e,DAYS,today);let div=last-s+1;if(div<=0)return null;
@@ -890,8 +892,8 @@ function rjAvgRender(){
   el.innerHTML='<div class="rja-tabs">'+tabs+'</div>'
    +(list.length?list.map((x,i)=>{if(x.r.pct!==prev){tier++;prev=x.r.pct;}
      return '<div class="rank-item rja-it'+(tier<=4?' rja-t'+tier:'')+'"><div class="rnum rja-n'+(tier<=4?tier:'')+'">'+tier+'</div><div class="rinfo"><div class="rname">'+esc(x.g.name)+'</div><div class="rmeta">سجّلت '+x.r.days+' '+(x.r.days===1?'يوم':x.r.days===2?'يومين':x.r.days<=10?'أيام':'يوم')+'</div></div><div class="rja-pct">'+x.r.pct+'<small>/100</small></div></div>';}).join('')
-     :'<p class="rjc-empty">هالفترة لسا ما بلّشت.</p>')
-   +(none.length&&list.length?'<p class="rja-none">ما سجّلن بهالفترة: '+none.map(esc).join('، ')+'</p>':'');
+     :'<p class="rjc-empty">لم تبدأ هذه الفترة بعد.</p>')
+   +(none.length&&list.length?'<p class="rja-none">لم يسجّلن في هذه الفترة: '+none.map(esc).join('، ')+'</p>':'');
 }
 function calcGirlDayBase(g,d){
   let t=0;ROWS.forEach((r,ri)=>{if(!r.hidden&&((g.state||{})[sk(ri,d)]||0)===1)t+=getBasePts(g,ri,d);});return t;
@@ -956,7 +958,7 @@ function tamaraHowHtml(cfg){
   const category=r=>r.cat==='تزكية'?'التزكية':r.cat;
   const section=t=>'<div class="sec-title">'+esc(t)+'</div>';
   const row=(label,points,note='',type='')=>'<div class="row'+(type==='negative'?' neg':'')+'"'+(type==='bonus'?' style="background:#fff8e1"':'')+'><span>'+esc(label)+(type==='bonus'?' · إضافي':'')+(note?'<br><small>'+esc(note)+'</small>':'')+'</span><span>'+esc(points)+'</span></div>';
-  let html=section('طريقة الحساب')+row('النقاط الأساسية اليومية',total+' نقطة','المعدل من 100 بينحسب على كل أيام الفترة اللي مرّت، واليوم اللي ما انعبّى بينحسب صفر (النقاط الأساسية بدون البونص).')+row('مجموع النقاط','الأساسي + الإضافي','تُضاف نقاط التسميع إلى المجموع الكلي. لا تدخل النقاط الإضافية في نسبة الإنجاز.');
+  let html=section('طريقة الحساب')+row('النقاط الأساسية اليومية',total+' نقطة','يُحسب المعدل من 100 على جميع أيام الفترة التي مضت، ويُحسب اليوم غير المعبّأ صفراً (النقاط الأساسية دون البونص).')+row('مجموع النقاط','الأساسي + الإضافي','تُضاف نقاط التسميع إلى المجموع الكلي. لا تدخل النقاط الإضافية في نسبة الإنجاز.');
   for(const cat of [...new Set(rows.map(category))]){
     html+=section(cat);
     const sorted=rows.filter(r=>category(r)===cat);
@@ -977,7 +979,7 @@ function tamaraHowHtml(cfg){
     }
   }
   if(cfg.counter!==false)html+=section('التسميع')+row('أخذ موعد تسميع قرآن','+5 لكل مرة','تضاف إلى المجموع الكلي.');
-  html+=section('شعبان')+row('خُلُق القرآن','3 لكل آية','كل آية بتطبّقها البنت بيومها، وبتنضاف على المجموع الكلي.')+row('الصلاة على الحبيب ﷺ','هدف 70,000','بتنعرض بتبويبها، وما بتدخل بالنقاط.');
+  html+=section('شعبان')+row('خُلُق القرآن','3 لكل آية','لكل آية تطبّقها البنت في يومها، وتُضاف إلى المجموع الكلي.')+row('الصلاة على الحبيب ﷺ','هدف 70,000','تُعرض في تبويبها، ولا تدخل في النقاط.');
   return html;
 }
 
@@ -1085,7 +1087,7 @@ async function rjChSend(){
 
 let tamaraStats=[],sdAll=false,statsLoading=false;
 function fmtN(n){return Number(n).toLocaleString('en-US');}
-function plGirls(n){return n===0?'لسا ولا بنت':n===1?'بنت وحدة':n===2?'بنتين':(n<=10?n+' بنات':n+' بنت');}
+function plGirls(n){return n===0?'لم تطبّقه أي بنت بعد':n===1?'بنت وحدة':n===2?'بنتين':(n<=10?n+' بنات':n+' بنت');}
 let istAll=false;
 
 function rjSdRender(){const m=Object.fromEntries(tamaraStats.map(g=>[g.name,g.seeds]));
@@ -1571,7 +1573,7 @@ function buildPairGroups(){
   let tier=0,prev;
   grid.innerHTML=ranked.map(x=>{if(x.avgPct!==prev){tier++;prev=x.avgPct;}
     const medal=rankMedal(tier);
-    return '<div class="pg-card'+(tier<=3?' pg-t'+tier:'')+'"><div class="pg-m">'+medal+'</div><div class="pg-b"><b>'+x.selected.map(esc).join(' · ')+'</b><div class="pg-bar"><span style="width:'+(x.avgPct||0)+'%"></span></div><small>مجموع النقاط: '+x.points+'</small></div><div class="pg-pct">'+(x.avgPct===null?'—':x.avgPct+'%')+'</div></div>';}).join('')||'<div class="pairs-empty">لسا ما في بنات بالمجموعات</div>';
+    return '<div class="pg-card'+(tier<=3?' pg-t'+tier:'')+'"><div class="pg-m">'+medal+'</div><div class="pg-b"><b>'+x.selected.map(esc).join(' · ')+'</b><div class="pg-bar"><span style="width:'+(x.avgPct||0)+'%"></span></div><small>مجموع النقاط: '+x.points+'</small></div><div class="pg-pct">'+(x.avgPct===null?'—':x.avgPct+'%')+'</div></div>';}).join('')||'<div class="pairs-empty">لا توجد بنات في المجموعات بعد</div>';
 }
 function onPairSelection(e){
   const groups=currentPairGroups(),gi=Number(e.target.dataset.group),si=Number(e.target.dataset.slot),name=e.target.value;
@@ -1646,7 +1648,7 @@ function updateStats(sorted,avgAll){
     const active=girlsData.map(g=>periodMetrics(g,start,end)).filter(x=>x.daysWithData>0);
     const avgPts=active.length?Math.round(active.reduce((s,x)=>s+x.points,0)/active.length):0;
     const avgPct=active.length?Math.round(active.reduce((s,x)=>s+(x.pct||0),0)/active.length):0;
-    set('Total',active.length+'/'+girlsData.length,'سجّلن بهالفترة');
+    set('Total',active.length+'/'+girlsData.length,'سجّلن في هذه الفترة');
     set('Top',avgPts,'متوسط النقاط');
     set('Avg',avgPct+'%','متوسط المعدل');
   }else{
@@ -1681,7 +1683,7 @@ function applySearch(){
   const ranked=girlsData.map((g,gi)=>({g,gi,...periodMetrics(g,start,end)})).sort((a,b)=>(b.daysWithData>0)-(a.daysWithData>0)||b.points-a.points||(b.pct||0)-(a.pct||0));
   let rk=0;ranked.forEach(x=>{x.rank=x.daysWithData>0?++rk:null;});
   const hits=ranked.filter(x=>normName(x.g.name).includes(q));
-  box.innerHTML=hits.length?hits.map(x=>'<button type="button" class="mx-res" onclick="goToGirl('+x.gi+')"><span>'+(x.rank?rankMedal(x.rank):'—')+'</span><span class="r-name">'+esc(x.g.name)+'</span><span class="r-meta">'+x.points+' نقطة'+(x.pct!=null?'، '+x.pct+'%':'')+'</span></button>').join(''):'<div class="mx-empty">ما في بنت بهالاسم</div>';
+  box.innerHTML=hits.length?hits.map(x=>'<button type="button" class="mx-res" onclick="goToGirl('+x.gi+')"><span>'+(x.rank?rankMedal(x.rank):'—')+'</span><span class="r-name">'+esc(x.g.name)+'</span><span class="r-meta">'+x.points+' نقطة'+(x.pct!=null?'، '+x.pct+'%':'')+'</span></button>').join(''):'<div class="mx-empty">لا توجد بنت بهذا الاسم</div>';
   box.classList.add('open');
 }
 // الضغط على نتيجة: بيفتح كرت البنت وبينزل عليه
@@ -1736,8 +1738,6 @@ function usePastedLink(param,store){
 <script>
 // ===== خُلُق القرآن بصفحة الآنسة =====
 const AKHLAQ=[{"j": 1, "s": "البقرة", "a": 83, "t": "وَقُولُواْ لِلنَّاسِ حُسۡنٗا", "k": "الكلمة الطيبة", "ap": "اليوم قولي لكل حدا بتحكي معه كلمة حلوة: شكراً، الله يسعدك، تسلم إيدك", "en": "كلمتك الحلوة صدقة، وممكن تغيّر يوم حدا كامل"}, {"j": 2, "s": "البقرة", "a": 237, "t": "وَلَا تَنسَوُاْ ٱلۡفَضۡلَ بَيۡنَكُمۡ", "k": "الوفاء والفضل", "ap": "افتكري اليوم معروف عمله حدا معك، وردّيله ولو بكلمة شكر أو دعوة", "en": "اللي بيحفظ الجميل، ربنا بيحفظله الخير"}, {"j": 3, "s": "آل عمران", "a": 92, "t": "لَن تَنَالُواْ ٱلۡبِرَّ حَتَّىٰ تُنفِقُواْ مِمَّا تُحِبُّونَ", "k": "العطاء مما نحب", "ap": "أعطي اليوم إشي بتحبيه لحدا: هدية، أكلة، أو وقت", "en": "العطاء مما نحب هو الطريق للبر"}, {"j": 4, "s": "آل عمران", "a": 134, "t": "وَٱلۡكَٰظِمِينَ ٱلۡغَيۡظَ وَٱلۡعَافِينَ عَنِ ٱلنَّاسِ", "k": "كظم الغيظ", "ap": "أول مرة بتعصّبي اليوم، اسكتي، وخدي نفس، وسامحي", "en": "القوية مش اللي بتغلب، القوية اللي بتملك نفسها وقت الغضب"}, {"j": 5, "s": "النساء", "a": 36, "t": "وَٱلۡجَارِ ذِي ٱلۡقُرۡبَىٰ وَٱلۡجَارِ ٱلۡجُنُبِ", "k": "الإحسان للجيران", "ap": "سلّمي على جيرانكم اليوم، أو ابعتيلهم إشي بسيط", "en": "الجار الطيب نعمة.. كوني أنتِ هالنعمة لجيرانك"}, {"j": 6, "s": "المائدة", "a": 2, "t": "وَتَعَاوَنُواْ عَلَى ٱلۡبِرِّ وَٱلتَّقۡوَىٰ", "k": "التعاون على الخير", "ap": "ساعدي اليوم أختك أو صاحبتك بإشي من دروسها أو شغل البيت", "en": "الخير بيكبر لما نعمله سوا"}, {"j": 7, "s": "الأنعام", "a": 54, "t": "فَقُلۡ سَلَٰمٌ عَلَيۡكُمۡ", "k": "إفشاء السلام", "ap": "بادري أنتِ بالسلام اليوم على كل حدا بتلاقيه", "en": "السلام هدية صغيرة بتنزرع فيها المحبة"}, {"j": 8, "s": "الأعراف", "a": 31, "t": "وَكُلُواْ وَٱشۡرَبُواْ وَلَا تُسۡرِفُوٓاْ", "k": "ترك الإسراف", "ap": "اليوم ما تتركي أكل بالصحن، وسكّري الحنفية والضو اللي مش محتاجيته", "en": "النعمة بتدوم بالشكر، والشكر بيبلّش من الحفاظ عليها"}, {"j": 9, "s": "الأعراف", "a": 199, "t": "خُذِ ٱلۡعَفۡوَ وَأۡمُرۡ بِٱلۡعُرۡفِ وَأَعۡرِضۡ عَنِ ٱلۡجَٰهِلِينَ", "k": "العفو", "ap": "سامحي اليوم حدا غلط بحقك، حتى لو بقلبك بس", "en": "العفو راحة لقلبك قبل ما يكون هدية لغيرك"}, {"j": 10, "s": "الأنفال", "a": 46, "t": "وَلَا تَنَٰزَعُواْ فَتَفۡشَلُواْ وَتَذۡهَبَ رِيحُكُمۡ", "k": "ترك الخصام", "ap": "إذا صار نقاش اليوم، اتركيه قبل ما يصير خناقة", "en": "الاتفاق قوة، والخصام بيضيّع البركة"}, {"j": 11, "s": "التوبة", "a": 128, "t": "لَقَدۡ جَآءَكُمۡ رَسُولٞ مِّنۡ أَنفُسِكُمۡ عَزِيزٌ عَلَيۡهِ مَا عَنِتُّمۡ حَرِيصٌ عَلَيۡكُم بِٱلۡمُؤۡمِنِينَ رَءُوفٞ رَّحِيمٞ", "k": "الرحمة بالناس", "ap": "اليوم انتبهي لحدا تعبان أو زعلان، واسأليه عن حاله", "en": "كان ﷺ رؤوفاً رحيماً.. وإحنا على خطاه"}, {"j": 12, "s": "هود", "a": 115, "t": "وَٱصۡبِرۡ فَإِنَّ ٱللَّهَ لَا يُضِيعُ أَجۡرَ ٱلۡمُحۡسِنِينَ", "k": "الصبر على الطاعة", "ap": "كمّلي اليوم عبادة كنتِ مكسّلة عنها، واصبري عليها", "en": "ولا ذرة تعب بتضيع عند الله"}, {"j": 13, "s": "إبراهيم", "a": 7, "t": "لَئِن شَكَرۡتُمۡ لَأَزِيدَنَّكُمۡ", "k": "الشكر", "ap": "حاولي طول اليوم تستشعري النعم اللي إنتِ فيها، وكل ما تتذكري نعمة أو تحسي فيها، قولي «الحمد لله» من قلبك", "en": "الشكر مفتاح الزيادة"}, {"j": 14, "s": "النحل", "a": 90, "t": "إِنَّ ٱللَّهَ يَأۡمُرُ بِٱلۡعَدۡلِ وَٱلۡإِحۡسَٰنِ وَإِيتَآيِٕ ذِي ٱلۡقُرۡبَىٰ", "k": "صلة الرحم", "ap": "اتصلي اليوم بحدا من قرايبك صار إلك زمان ما حكيتيه", "en": "صلة الرحم بتوسّع الرزق وبتطوّل العمر"}, {"j": 15, "s": "الإسراء", "a": 23, "t": "فَلَا تَقُل لَّهُمَآ أُفّٖ وَلَا تَنۡهَرۡهُمَا وَقُل لَّهُمَا قَوۡلٗا كَرِيمٗا", "k": "بر الوالدين", "ap": "اليوم ردّي على أمك وأبوكِ بأحلى كلمة، وساعديهم بدون ما يطلبوا", "en": "رضا الله برضا الوالدين"}, {"j": 16, "s": "طه", "a": 44, "t": "فَقُولَا لَهُۥ قَوۡلٗا لَّيِّنٗا لَّعَلَّهُۥ يَتَذَكَّرُ أَوۡ يَخۡشَىٰ", "k": "اللين بالكلام", "ap": "احكي اليوم بصوت هادي ولطيف، حتى مع اللي بيزعّلك", "en": "إذا ربنا أمر باللين مع فرعون، فكيف مع اللي بنحبهم؟"}, {"j": 17, "s": "الحج", "a": 37, "t": "وَلَٰكِن يَنَالُهُ ٱلتَّقۡوَىٰ مِنكُمۡ", "k": "الإخلاص", "ap": "اعملي اليوم عبادة أو خير، وجدّدي نيتك إنه لله وحده، مش عشان حدا يشوف", "en": "الله بيشوف القلب.. والنية الصافية بتكبّر العمل الصغير"}, {"j": 18, "s": "المؤمنون", "a": 8, "t": "وَٱلَّذِينَ هُمۡ لِأَمَٰنَٰتِهِمۡ وَعَهۡدِهِمۡ رَٰعُونَ", "k": "الأمانة والوفاء بالعهد", "ap": "إذا وعدتِ حدا بإشي اليوم، أوفي فيه بوقته", "en": "الوفاء بالوعد من صفات المؤمنات"}, {"j": 19, "s": "الشعراء", "a": 183, "t": "وَلَا تَبۡخَسُواْ ٱلنَّاسَ أَشۡيَآءَهُمۡ", "k": "الإنصاف", "ap": "امدحي اليوم إشي حلو عند غيرك، وما تقلّلي من تعبه", "en": "الإنصاف إنك تشوفي الخير عند غيرك وتعترفي فيه"}, {"j": 20, "s": "القصص", "a": 77, "t": "وَأَحۡسِن كَمَآ أَحۡسَنَ ٱللَّهُ إِلَيۡكَ", "k": "الإحسان", "ap": "اعملي اليوم معروف لحدا ما بيستنى منك إشي", "en": "الله أحسن إلينا كتير.. فلنحسن لغيرنا"}, {"j": 21, "s": "لقمان", "a": 19, "t": "وَٱقۡصِدۡ فِي مَشۡيِكَ وَٱغۡضُضۡ مِن صَوۡتِكَۚ إِنَّ أَنكَرَ ٱلۡأَصۡوَٰتِ لَصَوۡتُ ٱلۡحَمِيرِ", "k": "الهدوء وخفض الصوت", "ap": "احكي اليوم بصوت منخفض، حتى لما تكوني متحمسة", "en": "الصوت الهادي بيوصل للقلب أسرع"}, {"j": 22, "s": "الأحزاب", "a": 41, "t": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱذۡكُرُواْ ٱللَّهَ ذِكۡرٗا كَثِيرٗا", "k": "دوام ذكر الله", "ap": "اربطي اليوم الذكر بشغلة بتعمليها كتير: كل ما تمسكي الجوال، قولي «سبحان الله»", "en": "قال ﷺ: «مَثَلُ الَّذِي يَذْكُرُ رَبَّهُ وَالَّذِي لَا يَذْكُرُ رَبَّهُ مَثَلُ الحَيِّ وَالمَيِّتِ» (رواه البخاري)"}, {"j": 23, "s": "الزمر", "a": 9, "t": "قُلۡ هَلۡ يَسۡتَوِي ٱلَّذِينَ يَعۡلَمُونَ وَٱلَّذِينَ لَا يَعۡلَمُونَ", "k": "طلب العلم", "ap": "تعلّمي اليوم معلومة جديدة عن دينك، وعلّميها لحدا", "en": "كل معلومة بتتعلميها عن دينك نور بقلبك وطريق للجنة"}, {"j": 24, "s": "غافر", "a": 44, "t": "وَأُفَوِّضُ أَمۡرِيٓ إِلَى ٱللَّهِ", "k": "التوكل على الله", "ap": "اليوم لما تقلقي من إشي، اعملي اللي عليكِ وقولي «فوّضت أمري إلى الله»", "en": "اللي بتتوكل على الله، ربنا بيكفيها"}, {"j": 25, "s": "الشورى", "a": 38, "t": "وَأَمۡرُهُمۡ شُورَىٰ بَيۡنَهُمۡ", "k": "الشورى", "ap": "قبل ما تقرّري إشي اليوم، اسألي حدا بتثقي فيه عن رأيه", "en": "الشورى بتنوّر الطريق"}, {"j": 26, "s": "الحجرات", "a": 12, "t": "وَلَا يَغۡتَب بَّعۡضُكُم بَعۡضًا", "k": "حفظ اللسان من الغيبة", "ap": "إذا انفتح حديث عن حدا غايب اليوم، غيّري الموضوع أو احكي عنه بالخير", "en": "سكوتك عن الغيبة حماية لأختك وأجر إلك"}, {"j": 27, "s": "النجم", "a": 32, "t": "فَلَا تُزَكُّوٓاْ أَنفُسَكُمۡۖ هُوَ أَعۡلَمُ بِمَنِ ٱتَّقَىٰٓ", "k": "التواضع", "ap": "اليوم اعملي خير بالسر، وما تحكي عنه لحدا", "en": "الخير المخفي بينك وبين الله أغلى خير"}, {"j": 28, "s": "الحشر", "a": 9, "t": "وَيُؤۡثِرُونَ عَلَىٰٓ أَنفُسِهِمۡ وَلَوۡ كَانَ بِهِمۡ خَصَاصَةٞ", "k": "الإيثار", "ap": "قدّمي غيرك على نفسك اليوم بإشي بتحبيه", "en": "الإيثار أعلى درجات الكرم"}, {"j": 29, "s": "الإنسان", "a": 8, "t": "وَيُطۡعِمُونَ ٱلطَّعَامَ عَلَىٰ حُبِّهِۦ مِسۡكِينٗا وَيَتِيمٗا وَأَسِيرًا", "k": "إطعام الطعام", "ap": "شاركي أكلك اليوم مع حدا، أو ساعدي بتحضير أكل لأهلك", "en": "الإطعام من أحب الأعمال لله"}, {"j": 30, "s": "العصر", "a": 3, "t": "وَتَوَاصَوۡاْ بِٱلۡحَقِّ وَتَوَاصَوۡاْ بِٱلصَّبۡرِ", "k": "التواصي بالخير", "ap": "ذكّري اليوم صاحبتك بعبادة بلطف، وشجّعيها عليها", "en": "النجاة مش لحالنا.. بنمسك إيد بعض"}];
-// يوم شعبان: ١ شعبان = ١٠ كانون الثاني ٢٠٢٧ (قبلها اليوم الأول، نفس صفحة البنات)
-function akDay(){const q=parseInt(new URLSearchParams(location.search).get('day'),10);if(q>=1&&q<=30)return q;const t=new Date(),s=new Date(2027,0,10);const n=Math.round((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-Date.UTC(s.getFullYear(),s.getMonth(),s.getDate()))/864e5)+1;return Math.min(30,Math.max(1,n));}
 let akSel=0,akAll=false;
 function rjAkRender(){
   const el=document.getElementById('rjAk');if(!el)return;
@@ -1750,17 +1750,17 @@ function rjAkRender(){
   const has=rank.filter(x=>x.c>0);
   el.innerHTML='<div class="akm-days" role="tablist" aria-label="أيام خُلُق القرآن">'+days.map(x=>'<button type="button" role="tab" aria-selected="'+(x===d)+'" class="'+(x===d?'on':'')+'" onclick="akSel='+x+';rjAkRender()">'+(x===last?'اليوم':x)+'</button>').join('')+'</div>'
    +'<div class="akm-day"><b>'+esc(k.k)+'</b><p class="akm-ay">﴿'+esc(k.t)+'﴾ <small>['+esc(k.s)+': '+k.a+']</small></p></div>'
-   +'<div class="akm-who"><div class="akm-yes"><span>طبّقنه ('+yes.length+')</span><p>'+(yes.map(esc).join('، ')||'لسا ولا بنت')+'</p></div></div>'
+   +'<div class="akm-who"><div class="akm-yes"><span>طبّقنه ('+yes.length+')</span><p>'+(yes.map(esc).join('، ')||'لم تطبّقه أي بنت بعد')+'</p></div></div>'
    +'<div class="rjm-ttl"><span>مجموع الآيات</span><small>'+AK_PTS+' نقاط لكل آية</small></div>'
-   +'<div class="rjm-list">'+(has.length?(akAll?has:has.slice(0,6)).map((x,i)=>'<div class="rjm-row'+(i<3?' r'+(i+1):'')+'"><span class="rk">'+(i+1)+'</span><div class="nm"><b>'+esc(x.n)+'</b><div class="mini"><i style="width:'+Math.round(x.c/30*100)+'%"></i></div><small class="rji-sub">'+(x.c*AK_PTS)+' نقطة</small></div><div class="vl"><b>'+x.c+'</b><small>من 30</small></div></div>').join(''):'<p class="rjc-empty">لسا ولا بنت طبّقت آية.</p>')
+   +'<div class="rjm-list">'+(has.length?(akAll?has:has.slice(0,6)).map((x,i)=>'<div class="rjm-row'+(i<3?' r'+(i+1):'')+'"><span class="rk">'+(i+1)+'</span><div class="nm"><b>'+esc(x.n)+'</b><div class="mini"><i style="width:'+Math.round(x.c/30*100)+'%"></i></div><small class="rji-sub">'+(x.c*AK_PTS)+' نقطة</small></div><div class="vl"><b>'+x.c+'</b><small>من 30</small></div></div>').join(''):'<p class="rjc-empty">لم تطبّق أي بنت آيةً بعد.</p>')
    +(has.length>6?'<button type="button" class="rjm-all" onclick="akAll=!akAll;rjAkRender()">'+(akAll?'إخفاء':'عرض الكل ('+has.length+')')+'</button>':'')+'</div>';
 }
 // مين ما بعتت اليوم (حسب آخر إرسال)
 function notSentHtml(){const t=new Date().toDateString();const gs=(typeof girlsData!=='undefined'?girlsData:[]).filter(g=>!g.updatedAt||new Date(g.updatedAt).toDateString()!==t).map(g=>g.name);
-  return gs.length?'<div class="ns-line"><span>لسا ما بعتن اليوم ('+gs.length+')</span><p>'+gs.map(esc).join('، ')+'</p></div>':'';}
+  return gs.length?'<div class="ns-line"><span>لم يُرسلن اليوم ('+gs.length+')</span><p>'+gs.map(esc).join('، ')+'</p></div>':'';}
 // سهم التحسّن: معدل هالفترة مقابل اللي قبلها
 function trendHtml(per){if(!per||per.pct==null||per.prevPct==null)return '';const d=per.pct-per.prevPct;if(Math.abs(d)<3)return '';
-  return '<i class="tr '+(d>0?'up':'dn')+'" title="'+(d>0?'تحسّنت':'نزلت')+' '+Math.abs(d)+'% عن الفترة اللي قبل">'+(d>0?'▲':'▼')+'</i>';}
+  return '<i class="tr '+(d>0?'up':'dn')+'" title="'+(d>0?'تحسّن':'تراجع')+' بمقدار '+Math.abs(d)+'% عن الفترة السابقة">'+(d>0?'▲':'▼')+'</i>';}
 // القرآن بشعبان: كم يوم عملت كل ورد
 function quranHtml(g){const rows=ROWS.map((r,ri)=>({r,ri})).filter(x=>!x.r.hidden&&x.r.cat==='القرآن');if(!rows.length)return '';
   const items=rows.map(x=>{let n=0;for(let d=1;d<=DAYS;d++)if(((g.state||{})[sk(x.ri,d)]||0)===1)n++;return '<span>'+esc(String(x.r.ibadaHtml||x.r.ibada).replace(/<[^>]+>/g,''))+' <b>'+n+'</b></span>';}).join('');
