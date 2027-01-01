@@ -372,7 +372,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#8f4318;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2027.01.01.26";
+window.APP_VERSION = "2027.01.01.28";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -459,7 +459,7 @@ input,select,textarea{font-size:15px!important}
 .ex-box.ist{text-align:center}
 .ex-box.ist .ex-head b{color:var(--gold)}
 .jr-box .ex-head b{color:var(--gold)}
-.appearance-bar{grid-template-columns:1fr 44px 44px 44px 44px!important}
+.appearance-bar{grid-template-columns:1fr 44px 44px 44px 44px 44px!important;gap:6px!important}
 .rj-bell{padding:0!important;font-size:17px!important}
 html[data-mode="dark"] .rj-strip{background:var(--soft);border-color:var(--bd)}
 html[data-mode="dark"] .rj-ist{background:var(--soft)}
@@ -781,7 +781,7 @@ html[data-mode="dark"] .bsm-top{color:#e9dcc0}
 .rj-hero .tx .row2{top:27.1cqw}
 
 /* الليلي: صورة كانفا الليلية */
-html[data-mode="dark"] .rj-hero{background-image:url(files/shaban/hdr-new2.webp?v=1)!important;filter:brightness(.72) saturate(.85)!important}
+html[data-mode="dark"] .rj-hero{background-image:url(files/shaban/hdr-night.webp?v=1)!important;filter:none!important}
 html[data-mode="dark"] .rj-hero .tx img.qt{filter:brightness(0) invert(1) drop-shadow(0 .3cqw .5cqw rgba(60,30,5,.55))!important}
 html[data-mode="dark"] .rj-hero .tx img.ay{filter:brightness(0) invert(1) sepia(.35) saturate(1.4) brightness(.98)!important}
 html[data-mode="dark"] .rj-hero .sg{background:rgba(20,30,64,.85)}
@@ -1065,7 +1065,7 @@ html:not([data-mode="dark"]) .nv-head h2{color:var(--primary-dark)!important}
 html:not([data-mode="dark"]) .nv-list li b{background:var(--primary-light)!important;color:var(--primary)!important}
 /* فوتر شعبان: شط البحيرة */
 .rj-foot{aspect-ratio:2400/900!important;background-image:url(files/shaban/foot-canva.webp?v=1)!important;background-position:center bottom!important;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 40%);mask-image:linear-gradient(180deg,transparent 0,#000 40%)}
-html[data-mode="dark"] .rj-foot{background-image:url(files/shaban/foot-canva.webp?v=1)!important;filter:brightness(.6) saturate(.85)!important}
+html[data-mode="dark"] .rj-foot{background-image:url(files/shaban/foot-night.webp?v=1)!important;filter:none!important}
 /* زر إرسال نتائجي أفتح */
 html:not([data-mode="dark"]) .btn-send{background:#dd8a52!important;border-color:#dd8a52!important}
 /* الفوتر: البحيرة أعلى */
@@ -1128,7 +1128,7 @@ a.note-link{display:inline-block;margin:2px 0 4px;padding:7px 18px;border-radius
 .nv-page,.kh-page{background:#fdf5ea!important}
 .nv-page::before{content:"";position:fixed;inset:0;z-index:-1;background:url(files/shaban/bg-niya.webp?v=1) center/cover no-repeat;pointer-events:none}
 .nv-page>.nv-in{position:relative;z-index:0}
-html[data-mode="dark"] .nv-page::before{display:none}
+html[data-mode="dark"] .nv-page::before{display:block}
 /* تصفّح أيام خُلُق القرآن (للتجربة) */
 .ak-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
 .ak-nav button{border:1px solid #efd9c0;background:rgba(255,251,243,.92);color:var(--primary-dark);font-weight:700;border-radius:999px;padding:7px 14px;cursor:pointer;font-size:15px}
@@ -1299,6 +1299,56 @@ thead th.tc{width:36px!important;font-size:12px!important;padding-left:0!importa
 body>.tw thead th.ti{padding-right:18px!important}
 /* بديل / ملاحظة / ملف أصغر شوي */
 .ic-more{min-width:40px!important;padding:0 6px!important;font-size:11px!important;line-height:1.5!important;border-width:1px}
+/* ===== الوضع الليلي لشعبان: كحلي غامق ودهبي دافي، بنفس ستايل الصور ===== */
+.sh-night{display:none!important}
+html[data-mode="dark"] .sh-day{display:none!important}
+html[data-mode="dark"] .sh-night{display:block!important}
+html[data-mode="dark"] .rj-hero .sh-t .sh-w{filter:drop-shadow(0 0 1cqw rgba(8,12,30,.55))!important}
+.md-btn{display:flex;align-items:center;justify-content:center}
+.md-img{width:26px;height:26px;object-fit:contain}
+.md-sun{display:none}
+html[data-mode="dark"] .md-sun{display:block}
+html[data-mode="dark"] .md-moon{display:none}
+.md-btn.spin .md-img{animation:mdSpin .5s cubic-bezier(.23,1,.32,1)}
+@keyframes mdSpin{from{transform:rotate(-90deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.md-btn.spin .md-img{animation:none}}
+html[data-mode="dark"],html[data-mode="dark"][data-theme="green"]{--bg:#121a31!important;--sf:#1b2545!important;--soft:#212c50!important;--bd:#33406a!important;--bd2:#2a365c!important;--tx:#f3ecdf!important;--mu:#c3b9a6!important;--primary:#e8b872!important;--primary-dark:#f6dcae!important;--primary-light:#27325a!important;--gD:#e8b872!important;--gDD:#f6dcae!important;--gold:#e8b872!important;--gold-l:#262f52!important;--gold-bd:#4a4a6a!important;--done-bg:#4a3b22!important;--done-border:#c99a52!important;--done-text:#f6d9a6!important;--miss-bg:#1f3555!important;--miss-border:#5d8cc0!important;--miss-text:#cfe2f7!important;--sh:0 1px 3px rgba(0,0,0,.35)!important}
+html[data-mode="dark"] body{background:var(--bg)!important;color:var(--tx)}
+html[data-mode="dark"] .btn-send{background:#e8b872!important;border-color:#e8b872!important;color:#1a2240!important}
+html[data-mode="dark"] .btn-report{background:var(--sf)!important;color:var(--primary)!important;border-color:var(--bd)!important}
+html[data-mode="dark"] td.cc,html[data-mode="dark"] thead th{background:#27325a!important;color:#f6dcae!important}
+html[data-mode="dark"] .ic-more{background:#262f52!important;border-color:#4a4a6a!important;color:#e8b872!important}
+html[data-mode="dark"] .azkar-btn{background:#212c50!important;border-color:#33406a!important;color:#c3b9a6!important}
+html[data-mode="dark"] .appearance-btn{background:var(--sf)!important;border-color:var(--bd)!important;color:var(--tx)!important}
+html[data-mode="dark"] .rj-hero .hj-sign{background:rgba(18,26,49,.75)!important;color:#f6dcae!important}
+html[data-mode="dark"] .sl-bar.sl-in{background:rgba(18,26,49,.72)!important;color:#f6dcae!important}
+html[data-mode="dark"] #khPage::before{background-image:url(files/shaban/bg-akhlaq-night.webp?v=1)!important}
+html[data-mode="dark"] #evPage::before{background-image:url(files/shaban/bg-events-night.webp?v=1)!important}
+html[data-mode="dark"] .nv-page::before{background-image:url(files/shaban/bg-niya-night.webp?v=1)!important}
+html[data-mode="dark"] .nv-page{background-color:#121a31!important;background-image:none!important}
+html[data-mode="dark"] .ip-scene.rjld{background-image:url(files/shaban/bg-madina-night.webp?v=1)!important}
+html[data-mode="dark"] .ev-item,html[data-mode="dark"] #evPage .ev-item{background:rgba(27,37,69,.92)!important;border-color:#33406a!important}
+html[data-mode="dark"] .ev-item h4{color:#f6dcae!important}
+html[data-mode="dark"] .ev-item p{color:#e6dccb!important}
+html[data-mode="dark"] .ev-item .ev-src{color:#b5a892!important}
+html[data-mode="dark"] .ev-item.today{background:#3a3222!important;border-color:#c99a52!important}
+html[data-mode="dark"] #evPage .ev-gh{background:rgba(27,37,69,.9)!important;color:#e8b872!important}
+html[data-mode="dark"] .ev-y,html[data-mode="dark"] .ak-count .ak-pts{background:#e8b872!important;color:#1a2240!important}
+html[data-mode="dark"] .nv-back{background:rgba(27,37,69,.55)!important;border-color:rgba(255,255,255,.18)!important}
+html[data-mode="dark"] .ex-box{background:rgba(27,37,69,.86)!important;border-top-color:rgba(255,255,255,.15)}
+html[data-mode="dark"] .ex-head button{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.15)!important;color:#f3ecdf!important}
+/* خُلُق القرآن بالليل */
+html[data-mode="dark"] .ak-card,html[data-mode="dark"] .ak-count,html[data-mode="dark"] .ak-past summary,html[data-mode="dark"] .ak-nav button{background:rgba(27,37,69,.9)!important;border-color:#33406a!important;box-shadow:none!important}
+html[data-mode="dark"] .ak-nav button,html[data-mode="dark"] .ak-past summary{color:#f6dcae!important}
+html[data-mode="dark"] .ak-ayah{color:#f3ecdf!important}
+html[data-mode="dark"] .ak-k{color:#f6dcae!important}
+html[data-mode="dark"] .ak-en{color:#e8b872!important}
+html[data-mode="dark"] .ak-row b{color:#e8b872!important}
+html[data-mode="dark"] .ak-bar{background:#2a365c!important}
+html[data-mode="dark"] .ak-tag{background:#e8b872!important;color:#1a2240!important}
+html[data-mode="dark"] .ak-done{background:#e8b872!important;color:#1a2240!important}
+html[data-mode="dark"] .nv-top-q,html[data-mode="dark"] #khPage .nv-top-q,html[data-mode="dark"] #evPage .ev-title{color:#f6dcae!important}
+html[data-mode="dark"] .ak-sub{color:#c3b9a6!important}
 /* مؤقتاً: زر الشمس/القمر مخفي */
 .rj-lamp{display:none!important}
 </style>
@@ -1309,7 +1359,7 @@ body>.tw thead th.ti{padding-right:18px!important}
   <div class="rj-hero" id="rjBan">
     <button type="button" class="rj-lamp" id="rjLamp" aria-label="تشغيل الوضع الليلي" aria-pressed="false" onclick="event.stopPropagation();if(event.detail===0)lampToggle()"><i class="cord"></i><span class="sky-orb" aria-hidden="true"><img class="sun" src="files/shaban/sun.webp?v=4" alt=""><img class="moon" src="files/shaban/moon.webp?v=4" alt=""></span></button>
         <div class="sg" role="button" tabindex="0" aria-label="رحلة رجب وشعبان ورمضان" onclick="event.stopPropagation();rjJourney()" onkeydown="if(event.key==='Enter')rjJourney()"><b id="banT" hidden></b><span id="jrCd"></span><i class="sg-go" aria-hidden="true">‹</i></div>
-    <div class="tx"><h1 class="sh-t"><img class="sh-w" src="files/shaban/word-shahr-shaban.png?v=1" alt="شهر شعبان"></h1><div class="hj-sign" id="hjBadge" aria-label="التاريخ الهجري"></div>
+    <div class="tx"><h1 class="sh-t"><img class="sh-w sh-day" src="files/shaban/word-shahr-shaban.png?v=1" alt="شهر شعبان"><img class="sh-w sh-night" src="files/shaban/word-shahr-shaban-night.png?v=1" alt="" aria-hidden="true"></h1><div class="hj-sign" id="hjBadge" aria-label="التاريخ الهجري"></div>
       </div>
     <div class="sl-bar sl-in"><div class="row2 one sl-row"><div class="ip" onclick="event.stopPropagation();istOpen()" role="button"><span class="lb">الصلاة على الحبيب ﷺ</span><span class="mb"><i id="istBar2"></i></span><b id="istPill">0%</b></div></div></div>
   </div>
@@ -1344,6 +1394,7 @@ body>.tw thead th.ti{padding-right:18px!important}
   <button class="appearance-btn rj-med kh-btn ev-btn" type="button" onclick="evOpen()" aria-label="أحداث شعبان"><img src="files/shaban/events-scroll.png?v=1" alt="" class="kh-img"><b id="evDot" hidden>1</b></button>
   <button class="appearance-btn rj-med" style="display:none" type="button" onclick="bdOpen()" aria-label="أوسمتي"><img src="files/shaban/medal-0.webp?v=1" alt="" class="med-img"><b id="bdPill">0</b></button>
   <button class="appearance-btn rj-med rf-btn" type="button" onclick="hardRefresh()" aria-label="تحديث البرنامج"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><defs><linearGradient id="rfG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6a05c"/><stop offset="1" stop-color="#b3592a"/></linearGradient></defs><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" fill="none" stroke="url(#rfG)" stroke-width="2.4" stroke-linecap="round"/><path d="M19.8 3.8v4.6h-4.6" fill="none" stroke="url(#rfG)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="appearance-btn rj-med md-btn" id="mdBtn" type="button" onclick="toggleMode()" aria-label="الوضع الليلي"><img src="files/shaban/icon-moon.png?v=2" alt="" class="md-img md-moon"><img src="files/shaban/icon-sun.png?v=1" alt="" class="md-img md-sun"></button>
   <button class="appearance-btn rj-bell" id="rjBtn" type="button" onclick="bellTap()" aria-label="الإشعارات: مش مفعّلة"><img src="files/shaban/bell-off.webp?v=1" alt="" class="bell-img"></button>
 </div>
 <button type="button" id="demoRefreshBtn" hidden onclick="refreshDemoApp()" aria-label="تحديث التطبيق إلى أحدث نسخة" style="display:block;width:100%;margin:0 0 8px;padding:8px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--sf);color:var(--primary);font-size:15px;font-weight:700;cursor:pointer">↻ تحديث التطبيق</button>
@@ -1581,14 +1632,14 @@ function updateThemeColor(){
   const theme=document.documentElement.dataset.theme||'green';
   const meta=document.querySelector('meta[name="theme-color"]');
   const colors={green:"#c4662f",rose:'#a44763',blue:'#376f9b',purple:'#7652a6',beige:'#80654a'};
-  const color=mode==='dark'?'#2c3036':(colors[theme]||colors.green);
+  const color=mode==='dark'?'#121a31':(colors[theme]||colors.green);
   if(meta)meta.setAttribute('content',color);
-  document.documentElement.style.background=color=== '#2c3036' ? '#2c3036' : getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  document.documentElement.style.background=color=== '#121a31' ? '#121a31' : getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
   document.body.style.background=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
 }
 function setTheme(theme){theme='green';/* شعبان: لون واحد ثابت، بدون اختيار لون */document.documentElement.dataset.theme=theme;try{_ls.setItem('ibada_theme_v1',theme)}catch(e){}const sel=document.getElementById('themeSelect');if(sel)sel.value=theme;updateThemeColor();}
 function applyMode(mode){mode=mode==='dark'?'dark':'light';document.documentElement.dataset.mode=mode;try{_ls.setItem('ibada_mode_v1',mode)}catch(e){}const btn=document.getElementById('modeBtn');if(btn)btn.textContent=mode==='dark'?'☀️ الوضع النهاري':'🌙 الوضع الليلي';const lp=document.getElementById('rjLamp');if(lp){lp.setAttribute('aria-pressed',mode==='dark');lp.setAttribute('aria-label',mode==='dark'?'الرجوع للوضع النهاري':'تشغيل الوضع الليلي');}updateThemeColor();}
-function toggleMode(){applyMode(document.documentElement.dataset.mode==='dark'?'light':'dark');}
+function toggleMode(){const mb=document.getElementById('mdBtn');if(mb){mb.classList.remove('spin');void mb.offsetWidth;mb.classList.add('spin');}applyMode(document.documentElement.dataset.mode==='dark'?'light':'dark');}
 // سحب اللمبة: بتنزل مع الإصبع، ولما تنفلت بتضوي/بتطفي وبتتمرجح
 function lampToggle(){const l=document.getElementById('rjLamp');toggleMode();try{navigator.vibrate&&navigator.vibrate(12);}catch(e){}
   if(l){l.classList.remove('swing');void l.offsetWidth;l.classList.add('swing');}}
