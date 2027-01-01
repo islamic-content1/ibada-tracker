@@ -372,7 +372,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#8f4318;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2027.01.01.20";
+window.APP_VERSION = "2027.01.01.21";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1262,6 +1262,8 @@ button:active{transform:scale(.97)}
 html:not([data-mode="dark"]){--primary:#a9521f!important;--gD:#a9521f!important;--gold:#95531f!important;--mu:#6b614f!important}
 html:not([data-mode="dark"]) .btn-send{background:#2f6b5a!important;border-color:#2f6b5a!important;color:#fff!important;font-weight:700} /* أخضر المرج */
 .ev-y,.ak-count .ak-pts{background:#a9521f!important}
+.btn-reset{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.ic-trash{flex:0 0 auto}
 /* مؤقتاً: زر الشمس/القمر مخفي */
 .rj-lamp{display:none!important}
 </style>
@@ -1311,9 +1313,9 @@ html:not([data-mode="dark"]) .btn-send{background:#2f6b5a!important;border-color
 </div>
 <button type="button" id="demoRefreshBtn" hidden onclick="refreshDemoApp()" aria-label="تحديث التطبيق إلى أحدث نسخة" style="display:block;width:100%;margin:0 0 8px;padding:8px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--sf);color:var(--primary);font-size:15px;font-weight:700;cursor:pointer">↻ تحديث التطبيق</button>
 <div class="how-box" id="goalsBox">
-  <div class="how-hdr" onclick="toggleGoals()"><span>🎯 حددي كميتك من هذه العبادات</span><span id="goalsArr">▼</span></div>
+  <div class="how-hdr" onclick="toggleGoals()"><span>حددي كميتك من هذه العبادات</span><span id="goalsArr">▼</span></div>
   <div class="how-body" id="goalsBody" style="padding:14px">
-    <div style="font-size:12px;color:var(--mu);margin-bottom:12px;background:var(--gold-l);border-radius:10px;padding:10px 12px;border:1px solid var(--gold-bd);line-height:1.8">حددي هدفك الشخصي لكل عبادة — الكمية الأساسية هي المعتمدة لحساب المعدل من 100، وأي زيادة تُحسب بونص إضافي ⭐</div>
+    <div style="font-size:12px;color:var(--mu);margin-bottom:12px;background:var(--gold-l);border-radius:10px;padding:10px 12px;border:1px solid var(--gold-bd);line-height:1.8">حددي هدفك الشخصي لكل عبادة — الكمية الأساسية هي المعتمدة لحساب المعدل من 100، وأي زيادة تُحسب بونص إضافي</div>
     <div id="goalsRows"></div>
     <div style="font-size:12px;color:var(--mu);text-align:center;margin-top:10px;background:var(--primary-light);border-radius:10px;padding:8px">الهدف يُطبَّق على الأيام الثلاثين — ويمكنك تعديل يوم بعينه من داخل الجدول</div>
   </div>
@@ -1328,14 +1330,14 @@ html:not([data-mode="dark"]) .btn-send{background:#2f6b5a!important;border-color
   <tbody id="tbody"></tbody>
 </table></div>
 <div class="tw bonus-tw">
-  <div class="bonus-head"><span>⭐ ملحق البونص</span><small>نقاط إضافية فوق المجموع الأساسي</small></div>
+  <div class="bonus-head"><span>ملحق البونص</span><small>نقاط إضافية فوق المجموع الأساسي</small></div>
   <table>
     <thead><tr id="bonusHead"></tr></thead>
     <tbody id="bonusBody"></tbody>
   </table>
 </div>
 <div class="counter-box">
-  <div class="counter-title">📖 أخذ موعد تسميع قرآن — 5 نقاط لكل مرة</div>
+  <div class="counter-title">أخذ موعد تسميع قرآن — 5 نقاط لكل مرة</div>
   <div class="counter-row">
     <div class="counter-name">عدد المرات:</div>
     <div class="counter-btns">
@@ -1352,17 +1354,17 @@ html:not([data-mode="dark"]) .btn-send{background:#2f6b5a!important;border-color
   <div class="sc"><div class="sl">الأيام المسجلة</div><div class="sv" id="filledVal">0/10</div></div>
 </div>
 <div class="gc2"><div class="sc pct-box">
-  <div class="sl" id="pctLabel">📊 معدل الأيام 1–10 من 100</div>
+  <div class="sl" id="pctLabel">معدل الأيام 1–10 من 100</div>
   <div class="sv" style="font-size:22px" id="pctDayVal">—</div>
   <div style="font-size:12px;color:var(--mu);margin-top:3px">متوسط أدائك في الأيام المسجلة من هذه الفترة</div>
 </div></div>
 <div id="resetModal" class="overlay"><div class="modal-box">
   <div style="background:var(--miss-bg);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--bd2)">
-    <span style="color:var(--miss-text);font-size:15px;font-weight:700">⚠️ إعادة تفريغ الجدول</span>
+    <span style="color:var(--miss-text);font-size:15px;font-weight:700">إعادة تفريغ الجدول</span>
     <button onclick="document.getElementById('resetModal').classList.remove('show')" style="background:none;border:none;color:var(--miss-text);font-size:22px;cursor:pointer">✕</button>
   </div>
   <div style="padding:16px;text-align:center">
-    <div style="font-size:32px;margin-bottom:8px">🗑️</div>
+    <div style="margin-bottom:8px;color:var(--miss-text)"><svg class="ic-trash" viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <div style="font-size:15px;font-weight:700;color:var(--tx);margin-bottom:6px">هل أنتِ متأكدة؟</div>
     <div style="font-size:12px;color:var(--mu);margin-bottom:16px">سيتم مسح جميع البيانات المحفوظة نهائياً</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
@@ -1376,9 +1378,9 @@ html:not([data-mode="dark"]) .btn-send{background:#2f6b5a!important;border-color
   <div id="pdfFrame" class="pdf-frame pdf-pages"></div>
 </div>
 <div class="btns">
-  <button class="btn btn-send" id="sendBtn" onclick="sendToManager()">☁️ إرسال نتائجي</button>
-  <button class="btn btn-report" onclick="openReport()">📊 عرض تقريري</button>
-  <button class="btn btn-reset" onclick="document.getElementById('resetModal').classList.add('show')">🗑️ إعادة تفريغ الجدول</button>
+  <button class="btn btn-send" id="sendBtn" onclick="sendToManager()">إرسال نتائجي</button>
+  <button class="btn btn-report" onclick="openReport()">عرض تقريري</button>
+  <button class="btn btn-reset" onclick="document.getElementById('resetModal').classList.add('show')"><svg class="ic-trash" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> إعادة تفريغ الجدول</button>
 </div>
 <p class="note">البيانات تُحفظ تلقائياً على جهازك ✓<br>اضغطي "إرسال" بعد كل يوم لتحديث نتائجك</p>
 <div class="rj-foot"></div>
@@ -1796,7 +1798,7 @@ function build(){
     let badilHtml='';
     if(r.badilBook){
       badilHtml='<div style="color:var(--gold);font-size:12px;line-height:1.4;margin-top:3px">🔄 بديل: القراءة من كتاب "لا يرد القدر إلا الدعاء"</div>'
-        +'<button class="pdf-btn" style="margin-top:3px" onclick="openPdf(\'book\',\'لا يرد القدر إلا الدعاء\')">📖 افتحي الكتاب</button>';
+        +'<button class="pdf-btn" style="margin-top:3px" onclick="openPdf(\'book\',\'لا يرد القدر إلا الدعاء\')">افتحي الكتاب</button>';
     }else if(r.badil){
       const escapeAlt=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
       badilHtml='<div style="color:var(--gold);font-size:12px;line-height:1.4;margin-top:2px">🔄 '+escapeAlt(r.badil)+'</div>';
@@ -1883,7 +1885,7 @@ function build(){
       });
     });
     const tb2=document.createElement('tr');tb2.className='tr-day';
-    const blbl=document.createElement('td');blbl.className='lbl';blbl.colSpan=3;blbl.style.cssText='background:var(--gold-l);color:var(--gold);font-size:12px;border-color:var(--gold-bd)';blbl.innerHTML='⭐ مجموع البونص<div style="font-size:12px;font-weight:400;color:var(--mu)">يشمل الزيادة فوق هدفك</div>';tb2.appendChild(blbl);
+    const blbl=document.createElement('td');blbl.className='lbl';blbl.colSpan=3;blbl.style.cssText='background:var(--gold-l);color:var(--gold);font-size:12px;border-color:var(--gold-bd)';blbl.innerHTML='مجموع البونص<div style="font-size:12px;font-weight:400;color:var(--mu)">يشمل الزيادة فوق هدفك</div>';tb2.appendChild(blbl);
     for(const d of days){const td=document.createElement('td');td.id='dbonus'+d;td.style.cssText='color:var(--gold);background:var(--gold-l);border:1px solid var(--gold-bd);font-size:12px;font-weight:700';tb2.appendChild(td);}
     bb.appendChild(tb2);
   }
@@ -1936,7 +1938,7 @@ function recalc(){
   document.getElementById('filledVal').textContent=ps.filled+'/10';
   document.getElementById('avgVal').textContent=ps.filled>0?(ps.points/ps.filled).toFixed(1):'—';
   const gl=document.getElementById('grandLabel');if(gl)gl.textContent='مجموع الأيام '+startDay+'–'+endDay;
-  const pl=document.getElementById('pctLabel');if(pl)pl.textContent='📊 معدل الأيام '+startDay+'–'+endDay+' من 100';
+  const pl=document.getElementById('pctLabel');if(pl)pl.textContent='معدل الأيام '+startDay+'–'+endDay+' من 100';
 
   const dayMax=calcDayMax();
   for(let d=startDay;d<=endDay;d++){
@@ -1999,7 +2001,7 @@ async function sendToManager(){
     const today=rjToday(),start=RJ.rajab;
     const dayNo=Math.round((Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())-Date.UTC(start.getFullYear(),start.getMonth(),start.getDate()))/86400000)+1;
     const todayFilled=dayNo>=1&&dayNo<=DAYS&&today<RJ.shaban&&ROWS.some((r,ri)=>!r.hidden&&[1,2].includes(Number(state[sk(ri,dayNo)]||0)));
-    const done=()=>{btn.textContent='☁️ إرسال نتائجي';btn.disabled=false;};
+    const done=()=>{btn.textContent='إرسال نتائجي';btn.disabled=false;};
     if(!filled){done();showToast('عبّي يوم من البرنامج أول، وبعدين ابعتي');return;}
     // بالتجربة: النتائج بتروح لصفحة الآنسة التجريبية بس
     try{await rpc('demo_result_save',{p_girl:name,p_payload:{state,editedPts,counter:counterVal,personalGoals,khatmas:khGet(),akhlaq:akDone()}});}catch(e){done();showToast('ما انبعتت النتائج، تأكدي من النت');return;}
@@ -2024,7 +2026,7 @@ async function sendToManager(){
     bar.textContent='تعذر الإرسال، تحققي من الإنترنت وحاولي مرة أخرى.';
     showToast('حدث خطأ في الإرسال');
   }finally{
-    btn.textContent='☁️ إرسال نتائجي';
+    btn.textContent='إرسال نتائجي';
     btn.disabled=false;
   }
 }
@@ -2059,7 +2061,7 @@ function openReport(){
       const cells=Array.from({length:DAYS},(_,di)=>{const v=state[sk(row.ri,di+1)]||0;return '<div class="rp-day'+(v===1?' d':v===2?' m':'')+'">'+(di+1)+'</div>';}).join('');
       const pct=Math.round(row.doneDays/DAYS*100);
       rowsHtml+='<div class="rp-item'+(row.negative?' neg':'')+'">'
-        +'<div class="rp-item-top"><div class="rp-item-name">'+row.ibada+(row.bonus?' <span class="rp-tag">⭐ بونص</span>':'')+'</div><div class="rp-item-pts">'+row.earned+'<small> نقطة</small></div></div>'
+        +'<div class="rp-item-top"><div class="rp-item-name">'+row.ibada+(row.bonus?' <span class="rp-tag">بونص</span>':'')+'</div><div class="rp-item-pts">'+row.earned+'<small> نقطة</small></div></div>'
         +'<div class="rp-prog"><div class="rp-prog-f" style="width:'+pct+'%"></div></div>'
         +'<div class="rp-item-meta">'+(row.negative?'حصل ':'تم ')+row.doneDays+' من '+DAYS+' يوم</div>'
         +'<div class="rp-days">'+cells+'</div></div>';
@@ -2068,7 +2070,7 @@ function openReport(){
   });
 
   const akN=akDone().length;const akHtml=akN>0?'<div class="rp-card"><div class="rp-card-t">خُلُق القرآن</div><div class="rp-counter">آيات طبّقتها: <b>'+akN+'</b> = <b class="rp-acc">'+(akN*AK_PTS)+'</b> نقطة</div></div>':'';
-  const counterHtml=counterVal>0?'<div class="rp-card"><div class="rp-card-t">📖 أخذ موعد تسميع قرآن</div><div class="rp-counter">عدد المرات: <b>'+counterVal+'</b> = <b class="rp-acc">'+(counterVal*5)+'</b> نقطة</div></div>':'';
+  const counterHtml=counterVal>0?'<div class="rp-card"><div class="rp-card-t">أخذ موعد تسميع قرآن</div><div class="rp-counter">عدد المرات: <b>'+counterVal+'</b> = <b class="rp-acc">'+(counterVal*5)+'</b> نقطة</div></div>':'';
 
   const rHtml='<div class="rp-hero"><div class="rp-bsm">بسم الله الرحمن الرحيم</div><div class="rp-title">تقرير برنامج عبادة</div><div class="rp-name">'+name+'</div></div>'
   +'<div class="rp-stats">'
@@ -2077,14 +2079,14 @@ function openReport(){
     +'<div class="rp-stat"><b>'+filled+'<small>/'+DAYS+'</small></b><span>الأيام</span></div>'
     +'<div class="rp-stat acc"><b>'+pctDay+'</b><span>المعدل من 100</span></div>'
   +'</div>'
-  +'<div class="rp-card"><div class="rp-card-t">📊 الأداء اليومي</div><div class="rp-bars-scroll"><div class="rp-bars">'+bars+'</div></div><div class="rp-hint">اسحبي يمين ويسار لتشوفي كل الأيام</div></div>'
+  +'<div class="rp-card"><div class="rp-card-t">الأداء اليومي</div><div class="rp-bars-scroll"><div class="rp-bars">'+bars+'</div></div><div class="rp-hint">اسحبي يمين ويسار لتشوفي كل الأيام</div></div>'
   +'<div class="rp-card"><div class="rp-card-t">📋 تفصيل العبادات</div><div class="rp-legend"><span><i class="d"></i>تم</span><span><i class="m"></i>لم يتم</span><span><i></i>فارغ</span></div>'+catsHtml+'</div>'
   +counterHtml+akHtml;
 
   let ov=document.getElementById('rptOv');if(ov)ov.remove();
   ov=document.createElement('div');ov.id='rptOv';
   const cb=document.createElement('div');cb.className='rp-bar-top';
-  cb.innerHTML='<span>📊 تقريري</span><div class="rp-actions"><button type="button" class="rp-btn" onclick="window.print()">🖨️ طباعة</button><button type="button" class="rp-btn close" onclick="document.getElementById(\'rptOv\').remove()">✕ إغلاق</button></div>';
+  cb.innerHTML='<span>تقريري</span><div class="rp-actions"><button type="button" class="rp-btn" onclick="window.print()">طباعة</button><button type="button" class="rp-btn close" onclick="document.getElementById(\'rptOv\').remove()">✕ إغلاق</button></div>';
   const ct=document.createElement('div');ct.className='rp-body';ct.innerHTML=rHtml;
   ov.appendChild(cb);ov.appendChild(ct);document.body.appendChild(ov);
 }
