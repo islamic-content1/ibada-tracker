@@ -585,7 +585,11 @@ html[data-mode="dark"] .akm-day{background:#1f2a4d}html[data-mode="dark"] .akm-l
 .sh-gbox{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 6px}
 .sh-gi{background:var(--goldL);border:1px solid var(--bd);border-radius:12px;padding:10px;text-align:center}
 .sh-gi span{display:block;font-size:12px;font-weight:700;color:var(--mu)}.sh-gi b{display:block;font-size:17px;color:var(--gD);margin:2px 0;font-variant-numeric:tabular-nums}.sh-gi small{display:block;font-size:12px;color:var(--mu)}
-.sh-akt{font-size:12px;font-weight:700;color:var(--mu);margin:2px 2px 4px}
+.sh-sal{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:10px 2px 8px;font-size:15px;color:var(--mu)}.sh-sal b{font-size:17px;color:var(--gD);font-variant-numeric:tabular-nums}.sh-sal small{font-size:12px;color:var(--mu);margin-inline-start:auto}
+.sh-akt{display:flex;align-items:baseline;gap:6px;margin:2px 2px 6px;font-size:15px;color:var(--mu)}.sh-akt b{color:var(--gD);font-size:15px}.sh-akt small{font-size:12px;margin-inline-start:auto}
+.stats{grid-template-columns:1fr 1fr!important}.stats .sc:nth-child(2){display:none!important}
+.bars{gap:6px!important}.bi{flex:0 0 42px!important}.bf{width:64%!important}
+.bn{white-space:normal!important;line-height:1.25;height:2.5em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
 .sh-akgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:0 0 10px}
 .sh-akgrid i{font-style:normal;text-align:center;font-size:12px;font-weight:700;line-height:24px;border-radius:7px;background:var(--bd2);color:#6e6452;font-variant-numeric:tabular-nums}
 .sh-akgrid i.on{background:#a9521f;color:#fff}.sh-akgrid i.no{background:var(--sf);border:1px solid var(--bd);color:#7a6f5c;line-height:22px}
@@ -1268,8 +1272,6 @@ function renderPeriodPage(period,sorted,maxG){
   const avgPct=active.length?Math.round(active.reduce((s,x)=>s+(x.pct||0),0)/active.length):0;
   let html='';
   html+=renderPeriodChart(start,end);
-  html+=renderPeriodRank(start,end);
-  html+='<button class="period-groups-btn" onclick="openPeriodGroups('+period+')">إدارة جروبات الأيام '+start+'–'+end+'</button>';
   html+='<div class="period-girl-title">تفاصيل البنات — الأيام '+start+'–'+end+'</div>';
   // نفس ترتيب قائمة الفترة: اللي إلها بيانات أول حسب النقاط، وبعدها اللي ما سجلت بهالفترة
   const order=girlsData.map((g,gi)=>({g,gi,...periodMetrics(g,start,end)})).sort((a,b)=>(b.daysWithData>0)-(a.daysWithData>0)||b.points-a.points||(b.pct||0)-(a.pct||0));
@@ -1746,9 +1748,8 @@ function rjAkRender(){
 }
 // بتفاصيل البنت: الصلاة على الحبيب ﷺ + شبكة أيام خُلُق القرآن
 function shGirlBox(g){const a=akList(g),p=Math.min(100,Math.floor(g.sal/70000*100)),last=akDay();
-  return '<div class="sh-gbox"><div class="sh-gi"><span>الصلاة على الحبيب ﷺ</span><b>'+fmtN(g.sal)+'</b><small>'+p+'% من 70,000</small></div>'
-   +'<div class="sh-gi"><span>خُلُق القرآن</span><b>'+a.length+' من 30</b><small>'+(a.length*AK_PTS)+' نقطة</small></div></div>'
-   +'<div class="sh-akt">أيام خُلُق القرآن</div><div class="sh-akgrid" aria-label="أيام خُلُق القرآن">'+Array.from({length:30},(_,i)=>{const d=i+1,on=a.includes(d);return '<i class="'+(on?'on':d<=last?'no':'')+'" title="اليوم '+d+'">'+d+'</i>';}).join('')+'</div>';}
+  return '<div class="sh-sal"><span>الصلاة على الحبيب ﷺ</span><b>'+fmtN(g.sal)+'</b><small>'+p+'% من 70,000</small></div>'
+   +'<div class="sh-akt">خُلُق القرآن: <b>'+a.length+' من 30</b><small>'+(a.length*AK_PTS)+' نقطة</small></div><div class="sh-akgrid" aria-label="أيام خُلُق القرآن">'+Array.from({length:30},(_,i)=>{const d=i+1,on=a.includes(d);return '<i class="'+(on?'on':d<=last?'no':'')+'" title="اليوم '+d+'">'+d+'</i>';}).join('')+'</div>';}
 </script>
 </body>
 </html>
