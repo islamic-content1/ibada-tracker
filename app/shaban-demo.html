@@ -372,7 +372,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#8f4318;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2027.01.01.5";
+window.APP_VERSION = "2027.01.01.8";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1156,7 +1156,7 @@ html[data-mode="dark"] .nv-page::before{display:none}
 @media (prefers-reduced-motion:reduce){.kh-hold.on .kh-fill{transition:none}.kh-num.bump{animation:none}}
 /* ===== خُلُق القرآن ===== */
 /* مرتّبة ومضغوطة عشان المصحف بالخلفية يضل مبيّن تحت */
-#khPage .nv-in{padding-top:58px!important;padding-bottom:40px!important}
+#khPage .nv-in{padding-top:10px!important;padding-bottom:40px!important}
 #khPage .nv-back{top:10px!important}
 #khPage .ak-count{display:flex;align-items:center;gap:10px;padding:7px 14px;margin:0 auto 8px;max-width:350px}
 #khPage .ak-count b{font-size:24px;display:inline}#khPage .ak-count span{font-size:12.5px;white-space:nowrap}
@@ -1174,7 +1174,7 @@ html[data-mode="dark"] .nv-page::before{display:none}
 #khPage .ak-past{margin-top:10px}#khPage .ak-past summary{padding:8px 14px}
 /* مسافات أريح فوق، وعنوان أكبر */
 #khPage .ak-count{margin-bottom:18px!important}
-#khPage .nv-top-q{font-size:38px!important;line-height:1.5!important;margin:2px 0 8px!important;white-space:nowrap}
+#khPage .nv-top-q{font-size:33px!important;line-height:1.5!important;margin:0 0 4px!important;padding:0 50px!important;white-space:nowrap}
 #khPage .ak-sub{margin:0 0 16px!important;font-size:13px!important}
 #khPage .ak-nav{margin:0 0 14px!important}
 #khPage::before{background-image:url(files/shaban/bg-akhlaq-meadow.webp?v=1)!important}
@@ -1217,7 +1217,10 @@ tfoot td,tr.tot td{background:#fdf3e6!important}
 /* أحداث شعبان: مسكّرة افتراضياً، وحدث اليوم مميّز */
 #evPage .ev-body{display:block;padding:0 0 40px}
 #evPage::before{background-image:url(files/shaban/bg-events.webp?v=1)!important}
-#evPage .ev-title{font-size:38px!important;line-height:1.5!important;margin:6px 0 4px!important}
+#evPage .nv-in{padding-top:10px!important}
+#evPage .nv-back{top:10px!important}
+#evPage .ev-title{font-size:38px!important;line-height:1.5!important;margin:0 0 2px!important}
+#evPage .ak-sub{margin-top:0!important;margin-bottom:10px!important}
 #evPage .ev-item{background:rgba(255,250,243,.95)}
 #evPage .ev-item.today{background:#fde3c3}
 #evPage .ev-gh{background:rgba(255,250,243,.9);display:inline-block;padding:3px 12px;border-radius:999px}
@@ -1436,9 +1439,9 @@ tfoot td,tr.tot td{background:#fdf3e6!important}
 </div></div>
 <div id="khPage" class="nv-page kh-page" aria-hidden="true"><div class="nv-in kh-in">
   <button type="button" class="ip-back nv-back" onclick="khClose()" aria-label="رجوع"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M19 12H6M11 6.5L5.5 12 11 17.5" fill="none" stroke="url(#nvArG)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  <div class="ak-count"><b id="akCount">0</b><span>آية تدبّرتها وطبّقتها من ٣٠</span><em class="ak-pts" id="akPts">0 نقطة</em><i class="ak-bar"><i id="akBar"></i></i></div>
   <p class="nv-top-q">«كان خُلُقُه القرآن» ﷺ</p>
   <p class="ak-sub">كل يوم آية من جزء، وخُلُق نتعلّمه منها ونطبّقه</p>
+  <div class="ak-count"><b id="akCount">0</b><span>آية تدبّرتها وطبّقتها من ٣٠</span><em class="ak-pts" id="akPts">0 نقطة</em><i class="ak-bar"><i id="akBar"></i></i></div>
   <div class="ak-nav"><button type="button" onclick="akGo(-1)" id="akPrev">→ السابق</button><span>تجربة: تنقّلي بين الأيام</span><button type="button" onclick="akGo(1)" id="akNext">التالي ←</button></div>
   <div class="ak-card" id="akToday"></div>
   <details class="ak-past" id="akPastBox"><summary>الأيام اللي فاتت</summary><div id="akPast"></div></details>
