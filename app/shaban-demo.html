@@ -372,7 +372,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#8f4318;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2027.01.01.18";
+window.APP_VERSION = "2027.01.01.19";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -2179,6 +2179,7 @@ function rjPatchCfg(cfg){
   // شعبان: طلب العلم الشرعي انشال (بنخفيه بس عشان ما تتغير أرقام الصفوف)
   {const tl=R.findIndex(r=>r&&/طلب\s+علم/.test(String(r.ibada||'')));if(tl>=0)R[tl].hidden=true;}
   if(find('سماع سلسلة تذوق العبادات')<0)R.push({cat:'التزكية',ibada:'سماع سلسلة تذوق العبادات',pts:5,bonus:true});
+  {const si=find('سماع سلسلة تذوق العبادات');if(si>=0)R[si].ibadaHtml='سلسلة التذوّق';} // اسم أقصر بالجدول عشان الصف يضل بنفس ارتفاع الباقي
   cfg.IBADA_NOTES['سماع سلسلة تذوق العبادات']='سلسلة «تذوّق العبادات» للدكتور أحمد العربي، من بودكاست فاهم<br><br>فيها ٤ حلقات: الصلاة، القرآن، الدعاء، الذكر<br>ومعها حلقة «أنا صاحبك القرآن» للدكتور أحمد العربي مع د. هيثم طلعت<br>كل حلقة حوالي ساعة ونص<br><br><b>عشان تخلصيهم بشهر شعبان، اسمعي ١٥ دقيقة كل يوم على الأقل</b><br><br><a class="note-link" href="https://www.youtube.com/playlist?list=PLSFJcWy6euuDj6XSqBM-MmKhCyrXK_ywv" target="_blank" rel="noopener">افتحي السلسلة</a> <a class="note-link" href="https://youtu.be/lkX6mcCD3CI" target="_blank" rel="noopener">أنا صاحبك القرآن</a>';
   cfg.ROWS=R;return cfg;
 }
