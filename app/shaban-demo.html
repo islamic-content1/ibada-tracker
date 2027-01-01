@@ -372,7 +372,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#8f4318;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2027.01.01.21";
+window.APP_VERSION = "2027.01.01.22";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1264,6 +1264,28 @@ html:not([data-mode="dark"]) .btn-send{background:#2f6b5a!important;border-color
 .ev-y,.ak-count .ak-pts{background:#a9521f!important}
 .btn-reset{display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .ic-trash{flex:0 0 auto}
+/* المسافات على شبكة 8: هامش ثابت 16، و8 جوّا المجموعة، و16 بين المجموعات */
+body{padding-left:16px!important;padding-right:16px!important;padding-bottom:104px!important}
+.hdr{margin-bottom:16px!important}
+body>.how-box{margin-bottom:8px!important}
+.leg{margin-bottom:16px!important}
+.nr{margin-bottom:8px!important}
+.appearance-bar{margin-bottom:16px!important}
+#goalsBox{margin-bottom:16px!important}
+#dayPages{margin-bottom:8px!important}
+body>.tw{margin-bottom:16px!important}
+.counter-box{margin-bottom:16px!important}
+.gc{margin-bottom:8px!important}
+.gc2{margin-bottom:16px!important}
+.btns{margin-bottom:8px!important}
+/* الزجاج للطبقة الطايرة بس: نافذة الملاحظة، كبسات الرجوع، وكبسة الإرسال الثابتة */
+.ex-box{background:rgba(255,252,246,.8)!important;-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border-top:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.85)!important}
+.ex-head button{width:40px!important;height:40px!important;background:rgba(255,255,255,.6)!important;border:1px solid rgba(255,255,255,.8)!important}
+.nv-back{background:rgba(255,251,243,.55)!important;-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);border:1px solid rgba(255,255,255,.75)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)!important}
+.send-dock{position:fixed;left:0;right:0;bottom:0;z-index:800;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(251,246,236,.55);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border-top:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.8);transform:translateY(110%);transition:transform .28s cubic-bezier(.23,1,.32,1)}
+.send-dock.show{transform:none}
+.send-dock button{display:block;width:100%;max-width:728px;margin:0 auto;min-height:48px;border:none;border-radius:14px;background:#2f6b5a;color:#fff;font-family:inherit;font-size:17px;font-weight:700;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.send-dock{transition:none}}
 /* مؤقتاً: زر الشمس/القمر مخفي */
 .rj-lamp{display:none!important}
 </style>
@@ -2879,6 +2901,14 @@ function khUndo(){khSet(khGet()-1);document.getElementById('khUndo').hidden=true
   b.addEventListener('contextmenu',e=>e.preventDefault());
   khPaint();
 })();
+</script>
+<div id="sendDock" class="send-dock" aria-hidden="true"><button type="button" tabindex="-1" onclick="sendToManager()">إرسال نتائجي</button></div>
+<script>
+// كبسة الإرسال الثابتة: بتطلع لما البنت تنزل تحت الهيدر وكبسة الإرسال الأصلية مش ظاهرة
+(function(){const dock=document.getElementById('sendDock'),btn=document.getElementById('sendBtn'),hdr=document.querySelector('.hdr');if(!dock||!btn||!('IntersectionObserver' in window))return;
+ let btnVis=false,hdrVis=true;const upd=()=>{const on=!btnVis&&!hdrVis;dock.classList.toggle('show',on);dock.setAttribute('aria-hidden',on?'false':'true');dock.querySelector('button').tabIndex=on?0:-1;};
+ new IntersectionObserver(e=>{btnVis=e[0].isIntersecting;upd();}).observe(btn);
+ if(hdr)new IntersectionObserver(e=>{hdrVis=e[0].isIntersecting;upd();}).observe(hdr);})();
 </script>
 </body>
 </html>
