@@ -629,7 +629,7 @@ button:active{transform:scale(.97)}
     <button type="button" id="tamaraRefreshApp" hidden onclick="closeMenu();refreshTamaraApp()">تحديث التطبيق</button>
         <button type="button" id="resetAllMenu" onclick="closeMenu();resetAllGirls()" style="color:#b4483c">حذف كل البنات (بداية جديدة)</button>
   </div>
-  <div class="mx-sub"><span id="lastUp"></span></div>
+  <span id="lastUp" hidden></span>
 </div>
 <div class="stats">
   <div class="sc"><div class="sv" id="stTotal">0</div><div class="sl" id="slTotal">عدد البنات</div></div>
@@ -646,7 +646,7 @@ button:active{transform:scale(.97)}
   <div class="admin-panel-title" style="font-size:15px;color:var(--gD)">مجموع الثنائيات والثلاثيات</div>
   <div class="admin-panel-note" style="margin:0 0 9px">اختاري بنتين لكل مجموعة، ويمكن إضافة بنت ثالثة. لا يمكن تكرار البنت في مجموعتين.</div>
   <div class="pair-period-tabs" id="pairPeriodTabs"><button class="pair-period-btn active" onclick="setPairPeriod(0)">1–10</button><button class="pair-period-btn" onclick="setPairPeriod(1)">11–20</button><button class="pair-period-btn" onclick="setPairPeriod(2)">21–30</button></div>
-  <div class="pair-period-caption" id="pairPeriodCaption">جروبات الأيام 1–10 — مستقلة عن باقي الفترات</div>
+  
   <button type="button" class="pairs-edit-btn" id="pairsEditBtn" onclick="togglePairEdit()">تعديل المجموعات</button>
   <div class="pairs-actions"><button class="admin-btn pairs-add" onclick="addPairGroup()">＋ إضافة مجموعة</button><button class="admin-btn pairs-clear" onclick="clearAllPairGroups()">حذف كل المجموعات</button></div>
   <div class="pairs-grid" id="pairsGrid"></div>
@@ -875,7 +875,7 @@ function rjAvgRender(){
   const tabs=[[-1,'كل الأيام'],[0,'1–10'],[1,'11–20'],[2,'21–30']].map(([k,t])=>'<button type="button" class="'+(avgPer===k?'on':'')+'" onclick="avgPer='+k+';rjAvgRender()">'+t+'</button>').join('');
   // كل نفس المعدل بنفس المرتبة واللون؛ أول ٤ مراتب ملوّنة
   let tier=0,prev=null;
-  el.innerHTML='<div class="rja-tabs">'+tabs+'</div><p class="rja-note">المعدل على كل أيام الفترة، واليوم اللي ما انعبّى بينحسب صفر (النقاط الأساسية بدون البونص)</p>'
+  el.innerHTML='<div class="rja-tabs">'+tabs+'</div>'
    +(list.length?list.map((x,i)=>{if(x.r.pct!==prev){tier++;prev=x.r.pct;}
      return '<div class="rank-item rja-it'+(tier<=4?' rja-t'+tier:'')+'"><div class="rnum rja-n'+(tier<=4?tier:'')+'">'+tier+'</div><div class="rinfo"><div class="rname">'+esc(x.g.name)+'</div><div class="rmeta">سجّلت '+x.r.days+' '+(x.r.days===1?'يوم':x.r.days===2?'يومين':x.r.days<=10?'أيام':'يوم')+'</div></div><div class="rja-pct">'+x.r.pct+'<small>/100</small></div></div>';}).join('')
      :'<p class="rjc-empty">هالفترة لسا ما بلّشت.</p>')
@@ -944,7 +944,7 @@ function tamaraHowHtml(cfg){
   const category=r=>r.cat==='تزكية'?'التزكية':r.cat;
   const section=t=>'<div class="sec-title">'+esc(t)+'</div>';
   const row=(label,points,note='',type='')=>'<div class="row'+(type==='negative'?' neg':'')+'"'+(type==='bonus'?' style="background:#fff8e1"':'')+'><span>'+esc(label)+(type==='bonus'?' · إضافي':'')+(note?'<br><small>'+esc(note)+'</small>':'')+'</span><span>'+esc(points)+'</span></div>';
-  let html=section('طريقة الحساب')+row('النقاط الأساسية اليومية',total+' نقطة','يُحسب المعدل من 100 على أساس النقاط الأساسية في الأيام المسجّلة فقط.')+row('مجموع النقاط','الأساسي + الإضافي','تُضاف نقاط التسميع إلى المجموع الكلي. لا تدخل النقاط الإضافية في نسبة الإنجاز.');
+  let html=section('طريقة الحساب')+row('النقاط الأساسية اليومية',total+' نقطة','المعدل من 100 بينحسب على كل أيام الفترة اللي مرّت، واليوم اللي ما انعبّى بينحسب صفر (النقاط الأساسية بدون البونص).')+row('مجموع النقاط','الأساسي + الإضافي','تُضاف نقاط التسميع إلى المجموع الكلي. لا تدخل النقاط الإضافية في نسبة الإنجاز.');
   for(const cat of [...new Set(rows.map(category))]){
     html+=section(cat);
     const sorted=rows.filter(r=>category(r)===cat);
@@ -1241,7 +1241,7 @@ function managerMainTouchEnd(e){const t=e.changedTouches&&e.changedTouches[0];if
 
 function renderPeriodRank(start,end){
   const ranked=girlsData.map(g=>({g,...periodMetrics(g,start,end)})).filter(x=>x.daysWithData>0).sort((a,b)=>b.points-a.points||(b.pct||0)-(a.pct||0));
-  let html='<div class="period-rank-card"><div class="period-rank-title">ترتيب الأيام '+start+'–'+end+'</div><div class="period-rank-sub">حسب نقاط هذه الفترة فقط، مع معدلها من 100.</div>';
+  let html='<div class="period-rank-card"><div class="period-rank-title">ترتيب الأيام '+start+'–'+end+'</div>';
   if(!ranked.length)return html+'<div class="empty" style="padding:1rem">لا توجد بيانات لهذه الفترة بعد</div></div>';
   ranked.forEach((x,i)=>{const rank=i+1;html+='<div class="rank-item '+rankItemClass(rank)+'"><div class="rnum '+rankNumClass(rank)+'">'+rankMedal(rank)+'</div><div class="rinfo"><div class="rname">'+esc(x.g.name)+'</div><div class="rmeta">'+x.points+' نقطة، '+(x.pct===null?'—':x.pct+'%')+'، '+x.daysWithData+'/10 أيام</div><div class="rtrack"><div class="rfill" style="width:'+(x.pct||0)+'%"></div></div></div><div class="rpts">'+x.points+'</div></div>';});
   return html+'</div>';
@@ -1256,7 +1256,7 @@ function renderPeriodChart(start,end){
   const max=Math.max(...rows.map(x=>x.points),1);
   html+='<div class="bars-scroll"><div class="bars">';
   rows.forEach(x=>{const h=Math.max(3,Math.round(x.points/max*82));html+='<div class="bi"><div class="bv">'+x.points+'</div><div class="bf" style="height:'+h+'px"></div><div class="bn">'+esc(x.g.name)+'</div></div>';});
-  html+='</div></div><div class="scroll-hint">مرّري يمينًا ويسارًا لرؤية جميع البنات — الرسم لهذه العشرة أيام فقط</div></div>';
+  html+='</div></div></div>';
   return html;
 }
 
@@ -1297,7 +1297,7 @@ function render(){
     let html='<div class="manager-page-shell"><div class="rank30-hero"><h2>ترتيب الـ30 يوم</h2><p>النتيجة النهائية لجميع البنات حسب مجموع النقاط خلال الثلاثين يومًا.</p></div>';
     html+='<div class="card"><div class="card-t">مقارنة المجموع الكلي</div><div class="bars-scroll"><div class="bars">';
     sorted.forEach(g=>{const h=Math.max(3,Math.round(g.grand/maxG*82));html+='<div class="bi"><div class="bv">'+g.grand+'</div><div class="bf" style="height:'+h+'px"></div><div class="bn">'+esc(g.name)+'</div></div>';});
-    html+='</div></div><div class="scroll-hint">مرّري يمينًا ويسارًا لرؤية جميع البنات</div></div>';
+    html+='</div></div></div>';
     html+=fullThirtyDayRanking(sorted)+topRankings(sorted,maxG)+perIbadaRanking()+'</div>';
     cont.innerHTML=html;
   }
@@ -1442,8 +1442,7 @@ function girlCard(g,gi,sorted,maxG,per){
       return '<span class="chip">'+esc(label)+': '+esc(shownVal)+'</span>';
     }).join('')+'</div></div>':'';
   const bonusHtml=totalBonus>0?
-    '<div class="bonus-box"><div class="bonus-title">البونص الكلي: '+totalBonus+' نقطة</div>'+
-    '<div style="font-size:12px;color:#7a6a52">المجموع الأساسي: '+totalBase+' | البونص: +'+totalBonus+'</div></div>':'';
+    '<div class="bonus-box"><div class="bonus-title">البونص الكلي: '+totalBonus+' نقطة</div>'+'</div>':'';
   const pctColor=dayPct!==null?(dayPct>=80?'#a9521f':dayPct>=50?'#8a6508':'#c0392b'):'#aaa';
   const pctBadge=dayPct!==null?'<div style="text-align:center;background:#e8f6ee;border:1px solid var(--bd);border-radius:10px;padding:6px 10px;margin-bottom:8px"><div style="font-size:17px;font-weight:700;color:'+pctColor+'">'+dayPct+'%</div><div style="font-size:12px;color:var(--mu)">معدل اليوم من 100 (أساسي فقط)</div></div>':'';
   const pctLabel=dayPct!==null?'<span style="background:#e8f6ee;border:1px solid var(--bd);border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700;color:'+pctColor+'">'+dayPct+'%</span>':'';
@@ -1458,9 +1457,7 @@ function girlCard(g,gi,sorted,maxG,per){
     +'<div style="display:flex;align-items:center;gap:6px">'+hpl+'<div class="gc-pts">'+hpts+' نقطة</div><span id="garr_'+gi+'" style="color:#a8e6c0;font-size:12px">▼</span></div>'
     +'</div>'
     +'<div class="gc-body" id="gbody_'+gi+'" style="display:none">'
-    +pctBadge+'<div class="period-overview">'+periodOverviewHtml(g)+'</div>'+shGirlBox(g)+goalsHtml+bonusHtml
-    +'<div class="prog-row"><span>التقدم الكلي</span><span>'+pct+'%</span></div><div class="prog-t"><div class="prog-f" style="width:'+pct+'%"></div></div>'
-    +'<div class="days-row">'+dots+'</div>'
+    +'<div class="period-overview">'+periodOverviewHtml(g)+'</div>'+shGirlBox(g)+goalsHtml+bonusHtml
     +'<button class="toggle-btn" onclick="toggleDetails('+gi+',this)"><span>عرض تفاصيل العبادات</span><span>▼</span></button>'
     +'<div class="details" id="details_'+gi+'">'+body+'</div>'
     +'</div></div>';
