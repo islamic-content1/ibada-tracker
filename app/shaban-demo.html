@@ -375,7 +375,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#8f4318;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2027.01.02.1";
+window.APP_VERSION = "2027.01.02.2";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1361,6 +1361,15 @@ body>.tw td.ic{padding-top:5px!important;padding-bottom:5px!important;line-heigh
 body>.tw td{font-size:11px!important}
 body>.tw td .ic-name,body>.tw td.ic{font-size:12px!important}
 .ic-more{font-size:10px!important}
+/* الأزرار بترجع لشكلها القديم، ومنطقة الكبس بتضل 44 بشكل مخفي */
+.day-page-btn,.nv-tabs button,.btn-reset,.ak-nav button,.nv-btn{min-height:0!important;position:relative}
+.day-page-btn::after,.nv-tabs button::after,.btn-reset::after,.ak-nav button::after{content:"";position:absolute;inset:-5px 0}
+.counter-btn{width:34px!important;height:34px!important;position:relative}
+.counter-btn::after{content:"";position:absolute;inset:-5px}
+/* حددي كميتك: أحجام الخط القديمة */
+#goalsBox .goal-name{font-size:13px!important}
+#goalsBox .goal-base,#goalsBox .goal-unit{font-size:11px!important}
+#goalsBox .goal-opt{font-size:11px!important}
 /* مؤقتاً: زر الشمس/القمر مخفي */
 .rj-lamp{display:none!important}
 </style>
