@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="demo-revision" content="2027-01-01-1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صفحة الآنسة — شعبان (تجريبي)</title>
+<script>
+// ملف التثبيت حسب الرابط الحالي (كود المجموعة / رمز الآنسة)
+(function(){
+  var q=new URLSearchParams(location.search),v=q.get('k');
+  try{if(!v)v=localStorage.getItem('ibada_manager_key')||'';}catch(e){}
+  if(!v)return;
+  var u='https://kltwxjplwpuefhjnemnq.supabase.co/functions/v1/manifest?t=m&v='+encodeURIComponent(v);
+  if(q.get('sid'))u+='&sid='+encodeURIComponent(q.get('sid'));
+  var l=document.createElement('link');l.rel='manifest';l.href=u;/*demo: no manifest*/
+})();
+</script>
+
+<style>
+/* ===== الخط: Tufuli للكتابة، والأرقام من Tajawal (أرقام Tufuli بالنسخة التجريبية مش شغالة) ===== */
+@font-face{font-family:'Tufuli';src:url(files/fonts/tufuli-regular.woff2) format('woff2');font-weight:100 500;font-display:swap}
+@font-face{font-family:'Tufuli';src:url(files/fonts/tufuli-bold.woff2) format('woff2');font-weight:600 900;font-display:swap}
+@font-face{font-family:'TajDigits';src:url(files/fonts/tajawal-digits-latin-500.woff2) format('woff2');font-weight:100 500;unicode-range:U+0025,U+002C,U+002E,U+0030-0039}
+@font-face{font-family:'TajDigits';src:url(files/fonts/tajawal-digits-latin-700.woff2) format('woff2');font-weight:600 900;unicode-range:U+0025,U+002C,U+002E,U+0030-0039}
+@font-face{font-family:'TajDigits';src:url(files/fonts/tajawal-digits-arabic-500.woff2) format('woff2');font-weight:100 500;unicode-range:U+0660-0669}
+@font-face{font-family:'TajDigits';src:url(files/fonts/tajawal-digits-arabic-700.woff2) format('woff2');font-weight:600 900;unicode-range:U+0660-0669}
+
+/* ===== رجب بصفحة الآنسة (تجريبي) ===== */
+:root{--primary:var(--gD)}
+.rjm-wrap{margin:0 0 14px}
+.rjm-tabs{display:flex;gap:4px;background:var(--bd2);border-radius:12px;padding:3px;margin-bottom:10px}
+.rjm-tabs button{flex:1;border:none;background:none;padding:9px;border-radius:10px;font-size:14px;font-weight:700;color:var(--mu);cursor:pointer;font-family:inherit}
+.rjm-tabs .on{background:var(--primary);color:#fff;box-shadow:0 2px 6px rgba(169,82,31,.25)}
+html[data-mode="dark"] .rjm-tabs .on{background:#a9521f;color:#fff}html[data-mode="dark"] .btn-r{background:#a9521f;border-color:#a9521f}
+.rjm-tabs button{transition:background-color 200ms ease,color 200ms ease,transform 160ms cubic-bezier(.23,1,.32,1)}
+.rjm-tabs .ar{display:inline-block;font-size:11px;transition:transform 200ms cubic-bezier(.23,1,.32,1)}.rjm-tabs .on .ar{transform:rotate(180deg)}
+.rjm-card{margin-bottom:4px}
+.rjs-head{display:flex;align-items:center;gap:10px;padding:14px 14px 6px}.rjs-head img{width:44px;height:44px;object-fit:contain}.rjs-head b{display:block;font-size:16px;color:var(--tx)}.rjs-head span{display:block;font-size:12px;color:var(--mu);line-height:1.6}
+.rjc-n{display:flex;align-items:center;gap:6px;margin:-4px 0 12px;font-size:13px;color:var(--mu)}
+.rjc-n button{width:34px;height:34px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-weight:700;cursor:pointer;font-family:inherit}
+.rjc-n .on{background:var(--primary);border-color:var(--primary);color:#fff}
+.rjc-m{position:relative}.rjc-m em{position:absolute;bottom:-2px;left:-6px;background:var(--primary);color:#fff;font-style:normal;font-size:10.5px;font-weight:700;border-radius:999px;padding:0 5px}
+.rjc-med{display:block;font-size:12px;color:#a8762a;font-weight:700;margin:-3px 0 6px}
+.rjm-card{background:var(--sf);border:1px solid var(--bd);border-radius:18px;overflow:hidden;box-shadow:0 2px 10px rgba(90,70,40,.06)}
+.rjm-top{position:relative;background:url(files/rajab/medals-hdr2-day.webp) 0 74%/100% auto no-repeat;aspect-ratio:1264/526;container-type:inline-size}
+html[data-mode="dark"] .rjm-top{background-image:url(files/rajab/medals-hdr2-night.webp)}
+html[data-mode="dark"] .rjm-sign{left:31.8%;top:52.5%;width:39%;height:28%}html[data-mode="dark"] .rjm-sign b{font-size:7cqw}html[data-mode="dark"] .rjm-sign span{font-size:2.25cqw}
+.rjm-sign{position:absolute;left:27.5%;top:53.4%;width:44.5%;height:39.7%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rjm-sign b{color:#6b3f17;font-size:8.4cqw;font-weight:800;line-height:1}.rjm-sign span{color:#8a5a2e;font-size:3cqw;font-weight:700;margin-top:.4cqw}
+.rji-goal{display:block;margin-top:4px;font-size:12px;font-weight:700;color:var(--mu)}.rji-goal b{color:var(--primary)}html[data-mode="dark"] .rji-goal b{color:#f0c98a}.rji-sub{display:block;font-size:11px;color:var(--mu);margin-top:2px}
+.rjm-plain{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 14px 4px}.rjm-pt b{font-size:16px;font-weight:800;color:var(--tx)}
+.rjm-pv{display:flex;flex-direction:column;align-items:center;gap:4px}.rjm-pv b{font-size:30px;font-weight:800;color:var(--primary);line-height:1}.rjm-pv span{font-size:11.5px;font-weight:700;color:#8f4318;background:#fcecdd;border-radius:999px;padding:3px 10px;white-space:nowrap}
+html[data-mode="dark"] .rjm-pv b{color:#f0c98a}html[data-mode="dark"] .rjm-pv span{background:rgba(232,184,114,.18);color:#f6dcae}
+.rjm-ttl{display:flex;justify-content:space-between;align-items:center;margin:12px 14px 2px;font-size:15px;font-weight:800;color:var(--tx)}html[data-mode="dark"] .rjm-sign b{color:#5a3412}html[data-mode="dark"] .rjm-sign span{color:#7a4a26}
+.rjm-pc{position:absolute;right:3%;top:5%;padding:1.2cqw 2.6cqw;border-radius:2.4cqw;background:rgba(255,255,255,.92);box-shadow:0 1px 4px rgba(60,40,10,.18);text-align:center;color:#5d4a2c}
+.rjm-pc b{display:block;font-size:8cqw;color:var(--primary);line-height:1}.rjm-pc span{font-size:3.6cqw;font-weight:700}
+html[data-mode="dark"] .rjm-pc{color:#e9dcc0;background:rgba(20,30,64,.85)}html[data-mode="dark"] .rjm-pc b{color:#f0c98a}
+.rjm-sum{padding:12px 14px 4px}
+.rjm-bar{height:10px;background:var(--bd2);border-radius:9px;overflow:hidden}.rjm-bar i{display:block;height:100%;background:linear-gradient(270deg,#e6a05c,#a9521f);border-radius:9px}
+.rjm-nums{display:flex;justify-content:space-between;font-size:13px;color:var(--mu);margin-top:6px;font-variant-numeric:tabular-nums}.rjm-nums b{color:var(--tx)}
+.rjm-seg{display:flex;background:var(--bd2);border-radius:12px;padding:3px;margin:12px 14px 6px}
+.rjm-seg button{flex:1;border:none;background:none;padding:7px;border-radius:10px;font-size:13.5px;font-weight:700;color:var(--mu);cursor:pointer;font-family:inherit}
+.rjm-seg .on{background:var(--sf);color:var(--primary);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.rjm-list{padding:4px 14px 10px}
+.rjm-row,.rjc-row{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--bd2)}
+.rjm-row:last-child,.rjc-row:last-child{border-bottom:none}
+.rk{width:24px;height:24px;border-radius:50%;background:var(--bd2);color:var(--mu);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.r1 .rk{background:#f6e7bd;color:#8b6a1e}.r2 .rk{background:#eceff3;color:#5b6573}.r3 .rk{background:#f3dfcd;color:#8a5a32}
+.rjm-row .nm{min-width:0}.rjm-row .nm b{display:block;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini{height:6px;background:var(--bd2);border-radius:6px;margin-top:5px;overflow:hidden}.mini i{display:block;height:100%;background:linear-gradient(270deg,#f0c98a,#a9521f);border-radius:6px}
+.rjm-row .vl{text-align:left;font-variant-numeric:tabular-nums}.rjm-row .vl b{display:block;font-size:15px;color:var(--primary)}.rjm-row .vl small{font-size:11.5px;color:var(--mu)}
+.rjm-none{margin:2px 14px 14px;padding:10px 12px;background:var(--bd2);border-radius:12px;font-size:13px;color:var(--mu);line-height:1.7}.rjm-none b{color:var(--tx)}
+#rjCh{padding:14px}
+.rjc-addbtn{display:block;width:100%;padding:11px;border:1.5px dashed var(--gM);border-radius:12px;background:var(--gL);color:var(--primary);font-weight:700;font-size:14.5px;cursor:pointer;font-family:inherit;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.rjc-addbtn:active{transform:scale(.98)}.rjc-addbtn.on{border-style:solid;background:var(--sf);color:var(--mu)}
+.rjc-newbox{margin-top:10px}.rjc-n small{margin-right:auto;font-size:11.5px;color:var(--mu)}
+.rjc-sec{display:flex;align-items:baseline;justify-content:space-between;width:100%;margin:14px 0 8px;font-size:15px;font-weight:700;color:var(--tx);background:none;border:none;padding:0;font-family:inherit;text-align:right}
+.rjc-tg{padding:11px 12px;border:1px solid var(--bd);border-radius:12px;cursor:pointer}.rjc-tg small{font-size:12px;color:var(--mu);font-weight:400}.rjc-tg.on{border-color:var(--primary);color:var(--primary)}
+.rjc-it{cursor:pointer;flex-direction:column;gap:0}.rjc-it.open{border-color:var(--gM)}
+.rjc-row1{display:flex;gap:12px;align-items:center}
+.rjm-all{display:block;width:100%;margin-top:6px;padding:9px;border:none;border-radius:10px;background:var(--bd2);color:var(--primary);font-weight:700;font-size:13.5px;cursor:pointer;font-family:inherit}
+.rjc-h b{display:block;font-size:16px;color:var(--tx)}.rjc-h small{font-size:12px;color:var(--mu)}
+.rjc-new{display:flex;gap:8px;margin:10px 0 12px}
+.rjc-new input{flex:1;min-width:0;padding:10px 12px;border:1.5px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);font-family:inherit}
+.rjc-new input:focus{border-color:var(--primary);outline:none}
+.rjc-new button{border:none;border-radius:12px;background:var(--primary);color:#fff;font-weight:700;padding:0 18px;cursor:pointer;font-family:inherit;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.rjc-new button:active,.rjm-tabs button:active,.rjm-seg button:active{transform:scale(.97)}
+.rjc-it{display:flex;gap:12px;padding:12px;border:1px solid var(--bd);border-radius:14px;margin-bottom:8px}
+.rjc-m{flex:none;width:40px}.med{display:block;width:100%;height:auto}.med.miss{opacity:.85}
+.rjc-b{flex:1;min-width:0}.rjc-b>b{display:block;font-size:15px;color:var(--tx);margin-bottom:6px}
+.rjc-st{display:flex;gap:6px;flex-wrap:wrap}.rjc-st span{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.rjc-st .d{background:#fcf1e4;color:#a9521f}.rjc-st .m{background:#f9e3e0;color:#a5402f}.rjc-st .n{background:var(--bd2);color:var(--mu)}
+.rjc-more{margin-top:8px;border:none;background:none;color:var(--primary);font-weight:700;font-size:13px;cursor:pointer;padding:0;text-decoration:underline;font-family:inherit}
+.rjc-names{margin-top:6px;font-size:13px;color:var(--mu);line-height:1.8}.rjc-names b{color:var(--tx)}
+.rjc-empty{font-size:13.5px;color:var(--mu);padding:8px 0}
+.rjc-board{margin-top:6px}.rjc-row b{font-size:14.5px;color:var(--tx)}
+.rjc-row .cnt{display:flex;align-items:center;gap:5px;font-weight:700;color:#a8762a;font-variant-numeric:tabular-nums}.rjc-row .cnt .med{width:16px}
+</style>
+<link rel="preload" href="files/fonts/tufuli-regular.woff2" as="font" type="font/woff2" crossorigin>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+
+/* ===== الألوان الأساسية ===== */
+:root{
+  --gD:#a9521f;--gDD:#8f4318;--gL:#fcecdd;--gM:#e6a05c;
+  --rL:#fbecea;--rD:#b4483c;--gold:#95531f;--goldL:#fbf3e4;
+  --bg:#fbf6ec;--sf:#ffffff;--bd:#e6dac4;--bd2:#f1e9da;--tx:#2f3a2f;--mu:#6b614f;
+  --done-bg:#fcecdd;--done-border:#e6c9a3;--done-text:#8f4318;
+  --sh:0 1px 3px rgba(60,45,20,.06),0 1px 2px rgba(60,45,20,.04);
+  --r:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden;width:100%;background:var(--bg);min-height:100%}
+body{font-family:'Tufuli','TajDigits',system-ui,Tahoma,sans-serif;background:var(--bg);color:var(--tx);padding:1rem .75rem 4rem;font-size:14px;line-height:1.5;max-width:900px;margin:0 auto}
+button,select{font-family:inherit}
+
+/* ===== الهيدر ===== */
+.hdr{text-align:center;padding:1.3rem 1rem 1.1rem;background:var(--gD);border-radius:16px;color:#fff;margin-bottom:1rem}
+.bsm{font-family:'Tufuli','TajDigits',sans-serif;font-size:15px;color:#f3ecdf;margin-bottom:4px}
+.hdr h1{font-family:'Tufuli','TajDigits',sans-serif;font-size:26px;font-weight:700;color:#fff}
+.hdr p{font-size:12.5px;opacity:.8;margin-top:2px}
+
+/* ===== الإحصائيات ===== */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1rem}
+.sc{background:var(--sf);border-radius:var(--r);padding:12px 6px;text-align:center;border:1px solid var(--bd);box-shadow:var(--sh)}
+.sv{font-size:22px;font-weight:800;color:var(--tx);line-height:1.1}
+.sl{font-size:11.5px;color:var(--mu);margin-top:4px}
+
+/* ===== الأزرار ===== */
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:.6rem}
+.btn{font-size:13px;font-weight:700;padding:11px 10px;border-radius:10px;cursor:pointer;text-align:center;border:1px solid var(--bd);background:var(--sf);color:var(--tx);transition:background .15s,border-color .15s}
+.btn:hover{border-color:var(--gM)}
+.btn-r{background:var(--gD);color:#fff;border-color:var(--gD)}
+.btn-r:hover{background:var(--gDD)}
+.btn-r.loading{opacity:.75}
+.btn-x,.btn-admin,.btn-pairs{background:var(--sf);color:var(--tx)}
+.last-up{text-align:center;font-size:11.5px;color:var(--mu);margin-bottom:.8rem}
+
+.appearance-bar{display:flex;justify-content:center;margin:0 0 .9rem}
+.appearance-btn{font-size:12px;font-weight:600;border:1px solid var(--bd);background:var(--sf);color:var(--mu);border-radius:999px;padding:6px 14px;cursor:pointer}
+
+/* ===== البطاقات ===== */
+.card,.girl-card{background:var(--sf);border-radius:var(--r);border:1px solid var(--bd);margin-bottom:12px;box-shadow:var(--sh);overflow:hidden}
+.card{padding:14px}
+.card-t{font-size:14px;font-weight:700;color:var(--tx);margin-bottom:12px}
+
+/* ===== الرسم البياني ===== */
+.bars-scroll{overflow-x:auto;overflow-y:hidden;padding:4px 0 8px;touch-action:pan-x;-webkit-overflow-scrolling:touch;scrollbar-color:var(--bd) transparent}
+.bars-scroll::-webkit-scrollbar{height:5px}.bars-scroll::-webkit-scrollbar-thumb{background:var(--bd);border-radius:10px}
+.bars{display:flex;gap:10px;align-items:flex-end;height:150px;min-width:max-content;padding:22px 2px 0}
+.bi{display:flex;flex-direction:column;align-items:center;flex:0 0 52px;gap:4px}
+.bf{width:70%;border-radius:6px 6px 0 0;min-height:3px;background:var(--gM)}
+.bi:first-child .bf{background:var(--gD)}
+.bv{font-size:11px;font-weight:700;color:var(--tx)}
+.bn{font-size:11px;color:var(--mu);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:100%}
+.scroll-hint{text-align:center;color:var(--mu);font-size:11px;margin-top:4px}
+
+/* ===== صفوف الترتيب ===== */
+.rank-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;margin-bottom:6px;border:1px solid var(--bd2);background:var(--sf)}
+.rank-item.t1{border-color:#ead9a8;background:var(--goldL)}
+.rank-item.t2,.rank-item.t3{border-color:var(--bd)}
+.rnum{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--mu);flex-shrink:0;background:var(--bd2)}
+.r1,.r2,.r3{background:transparent;font-size:18px}
+.rinfo{flex:1;min-width:0}
+.rname{font-size:14px;font-weight:700}
+.rmeta{font-size:11.5px;color:var(--mu)}
+.rtrack{background:var(--bd2);border-radius:10px;height:4px;overflow:hidden;margin-top:6px}
+.rfill{height:100%;background:var(--gD);border-radius:10px}
+.rpts{font-size:15px;font-weight:800;color:var(--gD)}
+
+/* ===== لوحات الإدارة والثنائيات ===== */
+.admin-panel{display:none;background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:14px;margin-bottom:1rem;box-shadow:var(--sh)}
+.admin-panel.open{display:block}
+.admin-panel-title{font-size:14px;font-weight:700;color:var(--tx);margin-bottom:10px}
+#pairsPanel .admin-panel-title{font-size:15px!important;color:var(--tx)!important}
+.admin-panel select{font-size:13px;border:1px solid var(--bd);border-radius:9px;padding:9px 10px;background:var(--sf);color:var(--tx);outline:none;width:100%}
+.admin-panel select:focus{border-color:var(--gM)}
+.admin-btn{font-size:13px;font-weight:700;border-radius:9px;padding:10px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);cursor:pointer;width:100%;margin-top:8px}
+.admin-del{color:var(--rD);border-color:#efc9c4;background:var(--rL)}
+.admin-panel-note{font-size:11.5px;color:var(--mu);line-height:1.7;margin-top:8px;text-align:center}
+.pairs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.pair-card{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:12px}
+.pair-title{font-size:13px;font-weight:700;color:var(--tx);margin-bottom:8px}
+.pair-card select{margin-bottom:6px}
+.pair-summary{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px;min-height:24px}
+.pair-chip{background:var(--gL);color:var(--gD);border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:600}
+.pair-total{margin-top:8px;padding:9px;border-radius:9px;background:var(--gL);color:var(--gDD);text-align:center;font-size:12px}
+.pair-total b{display:block;font-size:20px;line-height:1.3;color:var(--gD)}
+.pair-total small{display:block;font-size:11px;color:var(--mu);margin-top:2px}
+.pairs-save{background:var(--gD);color:#fff;border-color:var(--gD)}
+.pairs-empty{color:var(--mu);font-size:12px;padding:3px 0}
+.pairs-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.pairs-add{background:var(--gD);color:#fff;border-color:var(--gD)}
+.pairs-clear{background:var(--sf);color:var(--rD);border-color:#efc9c4}
+.pair-delete{width:100%;margin-top:8px;border:1px solid var(--bd);background:var(--sf);color:var(--rD);border-radius:8px;padding:7px;font-size:12px;font-weight:600;cursor:pointer}
+.pair-period-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:10px;background:var(--bd2);padding:4px;border-radius:10px}
+.pair-period-btn{border:0;background:transparent;color:var(--mu);border-radius:7px;padding:7px 4px;font-size:12px;font-weight:700;cursor:pointer}
+.pair-period-btn.active{background:var(--sf);color:var(--gD);box-shadow:var(--sh)}
+.pair-period-caption{font-size:11.5px;color:var(--mu);text-align:center;margin:0 0 10px}
+
+/* ===== أزرار القوائم المنسدلة ===== */
+.cat-rank-btn,.toggle-btn{width:100%;padding:10px 12px;background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;margin:5px 0;text-align:right;display:flex;justify-content:space-between;align-items:center}
+.cat-rank-btn span:last-child,.toggle-btn span:last-child{color:var(--mu);font-size:11px}
+.cat-rank-body{display:none;background:var(--sf);border:1px solid var(--bd2);border-radius:9px;padding:10px;margin-bottom:8px}
+
+/* ===== كيف تحسب النقاط ===== */
+.how-box{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);margin-bottom:1rem;overflow:hidden;box-shadow:var(--sh)}
+.how-hdr{width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--sf);color:var(--tx);border:none;cursor:pointer;font-size:14px;font-weight:700;text-align:right}
+.how-hdr span:last-child{color:var(--mu);font-size:11px}
+.how-body{display:none;padding:4px 14px 14px;font-size:12.5px;color:var(--tx);border-top:1px solid var(--bd2)}
+.how-body .sec-title{font-weight:700;color:var(--gD);margin:12px 0 5px;font-size:13px}
+.how-body .row{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:7px;background:var(--bg);margin-bottom:3px}
+.how-body .row[style]{background:var(--goldL)!important;border:0!important}
+.how-body .row span:last-child{font-weight:700;color:var(--gD);white-space:nowrap}
+.how-body .row small{color:var(--mu);font-size:11px}
+.how-body .row.neg span:last-child{color:var(--rD)}
+
+/* ===== ترتيب العبادات ===== */
+.ibada-rank{margin-bottom:10px}
+.ibada-rank-title{font-size:12px;color:var(--tx);font-weight:700;margin-bottom:5px}
+.rank-chip{display:inline-flex;align-items:center;gap:4px;background:var(--bg);border:1px solid var(--bd2);border-radius:999px;padding:3px 9px;font-size:11.5px;margin:2px}
+.rank-chip.first{background:var(--goldL);border-color:#ead9a8}
+
+/* ===== بطاقة البنت ===== */
+.gc-hdr{padding:12px 14px;background:var(--sf);display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:8px}
+.gc-name{font-size:15px;font-weight:700;color:var(--tx)}
+.gc-pts{color:var(--gD);font-size:13px;font-weight:700}
+.gc-hdr [id^="garr_"]{color:var(--mu)!important}
+.gc-hdr span[style*="e8f6ee"]{background:var(--bg)!important;border-color:var(--bd)!important;font-size:11.5px!important}
+.gc-body{padding:12px 14px 14px;border-top:1px solid var(--bd2)}
+.gc-body>div[style*="e8f6ee"]{background:var(--bg)!important;border-color:var(--bd)!important}
+.prog-row{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mu);margin-bottom:4px}
+.prog-t{background:var(--bd2);border-radius:10px;height:5px;overflow:hidden;margin-bottom:10px}
+.prog-f{height:100%;background:var(--gD);border-radius:10px}
+.days-row{display:flex;gap:4px;margin-bottom:10px;flex-wrap:wrap}
+.dd{width:30px;height:30px;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;font-weight:700;border:1px solid var(--bd2)}
+.dd.f{background:var(--done-bg);border-color:var(--done-border);color:var(--done-text)}
+.dd.e{background:var(--bg);color:#c4b8a4}
+.dd .dn{font-size:8.5px;color:inherit;opacity:.7}
+.details{display:none;margin-top:8px}
+.details.open{display:block}
+.custom-box,.bonus-box{margin-bottom:10px;background:var(--goldL);border:1px solid #efe2bf;border-radius:10px;padding:9px 11px}
+.custom-title,.bonus-title{font-size:12px;font-weight:700;color:var(--gold);margin-bottom:6px}
+.bonus-box div[style]{color:var(--mu)!important;font-size:11.5px!important}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{background:var(--sf);border:1px solid #efe2bf;color:#7a6224;font-size:11.5px;padding:3px 10px;border-radius:999px}
+
+/* ===== جدول التفاصيل القديم ===== */
+.detail-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10px;border:1px solid var(--bd);border-radius:10px;overflow:hidden}
+.detail-table th{background:var(--bg);color:var(--tx);padding:6px 1px;border:1px solid var(--bd)}
+.detail-table td{padding:3px 1px;border:1px solid var(--bd2);text-align:center;vertical-align:middle}
+.id{width:17px;height:17px;border-radius:4px;font-size:9px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.id.d{background:var(--done-bg);color:var(--done-text)}.id.m{background:var(--rL);color:var(--rD)}.id.e{background:var(--bg);color:#ccc}
+
+.empty{text-align:center;padding:3rem 1rem;color:var(--mu);font-size:14px;line-height:2}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(60px);background:var(--tx);color:#fff;font-size:13px;padding:10px 20px;border-radius:10px;opacity:0;transition:all .25s;pointer-events:none;z-index:9999;white-space:nowrap}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ===== متابعة الإنجاز ===== */
+.completion-card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);margin-bottom:1rem;box-shadow:var(--sh);overflow:hidden}
+.completion-head{width:100%;border:0;background:var(--sf);color:var(--tx);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:700;cursor:pointer}
+.completion-head span:last-child{color:var(--mu);font-size:11px}
+.completion-body{padding:12px 14px;border-top:1px solid var(--bd2)}
+.completion-title{font-size:14px;font-weight:700;color:var(--tx);margin-bottom:4px}
+.completion-help{font-size:12px;color:var(--mu);line-height:1.7;margin-bottom:10px}
+.day-tabs{display:flex;gap:5px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+.day-tab{min-width:36px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);border-radius:8px;padding:6px 8px;font-size:12px;font-weight:700;cursor:pointer}
+.day-tab.active{background:var(--gD);color:#fff;border-color:var(--gD)}
+.worship-status{border:1px solid var(--bd2);border-radius:10px;padding:11px;margin-top:8px;background:var(--sf)}
+.worship-status-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.worship-status-name{font-size:13px;font-weight:700;color:var(--tx)}
+.done-count{background:var(--gL);color:var(--gD);border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.status-line{font-size:12px;line-height:1.8;padding:6px 9px;border-radius:7px;margin-top:4px}
+.status-line.done{background:var(--done-bg);color:var(--gDD)}
+.status-line.missed{background:var(--rL);color:var(--rD)}
+.status-line.pending{background:var(--bg);color:var(--mu)}
+.status-label{font-weight:700}
+
+/* ===== صفحات أيام الجدول ===== */
+.detail-day-pages{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0 0 8px;background:var(--bd2);padding:4px;border-radius:10px}
+.detail-day-btn{font-size:11.5px;font-weight:700;border:0;background:transparent;color:var(--mu);border-radius:7px;padding:7px 3px;cursor:pointer}
+.detail-day-btn.active{background:var(--sf);color:var(--gD);box-shadow:var(--sh)}
+.detail-swipe-hint{font-size:11px;color:var(--mu);text-align:center;margin-bottom:6px}
+
+/* ===== جدول المسؤولة ===== */
+.manager-table-wrap{overflow:hidden;border-radius:10px;border:1px solid var(--bd);background:var(--sf);margin-top:8px}
+.manager-detail-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11.5px}
+.manager-detail-table thead th{background:var(--bg);color:var(--tx);font-weight:700;padding:8px 2px;text-align:center;border-bottom:1px solid var(--bd);font-size:11px}
+.manager-detail-table thead th.catH{width:20px}
+.manager-detail-table thead th.ibH{text-align:right;padding-right:8px;width:32%}
+.manager-detail-table thead th.ptsH{width:30px}
+.manager-detail-table thead th.dayH{width:5.5%}
+.manager-detail-table td.cat{background:var(--gL);color:var(--gD);font-weight:700;text-align:center;padding:3px 1px;border:1px solid var(--bd2);writing-mode:vertical-lr;text-orientation:mixed;font-size:10px;vertical-align:middle;max-width:20px;overflow:hidden}
+.manager-detail-table td.ibada{font-size:11.5px;color:var(--tx);padding:6px 8px 6px 4px;border:1px solid var(--bd2);background:var(--sf);white-space:normal;line-height:1.4;text-align:right}
+.manager-detail-table td.ibada div{font-size:9.5px!important;color:var(--mu)!important;margin-top:2px}
+.manager-detail-table td.pts{text-align:center;color:var(--mu);font-size:11.5px;padding:4px 1px;border:1px solid var(--bd2);background:var(--sf);font-weight:600}
+.manager-detail-table td.day-cell{text-align:center;padding:0;border:1px solid var(--bd2);background:var(--sf);height:40px;vertical-align:middle}
+.manager-detail-table td.day-cell.done{background:var(--done-bg)}
+.manager-detail-table td.day-cell.miss{background:var(--rL)}
+.manager-detail-table .manager-check{font-size:13px;font-weight:800;color:var(--done-text)}
+.manager-detail-table .manager-x{font-size:13px;font-weight:800;color:var(--rD)}
+.manager-detail-table .mgr-day-total td{background:var(--bg);color:var(--tx);font-weight:700;font-size:11px;padding:7px 2px;text-align:center;border-top:1px solid var(--bd)}
+.manager-detail-table .mgr-day-total td:first-child{text-align:right;padding-right:8px}
+.manager-detail-table .mgr-day-pct td{background:var(--sf);color:var(--gD);font-weight:700;font-size:11px;padding:6px 2px;text-align:center;border-top:1px solid var(--bd2)}
+.manager-detail-table .mgr-day-pct td:first-child{text-align:right;padding-right:8px;color:var(--tx)}
+
+/* ===== أوائل 10 أيام ===== */
+.ten-rank-title{font-size:14px;font-weight:700;color:var(--tx);margin-bottom:6px}
+.ten-rank-sub{font-size:11.5px;color:var(--mu);margin-bottom:8px}
+.ten-rank-period{margin-bottom:12px}.ten-rank-period:last-child{margin-bottom:0}
+.ten-rank-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.ten-rank-help{font-size:11.5px;color:var(--mu)}
+.ten-rank-carousel{overflow:hidden;position:relative;touch-action:pan-y}
+.ten-rank-track{display:flex;transition:transform .25s ease}
+.ten-rank-slide{min-width:100%;padding:2px 0}
+.ten-rank-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.ten-rank-nav-btn{font-size:12px;font-weight:700;padding:6px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);cursor:pointer}
+.ten-rank-dots{display:flex;gap:6px;justify-content:center;align-items:center;flex:1}
+.ten-rank-dot{width:8px;height:8px;border-radius:50%;border:none;background:var(--bd);cursor:pointer}
+.ten-rank-dot.active{background:var(--gD)}
+.swipe-hint{font-size:11px;color:var(--mu);text-align:center;margin-top:6px}
+
+/* ===== نظرة على الفترات ===== */
+.period-overview{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 10px}
+.period-overview-card{border:1px solid var(--bd2);border-radius:10px;padding:9px 5px;background:var(--bg);text-align:center}
+.period-overview-card .po-title{font-size:11px;color:var(--mu);margin-bottom:3px}
+.period-overview-card .po-points{font-size:15px;font-weight:800;color:var(--tx);line-height:1.2}
+.period-overview-card .po-pct{font-size:11.5px;font-weight:700;color:var(--gD);margin-top:2px}
+
+/* ===== ترتيب الثلاثين يوم ===== */
+.full-rank-card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
+.full-rank-title{font-size:15px;font-weight:700;color:var(--tx);margin-bottom:2px}
+.full-rank-sub{font-size:11.5px;color:var(--mu);margin-bottom:12px}
+.full-rank-list{display:flex;flex-direction:column;gap:6px}
+.full-rank-row{display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--bd2);border-radius:10px;background:var(--sf)}
+.full-rank-row.top1{background:var(--goldL);border-color:#ead9a8}
+.full-rank-row.top2,.full-rank-row.top3{border-color:var(--bd)}
+.full-rank-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--bd2);color:var(--mu);font-size:12px;font-weight:700}
+.full-rank-row.top1 .full-rank-num{background:#e9c46a;color:#5a4410}
+.full-rank-row.top2 .full-rank-num{background:#cfd4d8;color:#3c4247}
+.full-rank-row.top3 .full-rank-num{background:#dcb08a;color:#5a3418}
+.full-rank-main{min-width:0}
+.full-rank-name{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.full-rank-meta{font-size:11.5px;color:var(--mu)}
+.full-rank-points{font-size:15px;font-weight:800;color:var(--gD);white-space:nowrap}
+
+/* ===== التبويبات الرئيسية ===== */
+.manager-main-tabs{position:sticky;top:8px;z-index:50;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;margin:0 0 6px;background:var(--bd2);border:1px solid var(--bd);border-radius:12px;box-shadow:0 4px 14px rgba(60,45,20,.06)}
+.manager-main-tab{border:0;background:transparent;color:var(--mu);border-radius:9px;padding:9px 4px;font-size:12.5px;font-weight:700;cursor:pointer;line-height:1.25}
+.manager-main-tab.active{background:var(--sf);color:var(--gD);box-shadow:var(--sh)}
+.manager-page-shell{overflow:hidden}
+.manager-swipe-note{text-align:center;font-size:11px;color:var(--mu);margin:2px 0 12px}
+
+.manager-period-hero{background:var(--gD);color:#fff;border-radius:var(--r);padding:15px 14px;margin-bottom:12px}
+.manager-period-hero h2{font-size:19px;margin:0 0 3px}.manager-period-hero p{font-size:12px;opacity:.82}
+.period-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.period-stat{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:12px 6px;text-align:center;box-shadow:var(--sh)}
+.period-stat strong{display:block;font-size:20px;font-weight:800;color:var(--tx);line-height:1.2}
+.period-stat span{font-size:11.5px;color:var(--mu)}
+.period-rank-card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
+.period-rank-title{font-size:14px;font-weight:700;color:var(--tx);margin-bottom:2px}
+.period-rank-sub{font-size:11.5px;color:var(--mu);margin-bottom:10px}
+.period-groups-btn{width:100%;border:1px solid var(--bd);border-radius:10px;padding:12px;background:var(--sf);color:var(--gD);font-size:13px;font-weight:700;cursor:pointer;margin-bottom:12px;box-shadow:var(--sh)}
+.period-girl-title{font-size:14px;font-weight:700;color:var(--tx);margin:16px 2px 10px}
+.rank30-hero{background:var(--sf);border:1px solid var(--bd);border-right:4px solid var(--gold);border-radius:var(--r);padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
+.rank30-hero h2{font-size:18px;color:var(--tx);margin-bottom:3px}
+.rank30-hero p{font-size:12px;color:var(--mu)}
+.period-chart-card{margin-bottom:12px}
+
+@media(max-width:420px){
+  body{padding:.75rem .6rem 4rem}
+  .manager-main-tab{font-size:11.5px;padding:8px 2px}
+  .sv{font-size:19px}
+}
+
+/* ===== الوضع الليلي ===== */
+html[data-mode="dark"]{
+  --gD:#e8b872;--gDD:#f6dcae;--gL:#27325a;--gM:#8a6a3e;
+  --rL:#3a2624;--rD:#e59a90;--gold:#e8b872;--goldL:#262f52;
+  --bg:#121a31;--sf:#1b2545;--bd:#33406a;--bd2:#2a365c;--tx:#f3ecdf;--mu:#c3b9a6;
+  --done-bg:#4a3b22;--done-border:#c99a52;--done-text:#f6d9a6;
+  --sh:0 1px 3px rgba(0,0,0,.3);
+}
+html[data-mode="dark"],html[data-mode="dark"] body{background:var(--bg);color:var(--tx)}
+html[data-mode="dark"] .hdr{background:#4a3b22}
+html[data-mode="dark"] .btn-r,html[data-mode="dark"] .pairs-add,html[data-mode="dark"] .pairs-save,html[data-mode="dark"] .day-tab.active{color:#2a1a08}
+html[data-mode="dark"] .rank-item.t1,html[data-mode="dark"] .full-rank-row.top1,html[data-mode="dark"] .rank-chip.first{border-color:#5a4c2a}
+html[data-mode="dark"] .custom-box,html[data-mode="dark"] .bonus-box,html[data-mode="dark"] .chip{border-color:#4a3f24}
+html[data-mode="dark"] .chip{color:#d8b45c}
+html[data-mode="dark"] .admin-del,html[data-mode="dark"] .pairs-clear{border-color:#5a3532}
+html[data-mode="dark"] #toast{background:#e8ebe9;color:#17191b}
+</style>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="النتائج">
+<meta name="theme-color" content="#a9521f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✓</text></svg>">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+.auth-ov{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
+.auth-box{background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:22px 18px;width:100%;max-width:360px;box-shadow:var(--sh);text-align:center}
+.auth-box h2{color:var(--gold);font-size:24px;margin-bottom:4px}
+.auth-box p{color:var(--mu);font-size:13px;margin-bottom:14px}
+.auth-box input{width:100%;padding:11px 12px;border:1px solid var(--bd);border-radius:10px;font-size:15px;margin-bottom:9px;background:var(--soft);color:var(--tx);direction:ltr;text-align:left}
+.auth-box button{width:100%;padding:11px;border-radius:10px;border:none;background:#a9521f;color:#fff;font-size:15px;font-weight:700;cursor:pointer;margin-bottom:8px}
+.auth-box .link{background:none;color:var(--mu);font-size:13px;font-weight:400;padding:4px;margin:0}
+.auth-msg{font-size:13px;min-height:20px;margin-bottom:6px;color:#c0392b}
+.auth-msg.ok{color:#a9521f}
+.group-bar{display:flex;gap:8px;align-items:center;justify-content:space-between;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:8px 10px;margin-bottom:10px;flex-wrap:wrap}
+.group-bar select{flex:1;min-width:140px;padding:7px 9px;border:1px solid var(--bd);border-radius:9px;font-size:14px;background:var(--soft);color:var(--tx)}
+.group-bar .gb-btn{padding:7px 11px;border-radius:9px;border:1px solid var(--bd);background:var(--soft);color:var(--tx);font-size:12.5px;cursor:pointer;text-decoration:none}
+.group-bar .gb-link{font-size:12px;color:var(--mu);direction:ltr;word-break:break-all;width:100%;text-align:center;padding-top:4px}
+</style>
+<style>
+/* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
+td.cc,.manager-detail-table td.cat{writing-mode:horizontal-tb!important;max-width:none!important;overflow:visible!important;width:22px;padding:6px 1px!important}
+/* الرسم البياني: السحب لتحت فوقه يحرّك الصفحة (كان مقفول على السحب يمين/يسار بس) */
+.bars-scroll,.rp-bars-scroll{touch-action:pan-x pan-y!important}
+/* خانات الكتابة 16px: الآيفون ما بيعمل زووم لحاله لما تضغطي عليها */
+input,select,textarea{font-size:16px!important}
+.cat-v{display:inline-block;writing-mode:vertical-lr;text-orientation:mixed;white-space:nowrap;line-height:1.15}
+</style>
+<style>
+/* ===== تحسينات الشكل ===== */
+html,body{overflow-x:hidden;max-width:100%}
+body{font-size:15px}
+.hdr{padding:.75rem 1rem .7rem!important;margin-bottom:.7rem!important}
+.hdr h1{font-size:21px!important}
+.hdr .bsm{margin-bottom:0!important;font-size:13.5px!important}
+.group-bar{position:relative;gap:6px!important;padding:8px!important;margin-bottom:8px!important}
+.gb-icon{width:36px;height:34px;border-radius:9px;border:1px solid var(--bd);background:var(--soft);color:var(--tx);font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.gb-icon.spin{animation:mxspin .8s linear infinite}
+@keyframes mxspin{to{transform:rotate(360deg)}}
+.mx-menu{display:none;position:absolute;top:calc(100% + 6px);left:8px;z-index:1000;background:var(--sf);border:1px solid var(--bd);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:6px;min-width:200px}
+.mx-menu.open{display:block}
+.mx-menu button{display:block;width:100%;text-align:right;padding:10px 12px;border:none;background:none;color:var(--tx);font-size:14.5px;border-radius:8px;cursor:pointer}
+.mx-menu button:hover{background:var(--soft)}
+.mx-sub{width:100%;display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:12px;color:var(--mu);padding:2px 2px 0}
+.mx-search-wrap{position:relative;margin-bottom:10px}
+.mx-search{display:flex;align-items:center;gap:6px;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:0 12px}
+.mx-search input{flex:1;border:none;background:none;padding:11px 0;font-size:16px;color:var(--tx);outline:none}
+.mx-search button{border:none;background:none;color:var(--mu);font-size:16px;cursor:pointer;display:none}
+.mx-results{display:none;position:absolute;top:calc(100% + 4px);right:0;left:0;z-index:900;background:var(--sf);border:1px solid var(--bd);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.14);max-height:55vh;overflow-y:auto;padding:4px}
+.mx-results.open{display:block}
+.mx-res{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border:none;background:none;border-radius:9px;cursor:pointer;text-align:right;color:var(--tx)}
+.mx-res:hover,.mx-res:focus{background:var(--soft);outline:none}
+.mx-res .r-name{flex:1;font-size:15.5px;font-weight:700}
+.mx-res .r-meta{font-size:12.5px;color:var(--mu);white-space:nowrap}
+.mx-empty{padding:12px;text-align:center;color:var(--mu);font-size:14px}
+.girl-card.flash{box-shadow:0 0 0 3px var(--gold)!important;transition:box-shadow .3s}
+.stats{margin-bottom:10px!important}
+.sl{font-size:12.5px!important}
+.rmeta,.full-rank-meta{font-size:12.5px!important}
+.rname,.full-rank-name{font-size:15.5px!important}
+.gc-name{font-size:16px!important}
+.gc-last{font-size:11.5px;font-weight:400;color:var(--mu);margin-top:2px}
+.gc-last.old{color:#b4483c}
+</style>
+
+<script>
+// ===== بيانات وهمية للتجربة =====
+let _seed=7;function rnd(){_seed=(_seed*16807)%2147483647;return (_seed-1)/2147483646;}
+const DEMO_GIRLS=[['آلاء',.92],['مريم',.88],['نور الهدى',.85],['ليان',.8],['تسنيم',.76],['بتول',.72],['هبة',.68],['شهد',.62],['رغد',.58],['يارا',.5],['جنى',.42],['سلمى',.35],['رهف',.25],['ملك',.15]];
+// نفس تعديلات جدول شعبان اللي بصفحة البنات التجريبية (منسوخة منها حرفياً)
+function rjPatchCfg(cfg){
+  cfg=JSON.parse(JSON.stringify(cfg));const R=cfg.ROWS||[];const find=n=>R.findIndex(r=>r&&r.ibada===n);
+  const hj=find('ركعتين حاجة');
+  if(hj>=0){delete R[hj].ibadaHtml;}
+  // Hide the former activity without shifting existing saved cell indices.
+  const motherRows=[];
+  R.forEach((r,i)=>{
+    const label=String(r.ibada||'').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا');
+    if(/مساعدة\s+الام/.test(label)){r.hidden=true;motherRows.push(i);}
+  });
+  if(motherRows.length){
+    cfg.GOAL_ITEMS=(cfg.GOAL_ITEMS||[]).filter(g=>!motherRows.includes(g.ri));
+    cfg.VARIABLE_BONUS_ROWS=(cfg.VARIABLE_BONUS_ROWS||[]).filter(i=>!motherRows.includes(i));
+    cfg.EDITABLE_BASIC_ROWS=(cfg.EDITABLE_BASIC_ROWS||[]).filter(i=>!motherRows.includes(i));
+  }
+  const qy=find('ركعات القيام');if(qy>=0){R[qy].hidden=true;if(cfg.qiyamRow===qy)cfg.qiyamRow=-1;cfg.GOAL_ITEMS=(cfg.GOAL_ITEMS||[]).filter(g=>g.ri!==qy);cfg.VARIABLE_BONUS_ROWS=(cfg.VARIABLE_BONUS_ROWS||[]).filter(i=>i!==qy);}
+  const ts=find('ركعتين تسابيح');if(ts>=0){R[ts].bonus=true;R[ts].cat='القيام';}
+  const sb=find('سبحان الله وبحمده ٢٠٠');if(sb>=0){R[sb].ibada='تسبيح';R[sb].tasbih=true;R[sb].bonus=false;R[sb].cat='الذكر';}
+  // شعبان: شلنا خانة التسبيح (سبحان الأحد الصمد…) بدون ما تتغير أرقام الخانات المحفوظة
+  if(sb>=0){R[sb].hidden=true;cfg.GOAL_ITEMS=(cfg.GOAL_ITEMS||[]).filter(g=>g.ri!==sb);cfg.VARIABLE_BONUS_ROWS=(cfg.VARIABLE_BONUS_ROWS||[]).filter(i=>i!==sb);cfg.EDITABLE_BASIC_ROWS=(cfg.EDITABLE_BASIC_ROWS||[]).filter(i=>i!==sb);}
+  cfg.IBADA_NOTES=Object.assign({},cfg.IBADA_NOTES||{});
+  delete cfg.IBADA_NOTES['ركعتين حاجة'];
+  cfg.IBADA_NOTES['تسبيح']='١٠٠ صباحاً و١٠٠ مساءً<br>أيام ١–١٠: سبحان الأحد الصمد<br>أيام ١١–٢٠: سبحان الله الرؤوف<br>أيام ٢١–٣٠: سبحان الحي القيوم';
+  cfg.IBADA_NOTES['ركعتين تسابيح']='تُصلّى وقت القيام';
+  cfg.IBADA_NOTES['قضاء فرض']='تُصلّى وقت القيام — لكل فرض علامتان، مثلاً فرضين = ٤. حطي ✓ وبعدين اضغطي على الرقم وعدّليه';
+  if(find('قضاء فرض')<0)R.push({cat:'القيام',ibada:'قضاء فرض',pts:2,bonus:true,perFard:true});
+  if(find('صيام')<0)R.push({cat:'التزكية',ibada:'صيام',pts:10,bonus:true});
+  // Keep row indices intact: only classify the existing bonus activities.
+  R.forEach(r=>{
+    if(!r.bonus)return;
+    const name=String(r.ibada||'').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا');
+    if(/خواتيم\s+ال\s*عمران/.test(name)){
+      r.cat='القيام';
+      r.ibadaHtml='قراءة خواتيم آل عمران';
+    }else if(/تسابيح|قضاء\s+فرض/.test(name))r.cat='القيام';
+    else if(/طلب\s+علم|صيام/.test(name))r.cat='التزكية';
+  });
+  // Append after the existing Rajab additions to preserve all saved row indices.
+  if(hj>=0&&find('ركعتين توبة')<0)R.push({cat:R[hj].cat||'القيام',ibada:'ركعتين توبة',pts:R[hj].pts,bonus:!!R[hj].bonus});
+  // Rajab-only replacement alternatives. Keep all point values and row indices intact.
+  const alternatives={"ثلث البقرة":{"badil":"صيغ الحوقلة ٣ مرات"},"جزء قرآن":{"badil":"١٠٠ بسملة مع دعائها"},"ركعتين حاجة":{"badil":"دعاء الكرب ١٠ مرات للحاجة والتوبة معاً (١٠ مرات بالمجموع، وليس لكل واحدة)","badilText":["إلهي: كيف أدعوك وأنا أنا وأنت أنت، وكيف أقطع رجائي منك وأنت أنت.","إلهي: إن لم أسألك فتعطني، فمن ذا الذي أسأل فيعطيني.","إلهي: إن لم أدعك فتستجيب لي، فمن ذا الذي أدعوه فيستجيب لي.","إلهي: إن لم أتضرع إليك فترحمني، فمن ذا الذي أتضرع إليه فيرحمني.","إلهي: وكما فرقت البحر لموسى، فنجيته من الغرق، فصل وسلم يا رب على محمد وآل محمد، ونجني مما أنا فيه من كرب بفرج منك عاجل غير آجل برحمتك يا أرحم الراحمين."]},"ركعتين توبة":{"badil":"دعاء الكرب ١٠ مرات للحاجة والتوبة معاً (١٠ مرات بالمجموع، وليس لكل واحدة)","badilText":["إلهي: كيف أدعوك وأنا أنا وأنت أنت، وكيف أقطع رجائي منك وأنت أنت.","إلهي: إن لم أسألك فتعطني، فمن ذا الذي أسأل فيعطيني.","إلهي: إن لم أدعك فتستجيب لي، فمن ذا الذي أدعوه فيستجيب لي.","إلهي: إن لم أتضرع إليك فترحمني، فمن ذا الذي أتضرع إليه فيرحمني.","إلهي: وكما فرقت البحر لموسى، فنجيته من الغرق، فصل وسلم يا رب على محمد وآل محمد، ونجني مما أنا فيه من كرب بفرج منك عاجل غير آجل برحمتك يا أرحم الراحمين."]},"ركعات ضحى":{"badil":"ورد يا لطيف"},"ركعات أوابين":{"badil":"دعاء الطائف ١٠ مرات","badilText":["اللهم إني أشكو إليك ضعف قوّتي وقلة حيلتي وهواني على الناس يا أرحم الراحمين أنت رب المستضعفين وأنت ربي إلى من تكلني إلى بعيد يتجهّمني أو إلى عدوّ ملكته أمري","إن لم يكن بك عليّ غضب فلا أبالِ ولكن عافيتك هي أوسع لي، أعوذ بنور وجهك الذي أشرقت له الظلمات، وصلح عليه أمر الدنيا والآخرة، مِن أن تُنزِل بي غضبك أو تُحِلَّ علي سخطك،","لك العتبى حتى ترضى، ولا حول ولا قوة إلا بك"]}};
+  R.forEach(r=>{if(Object.prototype.hasOwnProperty.call(alternatives,r.ibada))Object.assign(r,alternatives[r.ibada]);});
+  // شعبان: صفوف القرآن الجديدة (بتنضاف بالآخر عشان ما تتغير أرقام الصفوف المحفوظة)
+  if(find('سماع قرآن')<0)R.push({cat:'القرآن',ibada:'سماع قرآن',pts:3});
+  // شعبان: طلب العلم الشرعي انشال (بنخفيه بس عشان ما تتغير أرقام الصفوف)
+  {const tl=R.findIndex(r=>r&&/طلب\s+علم/.test(String(r.ibada||'')));if(tl>=0)R[tl].hidden=true;}
+  if(find('سماع سلسلة تذوق العبادات')<0)R.push({cat:'التزكية',ibada:'سماع سلسلة تذوق العبادات',pts:5,bonus:true});
+  {const si=find('سماع سلسلة تذوق العبادات');if(si>=0)R[si].ibadaHtml='سلسلة التذوّق';} // اسم أقصر بالجدول عشان الصف يضل بنفس ارتفاع الباقي
+  cfg.IBADA_NOTES['سماع سلسلة تذوق العبادات']='سلسلة «تذوّق العبادات» للدكتور أحمد العربي، من بودكاست فاهم<br><br>فيها ٤ حلقات: الصلاة، القرآن، الدعاء، الذكر<br>ومعها حلقة «أنا صاحبك القرآن» للدكتور أحمد العربي مع د. هيثم طلعت<br>كل حلقة حوالي ساعة ونص<br><br><b>عشان تخلصيهم بشهر شعبان، اسمعي ١٥ دقيقة كل يوم على الأقل</b><br><br><a class="note-link" href="https://www.youtube.com/playlist?list=PLSFJcWy6euuDj6XSqBM-MmKhCyrXK_ywv" target="_blank" rel="noopener">افتحي السلسلة</a> <a class="note-link" href="https://youtu.be/lkX6mcCD3CI" target="_blank" rel="noopener">أنا صاحبك القرآن</a>';
+  cfg.ROWS=R;return cfg;
+}
+async function demoMgrGet(){
+  const p=await realRpc('get_program',{p_code:'g1-c2b05'});
+  const cfg=rjPatchCfg((p&&p.config)||p);const rows=[];const filledDays=12;const now=Date.now();
+  DEMO_GIRLS.forEach(([name,dil],gi)=>{
+    const state={__schemaVersion:2};
+    const days=Math.max(2,Math.round(filledDays*(0.5+dil/2)));
+    for(let d=1;d<=days;d++){(cfg.ROWS||[]).forEach((r,ri)=>{if(r.hidden)return;const x=rnd();
+      if(r.negative){if(x<0.25)state[ri+'-'+d]=1;return;}
+      state[ri+'-'+d]=x<dil?1:(x<dil+0.15?2:0);});}
+    rows.push({girl_name:name,grand:0,avg:'—',filled:days,day_totals:[],payload:{state,editedPts:{},counter:Math.floor(rnd()*4),personalGoals:{},akhlaq:Array.from({length:days},(_,k)=>k+1).filter(()=>rnd()<dil*0.8)},updated_at:new Date(now-gi*3600e3*(1+rnd()*20)).toISOString()});
+  });
+  // البنات اللي بعتن من الصفحة التجريبية: بيطلعن مع الوهميات (وبيحلّن محل الوهمية إذا نفس الاسم)
+  try{const real=(await realRpc('demo_results_list',{}))||[];
+    real.forEach(x=>{
+      if(x.payload&&x.payload.state){const i=rows.findIndex(r=>r.girl_name===x.girl);const e={girl_name:x.girl,grand:0,avg:'—',filled:0,day_totals:[],payload:x.payload,updated_at:x.updated_at,isReal:true};if(i>=0)rows[i]=e;else rows.unshift(e);}
+      if(x.ist>0){const k=IST.find(g=>g.n===x.girl);if(k)k.tot=x.ist;else IST.push({n:x.girl,tot:x.ist,today:0,week:0});}
+    });try{rjIstRender();}catch(e){}}catch(e){}
+  return {config:cfg,group:{id:'demo',name:'مجموعة آ. تمارا'},rows};
+}
+// ===== أقسام رجب بصفحة الآنسة =====
+const RJM={goal:70000,daily:2500};
+const IST=DEMO_GIRLS.map(([n,dil],i)=>({n,tot:Math.round(dil*dil*52000/100)*100,today:rnd()<dil?[100,200,300,400][Math.floor(rnd()*4)]:0,week:Math.round(dil*2400/100)*100}));
+const MED_C=['#a9521f','#24407a','#6b3d8f','#8b2d3a','#1f6f78','#a8662a'];
+let CHS=[{t:'صلّي الضحى اليوم',today:true,n:1},{t:'تصدّقي ولو بشي بسيط',n:2},{t:'برّي أهلك بعمل لطيف',n:1},{t:'صلاة على النبي ﷺ ١٠٠ مرة',n:1},{t:'ركعتين قيام',n:3},{t:'حفظ حديث جديد',n:2},{t:'دعاء لأخت بظهر الغيب',n:1}];
+CHS.forEach((c,ci)=>{c.ans={};DEMO_GIRLS.forEach(([n,dil])=>{const x=rnd();c.ans[n]=c.today?(x<dil*0.7?'done':x<dil*0.7+0.15?'miss':''):(x<dil?'done':'miss');});});
+// تحدّيات السيرفر (اللي بعتتها الآنسة) مع أجوبة البنات الحقيقية
+const FAKE_CHS=CHS.slice();let SRV_CHS=[];
+async function rjSrvLoad(){try{
+  const [rows,ans]=await Promise.all([realRpc('demo_ch_list',{}),realRpc('demo_ch_answers_list',{})]);
+  const today=rjDayKey();
+  SRV_CHS=(rows||[]).map(r=>{const a={};DEMO_GIRLS.forEach(([g])=>a[g]='');(ans||[]).filter(x=>x.ch_id===r.id).forEach(x=>{a[x.girl]=x.done?'done':'miss';});
+    return {sid:r.id,t:r.t,n:r.n||1,today:r.day===today,ans:a};});
+  const openSid=chOpen>=0&&CHS[chOpen]?CHS[chOpen].sid:null;
+  CHS=SRV_CHS.concat(FAKE_CHS);if(openSid)chOpen=CHS.findIndex(c=>c.sid===openSid);
+  rjChRender();}catch(e){}}
+setInterval(()=>{if(!document.hidden)rjSrvLoad();},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)rjSrvLoad();});
+// ===== البذور: بذرة لكل يوم بعتت فيه البنت برنامجها =====
+const SD_FAKE=DEMO_GIRLS.map(([n,dil])=>({n,c:Math.round(dil*dil*24)}));let SD_SRV=[],sdAll=false;
+async function rjSdLoad(){try{SD_SRV=(await realRpc('demo_seed_list',{}))||[];}catch(e){}rjSdRender();}
+function plSeeds(n){return n===1?'بذرة':n===2?'بذرتين':n<=10?n+' بذور':n+' بذرة';}
+function rjSdRender(){const m={};SD_FAKE.forEach(g=>m[g.n]=g.c);SD_SRV.forEach(r=>{m[r.girl]=(m[r.girl]||0)+Number(r.n||0);});
+  const list=Object.entries(m).map(([n,c])=>({n,c})).filter(g=>g.c>0).sort((a,b)=>b.c-a.c),none=Object.entries(m).filter(([,c])=>!(c>0)).map(([n])=>n),mx=Math.max(1,...list.map(g=>g.c)),tot=list.reduce((a,g)=>a+g.c,0);
+  const el=document.getElementById('rjSd');if(!el)return;
+  el.innerHTML='<div class="rjs-head"><img src="files/rajab/sprout.webp" alt=""><div><b>الأكثر بذوراً</b><span>بذرة لكل يوم بتبعت فيه البنت برنامجها قبل ما يخلص اليوم</span></div></div>'
+   +'<div class="rjm-sum"><div class="rjm-nums"><span>زرعت المجموعة <b>'+fmtN(tot)+'</b> بذرة</span><span>'+plGirls(list.length)+' زرعن</span></div></div>'
+   +'<div class="rjm-list">'+(sdAll?list:list.slice(0,5)).map((g,i)=>'<div class="rjm-row'+(i<3?' r'+(i+1):'')+'"><span class="rk">'+(i+1)+'</span><div class="nm"><b>'+esc(g.n)+'</b><div class="mini"><i style="width:'+Math.round(g.c/mx*100)+'%"></i></div></div><div class="vl"><b>'+g.c+'</b><small>'+(g.c===1?'بذرة':g.c===2?'بذرتين':g.c<=10?'بذور':'بذرة')+'</small></div></div>').join('')
+   +(list.length>5?'<button type="button" class="rjm-all" onclick="sdAll=!sdAll;rjSdRender()">'+(sdAll?'إخفاء':'عرض الكل ('+list.length+')')+'</button>':'')+'</div>'
+   +(none.length?'<div class="rjm-none">لسا ما زرعن: <b>'+none.map(esc).join('، ')+'</b></div>':'');}
+document.addEventListener('DOMContentLoaded',rjSdLoad);setInterval(()=>{if(!document.hidden)rjSdLoad();},30000);
+let istTab='tot';
+function fmtN(n){return Number(n).toLocaleString('en-US');}
+function plGirls(n){return n===0?'لسا ولا بنت':n===1?'بنت وحدة':n===2?'بنتين':(n<=10?n+' بنات':n+' بنت');}
+let istAll=false;
+function rjIstRender(){
+  // كل بنت إلها هدف شخصي ٧٠,٠٠٠
+  const list=IST.slice().sort((a,b)=>b.tot-a.tot);
+  const row=(g,i)=>{const p=Math.min(100,Math.floor(g.tot/RJM.goal*100)),left=Math.max(0,RJM.goal-g.tot);
+    return '<div class="rjm-row'+(i<3&&g.tot>0?' r'+(i+1):'')+'"><span class="rk">'+(i+1)+'</span><div class="nm"><b>'+esc(g.n)+'</b><div class="mini"><i style="width:'+p+'%"></i></div><small class="rji-sub">'+(left?'باقي '+fmtN(left):'وصلت الهدف ✓')+'</small></div><div class="vl"><b>'+p+'%</b><small>'+fmtN(g.tot)+'</small></div></div>';};
+  document.getElementById('rjIst').innerHTML='<div class="rjm-plain"><div class="rjm-pt"><b>الصلاة على الحبيب ﷺ</b><small class="rji-goal">هدف كل بنت <b>70,000</b> · الورد اليومي المقترح <b>2,500</b></small></div></div>'
+   +'<div class="rjm-list">'+(istAll?list:list.slice(0,6)).map(row).join('')
+   +(list.length>6?'<button type="button" class="rjm-all" onclick="istAll=!istAll;rjIstRender()">'+(istAll?'إخفاء':'عرض الكل ('+list.length+')')+'</button>':'')+'</div>';
+}
+function medSVG(color,missed){const i=0;return '<img class="med'+(missed?' miss':'')+'" src="files/medals/medal-'+(missed?'missed':i)+'.webp" alt="" width="240" height="320" loading="lazy">';}
+let chOpen=-1,chN=1,chNew=false,chBoard=false,chDraft='';
+function medsTxt(n){return n===1?'وسام':n===2?'وسامان':n+' أوسمة';}
+function rjChRender(){
+  const today=CHS.filter(c=>c.today);
+  const cnt=n=>{const o={done:[],miss:[],none:[]};Object.entries(CHS[n].ans).forEach(([g,v])=>o[v==='done'?'done':v==='miss'?'miss':'none'].push(g));return o;};
+  const names=[...new Set(CHS.flatMap(c=>Object.keys(c.ans)))];const board=names.map(n=>({n,c:CHS.filter(c=>c.ans[n]==='done').reduce((x,c)=>x+c.n,0)})).sort((a,b)=>b.c-a.c);
+  document.getElementById('rjCh').innerHTML=
+    '<button type="button" class="rjc-addbtn'+(chNew?' on':'')+'" onclick="chNew=!chNew;rjChRender();if(chNew)setTimeout(()=>document.getElementById(\'chInp\').focus(),30)">'+(chNew?'إلغاء':'+ تحدّي جديد')+'</button>'
+   +(chNew?'<div class="rjc-newbox"><div class="rjc-new"><input id="chInp" placeholder="اكتبي التحدّي…" maxlength="80" value="'+esc(chDraft)+'" oninput="chDraft=this.value" onkeydown="if(event.key===\'Enter\')rjChSend()"><button type="button" onclick="rjChSend()">إرسال</button></div>'
+      +'<div class="rjc-n"><span>عدد الأوسمة:</span>'+[1,2,3].map(k=>'<button type="button" class="'+(k===chN?'on':'')+'" onclick="chN='+k+';rjChRender()">'+k+'</button>').join('')+'<small>يُغلق تلقائياً آخر اليوم</small></div></div>':'')
+   +'<div class="rjc-sec">تحدّيات اليوم</div>'
+   +(today.length?today.map(c=>{const n=CHS.indexOf(c),o=cnt(n),open=chOpen===n;return '<div class="rjc-it'+(open?' open':'')+'" onclick="chOpen='+(open?-1:n)+';rjChRender()" role="button" aria-expanded="'+open+'"><div class="rjc-row1"><div class="rjc-m">'+medSVG()+(c.n>1?'<em>×'+c.n+'</em>':'')+'</div><div class="rjc-b"><b>'+esc(c.t)+'</b><div class="rjc-st"><span class="d">تم ✓ '+o.done.length+'</span><span class="m">لم يتم ✗ '+o.miss.length+'</span><span class="n">لم يُحدَّد '+o.none.length+'</span></div></div></div>'
+     +(open?'<div class="rjc-names"><p><b>تم:</b> '+(o.done.map(esc).join('، ')||'—')+'</p><p><b>لم يتم:</b> '+(o.miss.map(esc).join('، ')||'—')+'</p><p><b>لم يُحدَّد:</b> '+(o.none.map(esc).join('، ')||'—')+'</p></div>':'')+'</div>';}).join(''):'<p class="rjc-empty">ما في تحدّي اليوم.</p>')
+   +'<button type="button" class="rjc-sec rjc-tg'+(chBoard?' on':'')+'" onclick="chBoard=!chBoard;rjChRender()" aria-expanded="'+chBoard+'"><span>الأكثر أوسمة</span></button>'
+   +(chBoard?'<div class="rjc-board">'+board.map((g,i)=>'<div class="rjc-row'+(i<3?' r'+(i+1):'')+'"><span class="rk">'+(i+1)+'</span><b>'+esc(g.n)+'</b><span class="cnt">'+medSVG()+g.c+'</span></div>').join('')+'</div>':'');
+}
+// بالتجربة: التحدّي بينحفظ بالجهاز، وصفحة البنات التجريبية ع نفس الجهاز بتستلمه، ومعه إشعار إذا الجرس مفعّل هناك
+function rjDayKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+async function rjPushChallenge(t){try{
+  if(!('serviceWorker' in navigator))return 'nosub';
+  const reg=await navigator.serviceWorker.getRegistration('rajab-demo.html');if(!reg)return 'nosub';
+  const sub=await reg.pushManager.getSubscription();if(!sub)return 'nosub';
+  const r=await fetch(SB_URL+'/functions/v1/push-demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sub:sub.toJSON(),kind:'challenge',text:t,delay:3})});
+  const j=await r.json();return j.ok?'ok':'fail';}catch(e){return 'fail';}}
+async function rjChSend(){const i=document.getElementById('chInp'),t=i.value.trim();if(!t){i.focus();return;}
+  const n=chN;chOpen=-1;chN=1;chNew=false;chDraft='';
+  let sent=false;try{await realRpc('demo_ch_send',{p_t:t,p_n:n,p_day:rjDayKey()});sent=true;await rjSrvLoad();
+    const r=await fetch(SB_URL+'/functions/v1/push-demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'broadcast'})});const j=await r.json();
+    showToast(j.sent?'تم إرسال التحدّي ✓ — وصل إشعار لـ'+j.sent+(j.sent===1?' جهاز':' أجهزة'):'تم إرسال التحدّي ✓ — افتحي صفحة البنات التجريبية بتلاقيه');
+  }catch(e){if(sent){showToast('تم إرسال التحدّي ✓');return;}const ans={};DEMO_GIRLS.forEach(([g])=>ans[g]='');CHS.unshift({t,today:true,ans,n});rjChRender();showToast('ما وصل التحدّي — النت ضعيف، جرّبي كمان مرة');}}
+document.addEventListener("DOMContentLoaded",()=>{rjIstRender();rjChRender();rjSrvLoad();});
+</script>
+<style id="mhero">
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mh-hero{position:relative;width:100%;aspect-ratio:2/1;margin-bottom:.8rem;border-radius:18px;overflow:hidden;border:1px solid #cfe3f3;background:#cfe6f8 url(files/rajab/hdr2-day.webp) center/100% 100% no-repeat;container-type:inline-size}
+html[data-mode="dark"] .mh-hero{border-color:#1b2747;background:#0b1430 url(files/rajab/hdr2-night.webp) center/100% 100% no-repeat}
+.mh-ay{position:absolute;left:35cqw;top:15.5cqw;width:29.5cqw}
+.mh-qt{position:absolute;left:36.6cqw;top:24cqw;width:26.8cqw}
+.mh-hj{position:absolute;left:50%;transform:translateX(-50%);top:32.2cqw;padding:.35cqw 2.2cqw .45cqw;color:#6b3f17;font-size:2.8cqw;font-weight:800;white-space:nowrap;line-height:1.35}
+html[data-mode="dark"] .mh-hj{color:#5a3412}
+html[data-mode="dark"] .mh-qt{filter:brightness(0) invert(1) drop-shadow(0 .3cqw .5cqw rgba(60,30,5,.55))}
+html[data-mode="dark"] .mh-ay{filter:brightness(0) invert(1) sepia(.35) saturate(1.4) brightness(.98)}
+.mh-pill{position:absolute;bottom:2.6cqw;padding:1.3cqw 3.2cqw;border-radius:999px;background:rgba(255,255,255,.9);font-size:3.3cqw;font-weight:800;color:#5d4a2c;box-shadow:0 1px 4px rgba(60,40,10,.12);white-space:nowrap}
+.mh-t{right:2.6cqw;color:#a9521f;font-size:3.8cqw}.mh-cd{left:2.6cqw}
+html[data-mode="dark"] .mh-pill{background:rgba(20,30,64,.82);color:#e9dcc0}html[data-mode="dark"] .mh-t{color:#f0c98a}
+</style>
+
+<style id="shaban-mgr">
+/* ===== شعبان بصفحة الآنسة ===== */
+@font-face{font-family:'Amiri';src:url(files/fonts/amiri-arabic-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+.rjm-row .mini i{margin-left:auto}
+.mh-hero{border-color:#e2d3b5!important;background:#f6ecd8 url(files/shaban/hdr-new2.webp?v=1) center/cover no-repeat!important}
+html[data-mode="dark"] .mh-hero{border-color:#2c3a66!important;background:#121a31 url(files/shaban/hdr-night.webp?v=2) center/cover no-repeat!important}
+.mh-w{position:absolute;left:50%;transform:translateX(-50%);top:1.8%;height:25.5cqw;width:auto;filter:drop-shadow(0 0 .7cqw rgba(255,248,230,.95)) drop-shadow(0 0 1.8cqw rgba(255,240,210,.7))}
+.sh-night{display:none}
+html[data-mode="dark"] .sh-day{display:none}html[data-mode="dark"] .sh-night{display:block;filter:drop-shadow(0 0 1cqw rgba(8,12,30,.55))}
+.mh-hj{top:2.85cqw!important;left:auto!important;right:2.6cqw;transform:none!important;background:rgba(255,252,244,.94);color:#5b4a2e!important;border-radius:999px;padding:.6cqw 2.2cqw!important;font-size:2.8cqw!important;font-weight:700!important;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+html[data-mode="dark"] .mh-hj{background:rgba(18,26,49,.75);color:#f6dcae!important}
+.mh-pill{background:rgba(255,252,244,.94)!important;color:#5b4a2e!important;font-weight:700!important;font-size:3.1cqw!important}
+.mh-t{color:#a9521f!important;font-size:3.6cqw!important}
+html[data-mode="dark"] .mh-pill{background:rgba(18,26,49,.8)!important;color:#f3ecdf!important}html[data-mode="dark"] .mh-t{color:#f0c98a!important}
+/* لون الأزرار والشريط */
+.rjm-tabs .on,html[data-mode="dark"] .rjm-tabs .on{background:var(--gD)!important;color:#fff!important}
+html[data-mode="dark"] .rjm-tabs .on{color:#121a31!important}
+.rjm-tabs button{min-height:44px}
+.mini i,.rjm-bar i,.prog-f{background:linear-gradient(270deg,#e6a05c,#a9521f)!important}
+/* أرقام الترتيب بدل الميداليات */
+.rm{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 4px;border-radius:999px;background:var(--bd2);color:var(--mu);font-style:normal;font-size:12px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;vertical-align:middle}
+.rm1{background:#f6e2b3;color:#7a5410}.rm2{background:#e9ebef;color:#4f5866}.rm3{background:#f3dccb;color:#85502c}
+html[data-mode="dark"] .rm{background:#2a365c;color:#c3b9a6}html[data-mode="dark"] .rm1{background:#5a4520;color:#f6dcae}html[data-mode="dark"] .rm2{background:#3b4463;color:#e3e6ee}html[data-mode="dark"] .rm3{background:#4f3524;color:#f0c9a8}
+.rnum .rm{min-width:0;height:auto;padding:0;background:none!important;color:inherit;font-size:inherit}
+.bn-tag{font-size:12px;font-weight:700;color:var(--gold);background:var(--goldL);border-radius:999px;padding:1px 7px;margin-inline-start:4px}
+/* كبسات الشريط */
+.gb-icon,.gb-btn{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}
+.md-btn img{width:24px;height:24px;object-fit:contain}.md-btn .md-sun{display:none}
+html[data-mode="dark"] .md-btn .md-moon{display:none}html[data-mode="dark"] .md-btn .md-sun{display:block}
+.srch-ic{display:inline-flex;color:var(--mu)}
+.mx-menu button{min-height:44px}
+/* خُلُق اليوم */
+.ak-today{margin:14px 14px 4px;padding:14px;border-radius:14px;background:var(--goldL);border:1px solid var(--bd);text-align:center}
+.ak-lb{display:inline-block;font-size:12px;font-weight:700;color:var(--gold);background:var(--sf);border-radius:999px;padding:2px 10px}
+.ak-today>b{display:block;font-size:22px;color:var(--tx);margin:6px 0 4px}
+.ak-ay{margin:0 0 8px;font-family:Amiri,serif;font-size:17px;line-height:1.8;color:var(--tx)}.ak-ay small{font-family:inherit;font-size:12px;color:var(--mu)}
+.ak-td{font-size:12px;color:var(--mu)}.ak-td b{color:var(--gD)}
+.ak-how{margin:8px 0 0}
+/* صندوق شعبان بتفاصيل البنت */
+.sh-gbox{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.sh-gi{background:var(--goldL);border:1px solid var(--bd);border-radius:12px;padding:10px;text-align:center}
+.sh-gi span{display:block;font-size:12px;font-weight:700;color:var(--mu)}.sh-gi b{display:block;font-size:17px;color:var(--gD);margin:2px 0;font-variant-numeric:tabular-nums}.sh-gi small{display:block;font-size:12px;color:var(--mu);line-height:1.5}
+html[data-mode="dark"] .sh-gi,html[data-mode="dark"] .ak-today{background:#1f2a4d;border-color:#33406a}
+html[data-mode="dark"] .ak-lb{background:#121a31}
+button:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){button:active{transform:none}}
+</style>
+</head>
+<body>
+<div id="authOv" class="auth-ov"><div class="auth-box">
+  <h2>النتائج</h2>
+  <div id="authMsg" class="auth-msg ok">جاري التحميل...</div>
+</div></div>
+<div class="mh-hero"><h1 class="vh">نتائج شعبان</h1>
+  <img class="mh-w sh-day" src="files/shaban/word-shahr-shaban.png?v=1" alt="شهر شعبان"><img class="mh-w sh-night" src="files/shaban/word-shahr-shaban-night.png?v=1" alt="" aria-hidden="true">
+  <div class="mh-hj" id="mhHj"></div>
+  <div class="mh-pill mh-t">النتائج</div><div class="mh-pill mh-cd" id="mhCd"></div>
+</div>
+<script>(function(){try{const t=new Date();t.setHours(0,0,0,0);const F=o=>new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',o).format(t);document.getElementById('mhHj').textContent=F({day:'numeric'})+' '+F({month:'long'});
+const n=Math.max(0,Math.round((new Date(2027,1,8)-t)/864e5));document.getElementById('mhCd').textContent=n===0?'رمضان مبارك':n===1?'باقي يوم واحد على رمضان':n===2?'باقي يومين على رمضان':'باقي '+n+' '+(n<=10?'أيام':'يوماً')+' على رمضان';}catch(e){}})();</script>
+<div class="how-box">
+  <button class="how-hdr" onclick="togglePanel('managerHowBody',this)"><span>كيف تُحسب النقاط؟</span><span>▼</span></button>
+  <div class="how-body" id="managerHowBody"></div>
+</div>
+<div class="group-bar" id="groupBar" style="display:none">
+  <b id="groupName" style="flex:1;color:var(--gD);font-size:16px"></b>
+  <button class="gb-btn" type="button" onclick="copyGirlLink()">رابط البنات</button>
+  <button class="gb-icon" id="refreshBtn" type="button" onclick="loadData()" title="تحديث النتائج" aria-label="تحديث النتائج"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
+  <button class="gb-icon md-btn" id="modeBtn" type="button" onclick="toggleMode()" title="الوضع الليلي" aria-label="الوضع الليلي"><img class="md-moon" src="files/shaban/icon-moon.png?v=2" alt=""><img class="md-sun" src="files/shaban/icon-sun.png" alt=""></button>
+  <button class="gb-icon" type="button" onclick="toggleMenu(event)" title="المزيد" aria-label="المزيد">⋯</button>
+  <div class="mx-menu" id="mxMenu">
+    <button type="button" onclick="closeMenu();togglePairsPanel()">مجموع الثنائيات</button>
+    <button type="button" onclick="closeMenu();toggleAdminPanel()">إدارة البنات</button>
+    <button type="button" onclick="closeMenu();exportExcel()">تحميل Excel</button>
+    <button type="button" onclick="closeMenu();refreshDemoApp()">تحديث التطبيق</button>
+        <button type="button" onclick="closeMenu();resetAllGirls()" style="color:#b4483c">حذف كل البنات (بداية جديدة)</button>
+  </div>
+  <div class="mx-sub"><span id="lastUp"></span></div>
+</div>
+<div class="mx-search-wrap"><div class="mx-search"><span class="srch-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><input id="girlSearch" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="ابحثي عن بنت بالاسم..." oninput="applySearch()" onfocus="applySearch()"><button type="button" id="searchClear" onclick="clearSearch()">✕</button></div><div class="mx-results" id="mxResults"></div></div>
+<div class="stats">
+  <div class="sc"><div class="sv" id="stTotal">0</div><div class="sl" id="slTotal">عدد البنات</div></div>
+  <div class="sc"><div class="sv" id="stTop">—</div><div class="sl" id="slTop">أعلى مجموع</div></div>
+  <div class="sc"><div class="sv" id="stAvg">—</div><div class="sl" id="slAvg">متوسط المجموعة</div></div>
+</div>
+<div class="admin-panel" id="adminPanel">
+  <div class="admin-panel-title">إدارة البنات</div>
+  <select id="adminGirlSelect"><option value="">اختاري اسم البنت...</option></select>
+  <button class="admin-btn admin-del" onclick="deleteSelectedGirl()">حذف البنت نهائياً من السجل</button>
+  <div class="admin-panel-note">تحذير: سيتم إزالة البنت وجميع بياناتها نهائياً.</div>
+</div>
+<div class="admin-panel" id="pairsPanel">
+  <div class="admin-panel-title" style="font-size:15px;color:var(--gD)">مجموع الثنائيات والثلاثيات</div>
+  <div class="admin-panel-note" style="margin:0 0 9px">اختاري بنتين لكل مجموعة، ويمكن إضافة بنت ثالثة. لا يمكن تكرار البنت في مجموعتين.</div>
+  <div class="pair-period-tabs" id="pairPeriodTabs"><button class="pair-period-btn active" onclick="setPairPeriod(0)">1–10</button><button class="pair-period-btn" onclick="setPairPeriod(1)">11–20</button><button class="pair-period-btn" onclick="setPairPeriod(2)">21–30</button></div>
+  <div class="pair-period-caption" id="pairPeriodCaption">جروبات الأيام 1–10 — مستقلة عن باقي الفترات</div>
+  <div class="pairs-actions"><button class="admin-btn pairs-add" onclick="addPairGroup()">＋ إضافة مجموعة</button><button class="admin-btn pairs-clear" onclick="clearAllPairGroups()">حذف كل المجموعات</button></div>
+  <div class="pairs-grid" id="pairsGrid"></div>
+  <button class="admin-btn pairs-save" onclick="savePairGroups()">حفظ المجموعات</button>
+</div>
+<div class="rjm-wrap">
+  <div class="rjm-tabs"><button type="button" id="rjmT1" onclick="rjmTab(1)" aria-expanded="false">الصلاة على الحبيب ﷺ</button><button type="button" id="rjmT2" onclick="rjmTab(2)" aria-expanded="false">خُلُق القرآن</button></div>
+  <div class="rjm-card" id="rjIst" hidden></div>
+  <div class="rjm-card" id="rjAk" hidden></div>
+</div>
+<script>let rjmOpen=0;function rjmTab(n){rjmOpen=rjmOpen===n?0:n;[1,2].forEach(k=>{document.getElementById(['','rjIst','rjAk'][k]).hidden=rjmOpen!==k;const b=document.getElementById('rjmT'+k);b.classList.toggle('on',rjmOpen===k);b.setAttribute('aria-expanded',rjmOpen===k);});}</script>
+<div class="manager-main-tabs" id="managerMainTabs">
+  <button class="manager-main-tab active" onclick="setManagerMainTab(0)">1–10</button>
+  <button class="manager-main-tab" onclick="setManagerMainTab(1)">11–20</button>
+  <button class="manager-main-tab" onclick="setManagerMainTab(2)">21–30</button>
+  <button class="manager-main-tab" onclick="setManagerMainTab(3)">ترتيب 30</button>
+</div>
+
+<div id="completionSummary" class="completion-card">
+  <button type="button" class="completion-head" onclick="toggleCompletionSummary()"><span>متابعة إنجاز العبادات</span><span id="completionArrow">▼</span></button>
+  <div id="completionSummaryBody" class="completion-body" style="display:none"></div>
+</div>
+<div id="main"><div class="empty">اضغطي "تحديث" لتحميل نتائج البنات</div></div>
+<div id="toast"></div>
+
+<script>
+// ===== الاتصال بالداتابيس =====
+const SB_URL='https://kltwxjplwpuefhjnemnq.supabase.co';
+const SB_KEY='sb_publishable_c2srueTIBH9emOH5nODFAQ_4zCFGSWX';
+// الرمز السري للآنسة: من الرابط، أو آخر رمز انفتح على هالجهاز
+const MGR_KEY='demo';const _MK_UNUSED=(function(){var k=new URLSearchParams(location.search).get('k')||'';try{if(!k)k=localStorage.getItem('ibada_manager_key')||'';}catch(e){}return k;})();
+async function rpc(fn,args){
+  if(fn==='mgr_get')return demoMgrGet();
+  if(fn!=='get_program'){showToast('صفحة تجريبية — ما بيتغيّر إشي');return null;}
+  return realRpc(fn,args);}
+async function realRpc(fn,args){const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args)});if(!r.ok)throw new Error(await r.text());return r.json();}
+let currentGroup=null,configLoaded=false;
+const DAYS=30;
+
+// ===== ROWS محدّثة تطابق girl.html الجديدة =====
+let ROWS=[];
+
+let GOAL_LABELS={};
+let GOAL_UNITS={},GOAL_ITEMS=[],QIYAM_ROW=-1;
+let VARIABLE_BONUS_ROWS=new Set();
+let EDITABLE_BASIC_ROWS=new Set();
+let DHIKR_ROWS=new Set();
+let CAT_ORDER=[];
+let girlsData=[];
+let selectedSummaryDay=1;
+let managerMainTab=0;
+let managerMainSwipeX=null;
+const managerDayPages={};
+let PAIRS_KEY='manager_pair_groups_v2';
+let selectedPairPeriod=0;
+let pairGroupsByPeriod=emptyPairGroups();
+const sk=(r,d)=>r+'-'+d;
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function readJSON(v,fb){try{return v?JSON.parse(v):fb}catch(e){return fb}}
+function emptyPairGroups(){return {p0:[],p1:[],p2:[]};}
+function normalizeGroupList(list){return Array.isArray(list)?list.map(g=>[g?.[0]||'',g?.[1]||'',g?.[2]||'']):[];}
+function loadPairGroups(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(PAIRS_KEY)||'null');
+    if(saved&&typeof saved==='object'&&!Array.isArray(saved))return {p0:normalizeGroupList(saved.p0),p1:normalizeGroupList(saved.p1),p2:normalizeGroupList(saved.p2)};
+    const old=JSON.parse(localStorage.getItem('manager_pair_groups_v1')||'null');
+    if(Array.isArray(old))return {p0:normalizeGroupList(old),p1:[],p2:[]};
+  }catch(e){}
+  return emptyPairGroups();
+}
+function currentPairGroups(){return pairGroupsByPeriod['p'+selectedPairPeriod];}
+function persistPairGroups(){try{localStorage.setItem(PAIRS_KEY,JSON.stringify(pairGroupsByPeriod));}catch(e){}}
+function setPairPeriod(period){selectedPairPeriod=Math.max(0,Math.min(2,Number(period)||0));document.querySelectorAll('#pairPeriodTabs .pair-period-btn').forEach((b,i)=>b.classList.toggle('active',i===selectedPairPeriod));const s=selectedPairPeriod*10+1,e=s+9,cap=document.getElementById('pairPeriodCaption');if(cap)cap.textContent='جروبات الأيام '+s+'–'+e+' — مستقلة عن باقي الفترات';buildPairGroups();}
+function addPairGroup(){currentPairGroups().push(['','','']);persistPairGroups();buildPairGroups();showToast('تمت إضافة مجموعة لهذه الفترة');}
+function deletePairGroup(index){currentPairGroups().splice(index,1);persistPairGroups();buildPairGroups();showToast('تم حذف المجموعة من هذه الفترة');}
+function clearAllPairGroups(){const groups=currentPairGroups();if(!groups.length){showToast('لا توجد مجموعات للحذف في هذه الفترة');return;}if(!confirm('حذف كل مجموعات هذه الفترة؟'))return;pairGroupsByPeriod['p'+selectedPairPeriod]=[];persistPairGroups();buildPairGroups();showToast('تم حذف مجموعات هذه الفترة');}
+
+function updateManagerThemeColor(){const meta=document.querySelector('meta[name="theme-color"]');const color=document.documentElement.dataset.mode==='dark'?'#121a31':'#a9521f';if(meta)meta.setAttribute('content',color);document.documentElement.style.background=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();document.body.style.background=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();}
+function applyMode(mode){mode=mode==='dark'?'dark':'light';document.documentElement.dataset.mode=mode;try{localStorage.setItem('manager_mode_v1',mode)}catch(e){}const btn=document.getElementById('modeBtn');if(btn){const t=mode==='dark'?'الوضع النهاري':'الوضع الليلي';btn.title=t;btn.setAttribute('aria-label',t);}updateManagerThemeColor();}
+function toggleMode(){applyMode(document.documentElement.dataset.mode==='dark'?'light':'dark');}
+function loadAppearance(){let mode='light';try{mode=localStorage.getItem('manager_mode_v1')||'light'}catch(e){}applyMode(mode);updateManagerThemeColor();}
+
+function getPts(g,ri,d){
+  const key=ri+'_'+d;
+  const ep=g.editedPts||{};
+  if(EDITABLE_BASIC_ROWS.has(ri))return ep[key]!==undefined?Math.max(0,Math.min(Number(ep[key])||0,ROWS[ri].pts)):ROWS[ri].pts;
+  if(ROWS[ri].fixed||ROWS[ri].bonus||!VARIABLE_BONUS_ROWS.has(ri))return ROWS[ri].pts;
+  if(ep[key]!==undefined)return DHIKR_ROWS.has(ri)?Math.max(0,Math.min(30,Number(ep[key])||0)):(Number(ep[key])||0);
+  // هدف شخصي لركعات القيام (ri=8)
+  const goals=g.personalGoals||{};
+  if(ri===QIYAM_ROW&&goals[QIYAM_ROW]!==undefined)return Math.floor(Number(goals[QIYAM_ROW])/2)*2;
+  // باقي العبادات ذات الأهداف
+  if(goals[ri]!==undefined)return calcGoalPts(ri,goals[ri]);
+  return ROWS[ri].pts;
+}
+
+function getBasePts(g,ri,d){
+  if(ROWS[ri].bonus)return 0;
+  if(ri===QIYAM_ROW){
+    // أساسي ركعتين = 2 نقطة
+    return ((g.state||{})[sk(ri,d)]||0)===1 ? 2 : 0;
+  }
+  const key=ri+'_'+d;
+  const ep=g.editedPts||{};
+  const orig=ROWS[ri].pts;
+  if(EDITABLE_BASIC_ROWS.has(ri))return ep[key]!==undefined?Math.max(0,Math.min(Number(ep[key])||0,orig)):orig;
+  if(!VARIABLE_BONUS_ROWS.has(ri))return orig;
+  if(ep[key]!==undefined)return Math.min(Number(ep[key])||0,orig);
+  return orig;
+}
+
+function getBonusPts(g,ri,d){
+  if(ROWS[ri].bonus)return ROWS[ri].pts; // ركعتين تسابيح وطلب علم
+  if(!VARIABLE_BONUS_ROWS.has(ri))return 0;
+  if(ri===QIYAM_ROW){
+    if(((g.state||{})[sk(ri,d)]||0)!==1)return 0;
+    return Math.max(0,getPts(g,ri,d)-2);
+  }
+  const key=ri+'_'+d;
+  const ep=g.editedPts||{};
+  const orig=ROWS[ri].pts;
+  if(ep[key]!==undefined)return Math.max(0,getPts(g,ri,d)-orig);
+  const goals=g.personalGoals||{};
+  if(goals[ri]!==undefined)return Math.max(0,calcGoalPts(ri,goals[ri])-orig);
+  return 0;
+}
+
+function calcGoalPts(ri,goalVal){
+  if(DHIKR_ROWS.has(ri))goalVal=Math.max(200,Math.min(600,Number(goalVal)||200));
+  const gi=GOAL_ITEMS.find(x=>x.ri===ri);
+  if(gi&&gi.fixedPts){const idx=gi.optVals.indexOf(Number(goalVal));return idx>=0?gi.fixedPts[idx]:ROWS[ri].pts;}
+  if(ri===QIYAM_ROW)return Math.floor(Number(goalVal)/2)*2;
+  const orig=ROWS[ri].pts;
+  const base=(gi&&gi.base)||1;
+  return Math.round((Number(goalVal)/base)*orig);
+}
+
+function calcDayMax(){
+  // الأساسي = كل العبادات بدون bonus وبدون negative، ركعات القيام أساسها 2
+  return ROWS.reduce((s,r,ri)=>{
+    if(r.hidden||r.bonus||r.negative)return s;
+    if(ri===QIYAM_ROW)return s+2;
+    return s+(r.pts>0?r.pts:0);
+  },0);
+}
+
+function rowEarned(g,ri){let t=0;for(let d=1;d<=DAYS;d++)if(((g.state||{})[sk(ri,d)]||0)===1)t+=getPts(g,ri,d);return t;}
+function counterPoints(g){return (Number(g.counter)||0)*5;}
+// نقاط خُلُق القرآن: ٣ لكل آية طبّقتها البنت (نفس حساب صفحة البنات)
+const AK_PTS=3;
+function akList(g){return Array.isArray(g.akhlaq)?g.akhlaq.map(Number).filter(d=>d>=1&&d<=30):[];}
+function akPoints(g){return akList(g).length*AK_PTS;}
+function calculatedGrand(g){return ROWS.reduce((sum,r,ri)=>sum+(r.hidden?0:rowEarned(g,ri)),0)+counterPoints(g)+akPoints(g);}
+function calculatedDayTotal(g,d){let t=0;ROWS.forEach((r,ri)=>{if(!r.hidden&&((g.state||{})[sk(ri,d)]||0)===1)t+=getPts(g,ri,d);});if(akList(g).includes(d))t+=AK_PTS;return t;}
+function rankMedal(rank){return '<i class="rm'+(rank<=3?' rm'+rank:'')+'">'+rank+'</i>';}
+function rankItemClass(rank){return rank===1?'t1':rank===2?'t2':rank===3?'t3':'';}
+function rankNumClass(rank){return rank===1?'r1':rank===2?'r2':rank===3?'r3':'';}
+
+function calcGirlDayPct(g){
+  const dayMax=calcDayMax();if(!dayMax)return null;
+  let count=0,baseSum=0;
+  for(let d=1;d<=DAYS;d++){
+    const hasData=ROWS.some((r,ri)=>!r.hidden&&((g.state||{})[sk(ri,d)]||0)!==0);
+    if(!hasData)continue;
+    count++;
+    // نحسب الأساسي يدوياً (موحّد مع girl.html)
+    let base=0;
+    ROWS.forEach((r,ri)=>{if(!r.hidden&&((g.state||{})[sk(ri,d)]||0)===1)base+=getBasePts(g,ri,d);});
+    baseSum+=base;
+  }
+  if(!count)return null;
+  return Math.min(100,Math.round((baseSum/count)/dayMax*100));
+}
+
+function calcGirlDayBase(g,d){
+  let t=0;ROWS.forEach((r,ri)=>{if(!r.hidden&&((g.state||{})[sk(ri,d)]||0)===1)t+=getBasePts(g,ri,d);});return t;
+}
+function calcGirlDayBonus(g,d){
+  let t=0;ROWS.forEach((r,ri)=>{if(!r.hidden&&((g.state||{})[sk(ri,d)]||0)===1)t+=getBonusPts(g,ri,d);});return t;
+}
+function calcPeriodStats(g,start,end){
+  const dayMax=calcDayMax();let points=0,base=0,filled=0;
+  for(let d=start;d<=end;d++){
+    points+=calculatedDayTotal(g,d);
+    const hasData=ROWS.some((r,ri)=>!r.hidden&&((g.state||{})[sk(ri,d)]||0)!==0);
+    if(hasData){filled++;base+=calcGirlDayBase(g,d);}
+  }
+  return {points,filled,pct:filled&&dayMax?Math.min(100,Math.round((base/filled)/dayMax*100)):null};
+}
+function periodOverviewHtml(g){return [[1,10],[11,20],[21,30]].map(([s,e])=>{const p=calcPeriodStats(g,s,e);return '<div class="period-overview-card"><div class="po-title">'+s+'–'+e+'</div><div class="po-points">'+p.points+' نقطة</div><div class="po-pct">'+(p.pct===null?'—':p.pct+'%')+' من 100</div></div>';}).join('');}
+
+function migrateManagerState(rawState){
+  const src=(rawState&&typeof rawState==='object')?rawState:{};
+  if(Number(src.__schemaVersion)===2)return src;
+  const migrated={};
+  Object.entries(src).forEach(([key,value])=>{
+    const mt=key.match(/^(\d+)-(\d+)$/);
+    if(!mt){if(key!=='__schemaVersion')migrated[key]=value;return;}
+    const oldRow=Number(mt[1]),day=mt[2];
+    migrated[(oldRow>=18?oldRow+1:oldRow)+'-'+day]=value;
+  });
+  migrated.__schemaVersion=2;
+  return migrated;
+}
+
+async function loadData(){
+  const btn=document.getElementById('refreshBtn');
+  btn.classList.add('spin');
+  btn.classList.add('loading');
+  btn.disabled=true;
+  try{
+    const res=await rpc('mgr_get',{p_key:MGR_KEY});
+    if(!res)throw new Error('invalid key');
+    applyConfig(res);
+    girlsData=(res.rows||[]).map(r=>{
+      const p=r.payload||{};
+      const girl={
+        name:r.girl_name,
+        grand:Number(r.grand)||0,
+        avg:r.avg||'—',
+        filled:Number(r.filled)||0,
+        dayTotals:r.day_totals||[],
+        state:migrateManagerState(p.state||{}),
+        editedPts:p.editedPts||{},
+        counter:Number(p.counter||0),
+        personalGoals:p.personalGoals||{},
+        akhlaq:Array.isArray(p.akhlaq)?p.akhlaq:[],
+        lastUpdate:r.updated_at?new Date(r.updated_at).toLocaleString('ar'):'',
+        updatedAt:r.updated_at||null,
+      };
+      // نحسب من state لضمان توافق النقاط
+      girl.grand=calculatedGrand(girl);
+      girl.dayTotals=Array.from({length:DAYS},(_,i)=>calculatedDayTotal(girl,i+1));
+      return girl;
+    });
+    setTimeout(()=>{try{rjAkRender();}catch(e){}},0);
+
+    document.getElementById('lastUp').textContent='آخر تحديث للصفحة: '+new Date().toLocaleTimeString('ar');
+    render();
+    populateAdminSelect();
+    buildPairGroups();
+    showToast('تم التحديث ✓ — '+girlsData.length+' بنت');
+  }catch(e){
+    console.error(e);
+    showToast('خطأ في التحميل');
+  }finally{
+    btn.classList.remove('spin');
+    btn.classList.remove('loading');
+    btn.disabled=false;
+  }
+}
+
+function fullThirtyDayRanking(sorted){
+  let html='<div class="full-rank-card"><div class="full-rank-title">ترتيب الـ30 يوم حسب مجموع النقاط</div><div class="full-rank-sub">جميع البنات مرتبات من الأعلى للأقل حسب مجموع نقاط الأيام الثلاثين.</div><div class="full-rank-list">';
+  sorted.forEach((g,i)=>{const r=i+1,pct=calcGirlDayPct(g);html+='<div class="full-rank-row '+(r===1?'top1':r===2?'top2':r===3?'top3':'')+'"><div class="full-rank-num">'+r+'</div><div class="full-rank-main"><div class="full-rank-name">'+esc(g.name)+'</div><div class="full-rank-meta">المعدل: '+(pct===null?'—':pct+'%')+' • أيام مسجلة: '+g.filled+'/'+DAYS+'</div></div><div class="full-rank-points">'+g.grand+' نقطة</div></div>';});
+  return html+'</div></div>';
+}
+
+function periodMetrics(g,start,end){
+  let points=0,base=0,daysWithData=0;
+  for(let d=start;d<=end;d++){
+    points+=calculatedDayTotal(g,d);
+    const hasData=ROWS.some((r,ri)=>!r.hidden&&((g.state||{})[sk(ri,d)]||0)!==0);
+    if(hasData){base+=calcGirlDayBase(g,d);daysWithData++;}
+  }
+  const pct=daysWithData?Math.min(100,Math.round((base/daysWithData)/calcDayMax()*100)):null;
+  return {points,pct,daysWithData};
+}
+
+function setManagerMainTab(tab){
+  const keepY=window.scrollY;
+  managerMainTab=Math.max(0,Math.min(3,Number(tab)||0));
+  document.querySelectorAll('.manager-main-tab').forEach((b,i)=>b.classList.toggle('active',i===managerMainTab));
+  if(managerMainTab<3){selectedPairPeriod=managerMainTab; const start=managerMainTab*10+1; if(selectedSummaryDay<start||selectedSummaryDay>start+9)selectedSummaryDay=start;}
+  render();
+  requestAnimationFrame(()=>window.scrollTo({top:keepY,left:0,behavior:'auto'}));
+}
+function managerMainTouchStart(e){const t=e.touches&&e.touches[0];if(t)managerMainSwipeX=t.clientX;}
+function managerMainTouchEnd(e){const t=e.changedTouches&&e.changedTouches[0];if(!t||managerMainSwipeX===null)return;const dx=t.clientX-managerMainSwipeX;managerMainSwipeX=null;if(Math.abs(dx)<55)return;setManagerMainTab(managerMainTab+(dx<0?1:-1));}
+
+function renderPeriodRank(start,end){
+  const ranked=girlsData.map(g=>({g,...periodMetrics(g,start,end)})).filter(x=>x.daysWithData>0).sort((a,b)=>b.points-a.points||(b.pct||0)-(a.pct||0));
+  let html='<div class="period-rank-card"><div class="period-rank-title">ترتيب الأيام '+start+'–'+end+'</div><div class="period-rank-sub">حسب نقاط هذه الفترة فقط، مع معدلها من 100.</div>';
+  if(!ranked.length)return html+'<div class="empty" style="padding:1rem">لا توجد بيانات لهذه الفترة بعد</div></div>';
+  ranked.forEach((x,i)=>{const rank=i+1;html+='<div class="rank-item '+rankItemClass(rank)+'"><div class="rnum '+rankNumClass(rank)+'">'+rankMedal(rank)+'</div><div class="rinfo"><div class="rname">'+esc(x.g.name)+'</div><div class="rmeta">'+x.points+' نقطة • '+(x.pct===null?'—':x.pct+'%')+' • '+x.daysWithData+'/10 أيام</div><div class="rtrack"><div class="rfill" style="width:'+(x.pct||0)+'%"></div></div></div><div class="rpts">'+x.points+'</div></div>';});
+  return html+'</div>';
+}
+
+function openPeriodGroups(period){selectedPairPeriod=period;togglePairsPanel();setPairPeriod(period);}
+
+function renderPeriodChart(start,end){
+  const rows=girlsData.map(g=>({g,...periodMetrics(g,start,end)})).filter(x=>x.daysWithData>0).sort((a,b)=>b.points-a.points||(b.pct||0)-(a.pct||0));
+  let html='<div class="card period-chart-card"><div class="card-t">مقارنة نقاط الأيام '+start+'–'+end+'</div>';
+  if(!rows.length)return html+'<div class="empty" style="padding:1rem">لا توجد بيانات لهذه الفترة بعد</div></div>';
+  const max=Math.max(...rows.map(x=>x.points),1);
+  html+='<div class="bars-scroll"><div class="bars">';
+  rows.forEach(x=>{const h=Math.max(3,Math.round(x.points/max*82));html+='<div class="bi"><div class="bv">'+x.points+'</div><div class="bf" style="height:'+h+'px"></div><div class="bn">'+esc(x.g.name)+'</div></div>';});
+  html+='</div></div><div class="scroll-hint">مرّري يمينًا ويسارًا لرؤية جميع البنات — الرسم لهذه العشرة أيام فقط</div></div>';
+  return html;
+}
+
+function renderPeriodPage(period,sorted,maxG){
+  const start=period*10+1,end=start+9;
+  const all=girlsData.map(g=>periodMetrics(g,start,end));
+  const active=all.filter(x=>x.daysWithData>0);
+  const avgPts=active.length?Math.round(active.reduce((s,x)=>s+x.points,0)/active.length):0;
+  const avgPct=active.length?Math.round(active.reduce((s,x)=>s+(x.pct||0),0)/active.length):0;
+  let html='';
+  html+=renderPeriodChart(start,end);
+  html+=renderPeriodRank(start,end);
+  html+='<button class="period-groups-btn" onclick="openPeriodGroups('+period+')">إدارة جروبات الأيام '+start+'–'+end+'</button>';
+  html+='<div class="period-girl-title">تفاصيل البنات — الأيام '+start+'–'+end+'</div>';
+  // نفس ترتيب قائمة الفترة: اللي إلها بيانات أول حسب النقاط، وبعدها اللي ما سجلت بهالفترة
+  const order=girlsData.map((g,gi)=>({g,gi,...periodMetrics(g,start,end)})).sort((a,b)=>(b.daysWithData>0)-(a.daysWithData>0)||b.points-a.points||(b.pct||0)-(a.pct||0));
+  let rk=0;
+  order.forEach(x=>{managerDayPages[x.gi]=period;const per=x.daysWithData>0?{rank:++rk,points:x.points,pct:x.pct}:{rank:null,points:0,pct:null};html+=girlCard(x.g,x.gi,sorted,maxG,per);});
+  return html;
+}
+
+function render(){
+  const cont=document.getElementById('main');
+  document.querySelectorAll('.manager-main-tab').forEach((b,i)=>b.classList.toggle('active',i===managerMainTab));
+  if(!girlsData.length){cont.innerHTML='<div class="empty">لا يوجد بيانات بعد</div>';['stTotal','stTop','stAvg'].forEach(id=>document.getElementById(id).textContent='—');return;}
+  const sorted=[...girlsData].sort((a,b)=>b.grand-a.grand);
+  const maxG=Math.max(...girlsData.map(g=>g.grand),1);
+  const avgAll=Math.round(girlsData.reduce((s,g)=>s+Number(g.grand),0)/girlsData.length);
+  updateStats(sorted,avgAll);
+  if(managerMainTab<3){
+    selectedPairPeriod=managerMainTab;
+    const start=managerMainTab*10+1;if(selectedSummaryDay<start||selectedSummaryDay>start+9)selectedSummaryDay=start;
+    renderCompletionSummary();
+    document.getElementById('completionSummary').style.display='block';
+    cont.innerHTML='<div class="manager-page-shell">'+renderPeriodPage(managerMainTab,sorted,maxG)+'</div>';
+  }else{
+    document.getElementById('completionSummary').style.display='none';
+    let html='<div class="manager-page-shell"><div class="rank30-hero"><h2>ترتيب الـ30 يوم</h2><p>النتيجة النهائية لجميع البنات حسب مجموع النقاط خلال الثلاثين يومًا.</p></div>';
+    html+='<div class="card"><div class="card-t">مقارنة المجموع الكلي</div><div class="bars-scroll"><div class="bars">';
+    sorted.forEach(g=>{const h=Math.max(3,Math.round(g.grand/maxG*82));html+='<div class="bi"><div class="bv">'+g.grand+'</div><div class="bf" style="height:'+h+'px"></div><div class="bn">'+esc(g.name)+'</div></div>';});
+    html+='</div></div><div class="scroll-hint">مرّري يمينًا ويسارًا لرؤية جميع البنات</div></div>';
+    html+=fullThirtyDayRanking(sorted)+topRankings(sorted,maxG)+perIbadaRanking()+'</div>';
+    cont.innerHTML=html;
+  }
+}
+
+
+function setSummaryDay(day){
+  selectedSummaryDay=Math.max(1,Math.min(DAYS,Number(day)||1));
+  renderCompletionSummary();
+}
+
+function toggleCompletionSummary(){
+  const body=document.getElementById('completionSummaryBody'),arrow=document.getElementById('completionArrow');
+  if(!body)return;
+  const open=body.style.display!=='block';
+  body.style.display=open?'block':'none';
+  if(arrow)arrow.textContent=open?'▲':'▼';
+}
+
+function renderCompletionSummary(){
+  const box=document.getElementById('completionSummaryBody');if(!box)return;
+  const periodStart=managerMainTab<3?managerMainTab*10+1:1; const periodEnd=managerMainTab<3?periodStart+9:DAYS; const tabs=Array.from({length:periodEnd-periodStart+1},(_,i)=>{const d=periodStart+i;return '<button class="day-tab '+(selectedSummaryDay===d?'active':'')+'" onclick="setSummaryDay('+d+')">'+d+'</button>';}).join('');
+  let html='<div class="completion-title">متابعة إنجاز العبادات — اليوم '+selectedSummaryDay+'</div><div class="completion-help">اختاري اليوم لتري في كل عبادة مَن أنجزتها ومَن لم تنجزها أو لم تحدد نتيجتها بعد.</div><div class="day-tabs">'+tabs+'</div>';
+  if(!girlsData.length){box.innerHTML=html+'<div class="empty" style="padding:1.5rem">لا توجد بيانات لعرضها بعد</div>';return;}
+  // العبادات اللي بتظهر بمتابعة الإنجاز فقط: ثلث البقرة، جزء قرآن، ركعات القيام، ركعات ضحى، سنن الصلوات، الذكر
+  const COMPLETION_NAMES=['ثلث البقرة','جزء قرآن','ركعات القيام','ركعات ضحى','سنن الصلوات','صلاة على الرسول','استغفار','تهليل'];
+  const COMPLETION_ROWS=ROWS.map((r,i)=>(!r.hidden&&COMPLETION_NAMES.includes(r.ibada))?i:-1).filter(i=>i>=0);
+  ROWS.forEach((r,ri)=>{
+    if(!COMPLETION_ROWS.includes(ri))return;
+    const done=[],missed=[],pending=[];
+    girlsData.forEach(g=>{
+      const v=((g.state||{})[sk(ri,selectedSummaryDay)]||0);
+      if(v===1)done.push(g.name);else if(v===2)missed.push(g.name);else pending.push(g.name);
+    });
+    const notDone=missed;
+    html+='<div class="worship-status"><div class="worship-status-head"><div class="worship-status-name">'+esc(r.ibada)+'</div><div class="done-count">'+done.length+' / '+girlsData.length+' أنجزنها</div></div>'
+      +'<div class="status-line done"><span class="status-label">✓ عملنها ('+done.length+'): </span>'+(done.length?done.map(esc).join('، '):'لا أحد')+'</div>'
+      +'<div class="status-line missed"><span class="status-label">✗ لم يعملنها ('+notDone.length+'): </span>'+(notDone.length?notDone.map(esc).join('، '):'لا أحد')+'</div>'
+      +(pending.length?'<div class="status-line pending"><span class="status-label">لم يحددن بعد ('+pending.length+'): </span>'+pending.map(esc).join('، ')+'</div>':'')
+      +'</div>';
+  });
+  box.innerHTML=html;
+}
+
+function topRankings(sorted,maxG){
+  let html='<div class="card"><button class="cat-rank-btn" onclick="togglePanel(\'totalRankingsBody\',this)"><span>الأوائل حسب المجموع الكلي</span><span>▼</span></button><div class="cat-rank-body" id="totalRankingsBody">';
+  sorted.forEach((g,i)=>{
+    const rnk=1+sorted.filter((s,si)=>si<i&&Number(s.grand)>Number(g.grand)).length;
+    const cls=rankItemClass(rnk),ncls=rankNumClass(rnk),pct=Math.round(g.grand/maxG*100);
+    const dayPct=calcGirlDayPct(g);
+    html+='<div class="rank-item '+cls+'"><div class="rnum '+ncls+'">'+rankMedal(rnk)+'</div><div class="rinfo"><div class="rname">'+esc(g.name)+'</div><div class="rmeta">المجموع: '+g.grand+' | من 100: '+(dayPct!==null?dayPct+'%':'—')+' | الأيام: '+g.filled+'/'+DAYS+'</div><div class="rtrack"><div class="rfill" style="width:'+pct+'%"></div></div></div><div class="rpts">'+g.grand+'</div></div>';
+  });
+  html+='</div></div>';
+  html+='<div class="card"><button class="cat-rank-btn" onclick="togglePanel(\'hundredRankingsBody\',this)"><span>الأوائل حسب المعدل من 100</span><span>▼</span></button><div class="cat-rank-body" id="hundredRankingsBody">';
+  const byHundred=girlsData.map(g=>({g,score:calcGirlDayPct(g)})).filter(x=>x.score!==null).sort((a,b)=>b.score-a.score||Number(b.g.grand)-Number(a.g.grand));
+  if(!byHundred.length)html+='<div style="font-size:11px;color:var(--mu);text-align:center;padding:8px">لا يوجد أداء محسوب بعد</div>';
+  byHundred.forEach((item,i)=>{
+    const g=item.g,score=item.score;
+    const rnk=1+byHundred.filter((x,xi)=>xi<i&&x.score>score).length;
+    const cls=rankItemClass(rnk),ncls=rankNumClass(rnk);
+    html+='<div class="rank-item '+cls+'"><div class="rnum '+ncls+'">'+rankMedal(rnk)+'</div><div class="rinfo"><div class="rname">'+esc(g.name)+'</div><div class="rmeta">المعدل الأساسي: '+score+'% | المجموع: '+g.grand+' | الأيام: '+g.filled+'/'+DAYS+'</div><div class="rtrack"><div class="rfill" style="width:'+score+'%"></div></div></div><div class="rpts">'+score+'%</div></div>';
+  });
+  return html+'</div></div>';
+}
+
+let tenRankingPage=0;let swipeState=null;
+function startSwipe(event,kind,index){const t=(event.changedTouches&&event.changedTouches[0])||(event.touches&&event.touches[0]);if(!t)return;swipeState={x:t.clientX,kind,index};}
+function endSwipe(event,kind,index){const t=event.changedTouches&&event.changedTouches[0];if(!t||!swipeState)return;const dx=t.clientX-swipeState.x;swipeState=null;if(Math.abs(dx)<40)return;const step=dx<0?1:-1;if(kind==='rank')setTenRankingPage(tenRankingPage+step);if(kind==='detail')setManagerDayPage(index,(managerDayPages[index]||0)+step);}
+function startRankSwipe(event){startSwipe(event,'rank');}
+function endRankSwipe(event){endSwipe(event,'rank');}
+function startDetailSwipe(event,index){startSwipe(event,'detail',index);}
+function endDetailSwipe(event,index){endSwipe(event,'detail',index);}
+function setTenRankingPage(page){tenRankingPage=Math.max(0,Math.min(2,Number(page)||0));const track=document.getElementById('tenRankTrack');if(track)track.style.transform='translateX(-'+(tenRankingPage*100)+'%)';const dots=document.querySelectorAll('.ten-rank-dot');dots.forEach((dot,i)=>dot.classList.toggle('active',i===tenRankingPage));}
+
+function tenDayRankings(){
+  const periods=[[1,10],[11,20],[21,30]];
+  let html='<div class="card"><div class="ten-rank-head"><div><div class="ten-rank-title">أوائل كل 10 أيام</div><div class="ten-rank-help">مرري يمينًا ويسارًا أو استخدمي الأزرار للتنقل بين الفترات</div></div></div><div class="ten-rank-carousel" id="tenRankingsCarousel" ontouchstart="startRankSwipe(event)" ontouchend="endRankSwipe(event)"><div class="ten-rank-track" id="tenRankTrack">';
+  periods.forEach(([start,end])=>{
+    const ranked=girlsData.map(g=>{
+      let total=0,base=0,daysWithData=0;
+      for(let d=start;d<=end;d++){
+        total+=calculatedDayTotal(g,d);
+        const hasData=ROWS.some((r,ri)=>!r.hidden&&((g.state||{})[sk(ri,d)]||0)!==0);
+        if(hasData){base+=calcGirlDayBase(g,d);daysWithData++;}
+      }
+      const avgPct=daysWithData?Math.min(100,Math.round((base/daysWithData)/calcDayMax()*100)):null;
+      return {g,total,avgPct,daysWithData};
+    }).filter(x=>x.daysWithData>0).sort((a,b)=>b.total-a.total || (b.avgPct||0)-(a.avgPct||0));
+    html+='<div class="ten-rank-slide"><div class="ten-rank-period"><div class="ten-rank-title">الأيام '+start+'–'+end+'</div><div class="ten-rank-sub">الترتيب حسب مجموع نقاط هذه الأيام فقط.</div>';
+    if(!ranked.length){html+='<div style="font-size:11px;color:var(--mu);text-align:center;padding:8px">لا توجد بيانات لهذه الفترة بعد</div>';}else{
+      ranked.slice(0,3).forEach((item,i)=>{
+        const rank=i+1,pct=item.avgPct===null?'—':item.avgPct+'%';
+        html+='<div class="rank-item '+rankItemClass(rank)+'"><div class="rnum '+rankNumClass(rank)+'">'+rankMedal(rank)+'</div><div class="rinfo"><div class="rname">'+esc(item.g.name)+'</div><div class="rmeta">مجموع الفترة: '+item.total+' | المعدل: '+pct+' | أيام مسجلة: '+item.daysWithData+'/10</div></div><div class="rpts">'+item.total+'</div></div>';
+      });
+    }
+    html+='</div></div>';
+  });
+  html+='</div></div><div class="ten-rank-controls"><button type="button" class="ten-rank-nav-btn" onclick="setTenRankingPage(tenRankingPage-1)">السابق</button><div class="ten-rank-dots">'+periods.map((_,i)=>'<button type="button" class="ten-rank-dot '+(i===tenRankingPage?'active':'')+'" onclick="setTenRankingPage('+i+')" aria-label="الفترة '+(i+1)+'"></button>').join('')+'</div><button type="button" class="ten-rank-nav-btn" onclick="setTenRankingPage(tenRankingPage+1)">التالي</button></div><div class="swipe-hint">الفترات: 1–10، 11–20، 21–30</div></div>';
+  return html;
+}
+
+function perIbadaRanking(){
+  let html='<div class="card"><button class="cat-rank-btn" onclick="togglePanel(\'allIbadaRankings\',this)"><span>الأولى بكل عبادة</span><span>▼</span></button><div class="cat-rank-body" id="allIbadaRankings">';
+  CAT_ORDER.forEach((cat,ci)=>{
+    const cid='catRank_'+ci;
+    html+='<button class="cat-rank-btn" onclick="togglePanel(\''+cid+'\',this)"><span>'+cat+'</span><span>▼</span></button><div class="cat-rank-body" id="'+cid+'">';
+    ROWS.forEach((r,ri)=>{
+      if(r.hidden||r.cat!==cat||r.negative)return;
+      const ranked=girlsData.map(g=>({name:g.name,total:rowEarned(g,ri)})).filter(x=>x.total>0).sort((a,b)=>b.total-a.total);
+      html+='<div class="ibada-rank"><div class="ibada-rank-title">'+esc(r.ibada)+(r.bonus?' <small class="bn-tag">بونص</small>':'')+'</div>';
+      if(!ranked.length)html+='<span style="font-size:10px;color:#aaa">لا يوجد إنجاز بعد</span>';
+      ranked.forEach((x,i)=>{const rnk=1+ranked.filter((_,j)=>j<i&&ranked[j].total>x.total).length;html+='<span class="rank-chip '+(rnk===1?'first':'')+'">'+rankMedal(rnk)+' <b>'+esc(x.name)+'</b> <span style="color:var(--gD);font-weight:700">'+x.total+'</span></span>';});
+      html+='</div>';
+    });
+    html+='</div>';
+  });
+  return html+'</div></div>';
+}
+
+function girlCard(g,gi,sorted,maxG,per){
+  const pct=maxG>0?Math.round(g.grand/maxG*100):0;
+  const rank=per?per.rank:1+sorted.filter(s=>Number(s.grand)>Number(g.grand)).length;
+  const medal=rank?rankMedal(rank):'—';
+  const dt=g.dayTotals||Array(DAYS).fill(0);
+  const dayPct=calcGirlDayPct(g);
+  let totalBase=0,totalBonus=0;
+  for(let d=1;d<=DAYS;d++){totalBase+=calcGirlDayBase(g,d);totalBonus+=calcGirlDayBonus(g,d);}
+  totalBase+=counterPoints(g);
+  const dots=dt.map((v,i)=>'<div class="dd '+(v>0?'f':'e')+'"><div class="dn">'+(i+1)+'</div>'+(v>0?v:'')+'</div>').join('');
+  const goals=g.personalGoals||{};
+  const visibleGoals=Object.entries(goals).filter(([ri])=>GOAL_LABELS[ri]);
+  const goalsHtml=visibleGoals.length>0?
+    '<div class="custom-box"><div class="custom-title">الأهداف الشخصية</div><div class="chips">'+
+    visibleGoals.map(([ri,val])=>{
+      const label=GOAL_LABELS[ri]||ROWS[ri]?.ibada||'';
+      let shownVal=val;
+      const gi=GOAL_ITEMS.find(x=>String(x.ri)===String(ri));
+      if(DHIKR_ROWS.has(Number(ri))){shownVal=(Number(val)/2)+' صباحاً + '+(Number(val)/2)+' مساءً';}
+      else if(gi&&gi.unit==='ركعة'){shownVal=val+' ركعة';}
+      else if(gi&&gi.optVals.indexOf(Number(val))>=0){shownVal=gi.opts[gi.optVals.indexOf(Number(val))];}
+      else if(gi&&gi.unit){shownVal=val+' '+gi.unit;}
+      return '<span class="chip">'+esc(label)+': '+esc(shownVal)+'</span>';
+    }).join('')+'</div></div>':'';
+  const bonusHtml=totalBonus>0?
+    '<div class="bonus-box"><div class="bonus-title">البونص الكلي: '+totalBonus+' نقطة</div>'+
+    '<div style="font-size:10px;color:#7a6a52">المجموع الأساسي: '+totalBase+' | البونص: +'+totalBonus+'</div></div>':'';
+  const pctColor=dayPct!==null?(dayPct>=80?'#a9521f':dayPct>=50?'#b8860b':'#c0392b'):'#aaa';
+  const pctBadge=dayPct!==null?'<div style="text-align:center;background:#fcf1e4;border:1px solid var(--bd);border-radius:10px;padding:6px 10px;margin-bottom:8px"><div style="font-size:18px;font-weight:700;color:'+pctColor+'">'+dayPct+'%</div><div style="font-size:9px;color:var(--mu)">معدل اليوم من 100 (أساسي فقط)</div></div>':'';
+  const pctLabel=dayPct!==null?'<span style="background:#fcf1e4;border:1px solid var(--bd);border-radius:8px;padding:2px 8px;font-size:11px;font-weight:700;color:'+pctColor+'">'+dayPct+'%</span>':'';
+  const body=detailsTable(g,gi)+'<div style="font-size:10px;color:var(--mu);margin-top:8px;text-align:left">آخر إرسال: '+esc(g.lastUpdate||'—')+'</div>';
+  // راس الكرت: بالتبويبات بيعرض نقاط ومعدل الفترة نفسها
+  const hp=per?per.pct:dayPct,hpts=per?per.points:g.grand;
+  const hpc=hp!=null?(hp>=80?'#a9521f':hp>=50?'#b8860b':'#c0392b'):'#aaa';
+  const hpl=hp!=null?'<span style="background:#fcf1e4;border:1px solid var(--bd);border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700;color:'+hpc+'">'+hp+'%</span>':'';
+  return '<div class="girl-card" id="gcard_'+gi+'" data-name="'+esc(g.name)+'">'
+    +'<div class="gc-hdr" onclick="toggleGirlCard('+gi+')">'
+    +'<div class="gc-name">'+medal+' '+esc(g.name)+lastSeen(g)+'</div>'
+    +'<div style="display:flex;align-items:center;gap:6px">'+hpl+'<div class="gc-pts">'+hpts+' نقطة</div><span id="garr_'+gi+'" style="color:#f0c98a;font-size:12px">▼</span></div>'
+    +'</div>'
+    +'<div class="gc-body" id="gbody_'+gi+'" style="display:none">'
+    +pctBadge+'<div class="period-overview">'+periodOverviewHtml(g)+'</div>'+shGirlBox(g)+goalsHtml+bonusHtml
+    +'<div class="prog-row"><span>التقدم الكلي</span><span>'+pct+'%</span></div><div class="prog-t"><div class="prog-f" style="width:'+pct+'%"></div></div>'
+    +'<div class="days-row">'+dots+'</div>'
+    +'<button class="toggle-btn" onclick="toggleDetails('+gi+',this)"><span>عرض تفاصيل العبادات</span><span>▼</span></button>'
+    +'<div class="details" id="details_'+gi+'">'+body+'</div>'
+    +'</div></div>';
+}
+
+function detailsTable(g,gi){
+  const dayMax=calcDayMax();
+  const page=managerDayPages[gi]||0;
+  const startDay=page*10+1;
+  const days=Array.from({length:10},(_,i)=>startDay+i);
+  let html='<div class="detail-day-pages">'+[0,1,2].map(p=>'<button type="button" class="detail-day-btn '+(p===page?'active':'')+'" onclick="setManagerDayPage('+gi+','+p+',event)">الأيام '+(p*10+1)+'–'+(p*10+10)+'</button>').join('')+'</div>';
+  html+='<div class="manager-table-wrap"><table class="manager-detail-table"><thead><tr><th class="catH">الفئة</th><th class="ibH">العبادة</th><th class="ptsH">نقاط</th>';
+  days.forEach(d=>html+='<th class="dayH">'+d+'</th>');
+  html+='</tr></thead><tbody>';
+  let lastCat='',catRows={};ROWS.forEach(r=>{if(!r.hidden)catRows[r.cat]=(catRows[r.cat]||0)+1;});
+  ROWS.forEach((r,ri)=>{
+    if(r.hidden)return;
+    html+='<tr>';
+    if(r.cat!==lastCat){html+='<td class="cat" rowspan="'+catRows[r.cat]+'"><span class="cat-v">'+esc(r.cat)+'</span></td>';lastCat=r.cat;}
+    const meta=[r.note,r.bonus?'بونص':''].filter(Boolean).join(' | ');
+    html+='<td class="ibada" style="'+(r.negative?'color:#ef4444;':'')+(r.bonus?'color:#b8860b;':'')+'">'+esc(r.ibada)+(meta?'<div style="font-size:8px;color:#b8860b;font-weight:400">'+esc(meta)+'</div>':'')+'</td>';
+    html+='<td class="pts" style="'+(r.negative?'color:#ef4444;':'')+(r.bonus?'color:#b8860b;':'')+'">'+r.pts+'</td>';
+    days.forEach(d=>{
+      const v=(g.state&&g.state[sk(ri,d)])||0,dpts=getPts(g,ri,d),bonus=getBonusPts(g,ri,d);
+      const cls=v===1?'done':v===2?'miss':'';
+      const mark=v===1?'<span class="manager-check">✓</span>':v===2?'<span class="manager-x">✕</span>':'';
+      const extra=v===1?'<div style="font-size:8px;font-weight:700;color:'+(bonus>0?'#b8860b':'var(--done-text)')+'">'+dpts+(bonus>0?' ↑':'')+'</div>':'';
+      html+='<td class="day-cell '+cls+'">'+mark+extra+'</td>';
+    });
+    html+='</tr>';
+  });
+  html+='<tr class="mgr-day-total"><td colspan="3">مجموع اليوم</td>';
+  days.forEach(d=>html+='<td>'+calculatedDayTotal(g,d)+'</td>');
+  html+='</tr><tr class="mgr-day-pct"><td colspan="3">معدل اليوم من 100</td>';
+  days.forEach(d=>{const hasData=ROWS.some((r,ri)=>!r.hidden&&((g.state||{})[sk(ri,d)]||0)!==0);if(hasData){const pct=Math.min(100,Math.round(calcGirlDayBase(g,d)/dayMax*100));html+='<td>'+pct+'%</td>';}else html+='<td>—</td>';});
+  html+='</tr></tbody></table></div>';
+  html+='<div style="font-size:10px;color:var(--mu);padding:7px 2px 0">عداد التسميع: '+(Number(g.counter)||0)+' مرة = '+counterPoints(g)+' نقطة</div>';
+  return html;
+}
+
+function setManagerDayPage(gi,page,event){if(event){event.preventDefault();event.stopPropagation();}managerDayPages[gi]=Math.max(0,Math.min(2,Number(page)||0));const box=document.getElementById('details_'+gi);if(box&&girlsData[gi])box.innerHTML=detailsTable(girlsData[gi],gi)+'<div style="font-size:10px;color:var(--mu);margin-top:8px;text-align:left">آخر إرسال: '+esc(girlsData[gi].lastUpdate||'—')+'</div>';}
+
+function toggleAdminPanel(){document.getElementById('adminPanel').classList.toggle('open');}
+function togglePairsPanel(){
+  const panel=document.getElementById('pairsPanel');
+  panel.classList.toggle('open');
+  if(panel.classList.contains('open'))buildPairGroups();
+}
+function buildPairGroups(){
+  const grid=document.getElementById('pairsGrid');if(!grid)return;
+  const groups=currentPairGroups(),names=girlsData.map(g=>String(g.name||'').trim()).filter(Boolean).sort((a,b)=>a.localeCompare(b,'ar'));
+  grid.innerHTML='';
+  if(!groups.length){grid.innerHTML='<div class="pairs-empty" style="grid-column:1/-1;text-align:center;padding:14px">لا توجد مجموعات لهذه الفترة — اضغطي «إضافة مجموعة» للبدء.</div>';return;}
+  const start=selectedPairPeriod*10+1,end=start+9;
+  const rankedGroups=groups.map((group,originalIndex)=>{
+    const selected=group.filter(Boolean);let points=0,pctSum=0,pctCount=0;
+    selected.forEach(name=>{const girl=girlsData.find(g=>String(g.name||'').trim()===name);if(!girl)return;const st=calcPeriodStats(girl,start,end);points+=st.points;if(st.pct!==null){pctSum+=st.pct;pctCount++;}});
+    return {group,originalIndex,selected,points,avgPct:pctCount?Math.round(pctSum/pctCount):null};
+  }).sort((a,b)=>(b.avgPct??-1)-(a.avgPct??-1)||b.points-a.points||a.originalIndex-b.originalIndex);
+  rankedGroups.forEach((entry,rankIndex)=>{
+    const {group,originalIndex:gi,selected,points,avgPct}=entry;
+    const card=document.createElement('div');card.className='pair-card';
+    const title=document.createElement('div');title.className='pair-title';
+    const medal=rankMedal(rankIndex+1);
+    title.textContent=medal+' المجموعة '+(gi+1);card.appendChild(title);
+    for(let si=0;si<3;si++){
+      const sel=document.createElement('select');sel.dataset.group=gi;sel.dataset.slot=si;
+      sel.innerHTML='<option value="">'+(si===2?'البنت الثالثة (اختياري)':'اختاري البنت '+(si+1))+'</option>';
+      names.forEach(name=>{const opt=document.createElement('option');opt.value=name;opt.textContent=name;if(group[si]===name)opt.selected=true;sel.appendChild(opt);});
+      sel.onchange=onPairSelection;card.appendChild(sel);
+    }
+    const summary=document.createElement('div');summary.className='pair-summary';summary.innerHTML=selected.length?selected.map(name=>'<span class="pair-chip">'+esc(name)+'</span>').join(''):'<span class="pairs-empty">لم يتم اختيار البنات بعد</span>';card.appendChild(summary);
+    const total=document.createElement('div');total.className='pair-total';total.innerHTML='<span>متوسط المجموعة للفترة '+start+'–'+end+'</span><b>'+(avgPct===null?'—':avgPct+'%')+'</b><small>مجموع نقاط العضوات: '+points+'</small>';card.appendChild(total);
+    const del=document.createElement('button');del.type='button';del.className='pair-delete';del.textContent='حذف هذه المجموعة';del.onclick=()=>deletePairGroup(gi);card.appendChild(del);grid.appendChild(card);
+  });
+}
+function onPairSelection(e){
+  const groups=currentPairGroups(),gi=Number(e.target.dataset.group),si=Number(e.target.dataset.slot),name=e.target.value;
+  if(name&&groups.some((group,gidx)=>group.some((n,sidx)=>n===name&&(gidx!==gi||sidx!==si)))){e.target.value=groups[gi][si]||'';showToast('هذه البنت موجودة في مجموعة أخرى ضمن نفس الفترة');return;}
+  groups[gi][si]=name;persistPairGroups();buildPairGroups();
+}
+function savePairGroups(){
+  const groups=currentPairGroups(),duplicateNames=groups.flat().filter(Boolean).filter((name,i,a)=>a.indexOf(name)!==i);
+  if(duplicateNames.length){showToast('لا يمكن تكرار البنت في أكثر من مجموعة بنفس الفترة');return;}
+  const incomplete=groups.some(group=>group.filter(Boolean).length===1);if(incomplete){showToast('كل مجموعة مستخدمة يجب أن تضم بنتين على الأقل');return;}
+  persistPairGroups();showToast('تم حفظ جروبات هذه الفترة ✓');
+}
+function populateAdminSelect(){
+  const sel=document.getElementById('adminGirlSelect');if(!sel)return;
+  sel.innerHTML='<option value="">اختاري اسم البنت...</option>';
+  girlsData.map(g=>g.name).filter(Boolean).sort((a,b)=>String(a).localeCompare(String(b),'ar')).forEach(name=>{
+    const opt=document.createElement('option');opt.value=name;opt.textContent=name;sel.appendChild(opt);
+  });
+}
+function deleteSelectedGirl(){
+  const sel=document.getElementById('adminGirlSelect');
+  const name=sel?sel.value.trim():'';
+  if(!name){showToast('اختاري اسم البنت أولاً');return;}
+  if(!confirm('متأكدة من حذف '+name+' نهائياً؟'))return;
+  rpc('mgr_delete_girl',{p_key:MGR_KEY,p_name:name}).then(()=>{showToast('تم الحذف ✓');loadData();}).catch(e=>{console.error(e);showToast('تعذر الحذف');});
+}
+function toggleGirlCard(i){const b=document.getElementById('gbody_'+i);const arr=document.getElementById('garr_'+i);const open=b.style.display==='block';b.style.display=open?'none':'block';if(arr)arr.textContent=open?'▼':'▲';}
+function toggleDetails(i,btn){const d=document.getElementById('details_'+i);d.classList.toggle('open');const s=btn.querySelector('span:last-child');if(s)s.textContent=d.classList.contains('open')?'▲':'▼';}
+function togglePanel(id,btn){const d=document.getElementById(id);if(!d)return;const isOpen=d.style.display==='block';d.style.display=isOpen?'none':'block';const s=btn.querySelector('span:last-child');if(s)s.textContent=isOpen?'▼':'▲';}
+
+function exportExcel(){
+  if(!girlsData.length){showToast('لا يوجد بيانات');return;}
+  const wb=XLSX.utils.book_new();const sorted=[...girlsData].sort((a,b)=>b.grand-a.grand);
+  const sum=[['الترتيب','الاسم','المجموع','المعدل','الأيام','معدل اليوم %',...Array.from({length:DAYS},(_,i)=>'يوم '+(i+1))]];
+  sorted.forEach((g,i)=>{
+    const dp=calcGirlDayPct(g);
+    const bases=Array.from({length:DAYS},(_,d)=>calcGirlDayBase(g,d+1));
+    sum.push([i+1,g.name,g.grand,g.avg,g.filled,dp!==null?dp+'%':'—',...bases]);
+  });
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(sum),'ملخص');
+  girlsData.forEach(g=>{
+    const d=[['الفئة','العبادة','النقاط',...Array.from({length:DAYS},(_,i)=>'يوم '+(i+1)),'المجموع']];
+    ROWS.forEach((r,ri)=>{
+      if(r.hidden)return;
+      let s=0;const row=[r.cat,r.ibada,r.pts];
+      for(let day=1;day<=DAYS;day++){const v=((g.state||{})[sk(ri,day)]||0)===1?getPts(g,ri,day):0;row.push(v);s+=v;}
+      row.push(s);d.push(row);
+    });
+    d.push(['عداد','تسميع قرآن',5,'مرات: '+(Number(g.counter)||0),'نقاط: '+counterPoints(g)]);
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(d),String(g.name).slice(0,28));
+  });
+  XLSX.writeFile(wb,'نتائج_'+(currentGroup?currentGroup.name.replace(/[^\p{L}\p{N}]+/gu,'_'):'البنات')+'.xlsx');showToast('تم التصدير ✓');
+}
+
+// ===== حذف كل البنات: النتائج بتنحفظ بأرشيف احتياط، والصفحة بتفضى =====
+async function resetAllGirls(){
+  const n=girlsData.length;
+  if(!n){showToast('ما في بنات للحذف');return;}
+  if(!confirm('رح ينحذف كل البنات ('+n+' بنت) ونتائجهم من صفحة '+(currentGroup?currentGroup.name:'المجموعة')+'.\nمتأكدة؟'))return;
+  const t=prompt('للتأكيد اكتبي كلمة: حذف');
+  if(t===null)return;
+  if(t.trim()!=='حذف'){showToast('ما انحذف إشي');return;}
+  try{const c=await rpc('mgr_reset_group',{p_key:MGR_KEY});showToast('تم حذف '+c+' بنت ✓');loadData();}
+  catch(e){console.error(e);showToast('تعذر الحذف');}
+}
+// ===== إحصائيات صف واحد =====
+function updateStats(sorted,avgAll){
+  const set=(id,v,l)=>{document.getElementById('st'+id).textContent=v;document.getElementById('sl'+id).textContent=l;};
+  if(managerMainTab<3){
+    const start=managerMainTab*10+1,end=start+9;
+    const active=girlsData.map(g=>periodMetrics(g,start,end)).filter(x=>x.daysWithData>0);
+    const avgPts=active.length?Math.round(active.reduce((s,x)=>s+x.points,0)/active.length):0;
+    const avgPct=active.length?Math.round(active.reduce((s,x)=>s+(x.pct||0),0)/active.length):0;
+    set('Total',active.length+'/'+girlsData.length,'سجّلن بهالفترة');
+    set('Top',avgPts,'متوسط النقاط');
+    set('Avg',avgPct+'%','متوسط المعدل');
+  }else{
+    set('Total',girlsData.length,'عدد البنات');
+    set('Top',sorted[0].grand,'أعلى مجموع');
+    set('Avg',avgAll,'متوسط المجموعة');
+  }
+}
+// ===== آخر إرسال جنب الاسم =====
+function lastSeen(g){
+  if(!g.updatedAt)return '';
+  const mins=Math.max(0,Math.round((Date.now()-new Date(g.updatedAt).getTime())/60000));
+  let t;
+  if(mins<60)t='قبل '+(mins<=1?'دقيقة':mins+' دقيقة');
+  else if(mins<60*24){const h=Math.round(mins/60);t='قبل '+(h===1?'ساعة':h===2?'ساعتين':h+' ساعات');}
+  else{const d=Math.round(mins/1440);t=d===1?'أمس':'قبل '+(d===2?'يومين':d+' أيام');}
+  return '<div class="gc-last'+(mins>=2880?' old':'')+'">آخر إرسال: '+t+'</div>';
+}
+// ===== القائمة ⋯ =====
+function toggleMenu(e){e.stopPropagation();document.getElementById('mxMenu').classList.toggle('open');}
+function closeMenu(){document.getElementById('mxMenu').classList.remove('open');}
+document.addEventListener('click',e=>{if(!e.target.closest('#mxMenu'))closeMenu();});
+// ===== البحث بالاسم =====
+function normName(t){return String(t||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase().trim();}
+function applySearch(){
+  const inp=document.getElementById('girlSearch'),box=document.getElementById('mxResults');if(!inp||!box)return;
+  const q=normName(inp.value);
+  document.getElementById('searchClear').style.display=q?'block':'none';
+  if(!q){box.classList.remove('open');box.innerHTML='';return;}
+  // النتائج بنافذة صغيرة تحت البحث، والصفحة نفسها ما بتتحرك
+  const p=managerMainTab<3?managerMainTab:null;const start=p!==null?p*10+1:1,end=p!==null?start+9:DAYS;
+  const ranked=girlsData.map((g,gi)=>({g,gi,...periodMetrics(g,start,end)})).sort((a,b)=>(b.daysWithData>0)-(a.daysWithData>0)||b.points-a.points||(b.pct||0)-(a.pct||0));
+  let rk=0;ranked.forEach(x=>{x.rank=x.daysWithData>0?++rk:null;});
+  const hits=ranked.filter(x=>normName(x.g.name).includes(q));
+  box.innerHTML=hits.length?hits.map(x=>'<button type="button" class="mx-res" onclick="goToGirl('+x.gi+')"><span>'+(x.rank?rankMedal(x.rank):'—')+'</span><span class="r-name">'+esc(x.g.name)+'</span><span class="r-meta">'+x.points+' نقطة'+(x.pct!=null?' • '+x.pct+'%':'')+'</span></button>').join(''):'<div class="mx-empty">ما في بنت بهالاسم</div>';
+  box.classList.add('open');
+}
+// الضغط على نتيجة: بيفتح كرت البنت وبينزل عليه
+function goToGirl(gi){
+  document.getElementById('mxResults').classList.remove('open');
+  document.getElementById('girlSearch').blur();
+  if(managerMainTab===3)setManagerMainTab(0);
+  const card=document.getElementById('gcard_'+gi);if(!card)return;
+  const body=document.getElementById('gbody_'+gi);if(body&&body.style.display!=='block')toggleGirlCard(gi);
+  const tabs=document.getElementById('managerMainTabs');const off=(tabs?tabs.offsetHeight:0)+20;
+  window.scrollTo({top:card.getBoundingClientRect().top+window.scrollY-off,behavior:'smooth'});
+  card.classList.add('flash');setTimeout(()=>card.classList.remove('flash'),1600);
+}
+function clearSearch(){document.getElementById('girlSearch').value='';applySearch();}
+document.addEventListener('click',e=>{if(!e.target.closest('.mx-search-wrap')){const b=document.getElementById('mxResults');if(b)b.classList.remove('open');}});
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);}
+// ===== التشغيل =====
+function girlLink(){return new URL('shaban-demo.html',location.href).href;}
+function copyGirlLink(){const l=girlLink();if(navigator.clipboard)navigator.clipboard.writeText(l).then(()=>showToast('تم نسخ رابط البنات ✓'),()=>prompt('رابط البنات:',l));else prompt('رابط البنات:',l);}
+// البرنامج بيجي مع كل تحديث، فأي تعديل من الإعدادات بيبيّن فوراً
+function applyConfig(res){
+  const cfg=res.config||{};currentGroup=res.group;
+  ROWS=cfg.ROWS||[];GOAL_ITEMS=cfg.GOAL_ITEMS||[];QIYAM_ROW=cfg.qiyamRow??-1;
+  VARIABLE_BONUS_ROWS=new Set(cfg.VARIABLE_BONUS_ROWS||[]);EDITABLE_BASIC_ROWS=new Set(cfg.EDITABLE_BASIC_ROWS||[]);DHIKR_ROWS=new Set(cfg.DHIKR_ROWS||[]);
+  GOAL_LABELS={};GOAL_UNITS={};GOAL_ITEMS.forEach(g=>{GOAL_LABELS[g.ri]=g.name;GOAL_UNITS[g.ri]=g.unit||(DHIKR_ROWS.has(g.ri)?'مرة يومياً':'');});
+  CAT_ORDER=[...new Set(ROWS.filter(r=>!r.hidden).map(r=>r.cat))];
+  document.getElementById('managerHowBody').innerHTML=(cfg.howHtml||'')+'<p class="ak-how"><b>خُلُق القرآن:</b> ٣ نقاط لكل آية بتطبّقها البنت، وبتنضاف على المجموع الكلي</p>';
+  document.getElementById('groupName').textContent=cfg.hideGroupName?'':currentGroup.name;
+  document.getElementById('groupBar').style.display='flex';
+  if(!configLoaded){configLoaded=true;PAIRS_KEY='manager_pair_groups_v2_'+currentGroup.id;pairGroupsByPeriod=loadPairGroups();document.getElementById('authOv').style.display='none';}
+}
+loadAppearance();
+(async()=>{
+  const msg=document.getElementById('authMsg');
+  if(!MGR_KEY){msg.className='auth-msg';msg.innerHTML='<div>الرابط ناقص — افتحي رابط الآنسة الخاص بمجموعتك</div>'+'<div style="margin-top:14px;text-align:center"><div style="font-size:14px;color:var(--mu);margin-bottom:8px">الصقي الرابط الكامل هون مرة وحدة، وبينحفظ:</div><input id="pasteLink" type="text" inputmode="url" placeholder="https://..." style="width:100%;max-width:320px;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;font-size:16px;direction:ltr;text-align:left;background:var(--sf);color:var(--tx)"><br><button type="button" onclick="usePastedLink(\'k\',\'ibada_manager_key\')" style="margin-top:8px;padding:10px 22px;border:none;border-radius:10px;background:#a9521f;color:#fff;font-size:15px;font-weight:700;cursor:pointer">فتح</button></div>';return;}
+  await loadData();
+  if(!configLoaded){msg.className='auth-msg';msg.textContent='الرابط غير صحيح أو تم تغييره — اطلبي الرابط الجديد';}
+})();
+</script>
+<script>
+// لصق الرابط: بناخد الكود منه وبنحفظه بتخزين هالتطبيق
+function usePastedLink(param,store){
+  var t=(document.getElementById('pasteLink').value||'').trim(),v='';
+  try{v=new URL(t).searchParams.get(param)||'';}catch(e){v=/^[A-Za-z0-9_-]+$/.test(t)?t:'';}
+  if(!v){alert('الرابط مش صحيح، انسخيه كامل');return;}
+  try{localStorage.setItem(store,v);}catch(e){}
+  location.replace(location.pathname+'?'+param+'='+encodeURIComponent(v));
+}
+</script>
+
+<script>
+// Demo-only app update. Bump demo-revision when publishing a new demo version.
+(function(){
+  const revision=document.querySelector('meta[name="demo-revision"]').content;
+  let busy=false;
+  function freshUrl(){
+    const url=new URL(location.href);
+    url.searchParams.set('_app_refresh',String(Date.now()));
+    return url;
+  }
+  window.refreshDemoApp=function(){
+    location.replace(freshUrl().href);
+  };
+  async function checkDemoUpdate(){
+    if(document.hidden||busy||!navigator.onLine)return;
+    busy=true;
+    try{
+      const response=await fetch(freshUrl().href,{cache:'no-store'});
+      if(!response.ok)return;
+      const html=await response.text();
+      const latest=new DOMParser().parseFromString(html,'text/html').querySelector('meta[name="demo-revision"]');
+      if(latest&&latest.content!==revision&&!document.getElementById('demoUpdateNotice')){
+        const notice=document.createElement('button');
+        notice.id='demoUpdateNotice';
+        notice.type='button';
+        notice.className='appearance-btn';
+        notice.style.cssText='display:block;width:100%;margin:0 0 10px;color:var(--gD)';
+        notice.textContent='يتوفر تحديث جديد — اضغطي للتحديث';
+        notice.onclick=window.refreshDemoApp;
+        document.querySelector('.mh-hero').before(notice);
+      }
+    }catch(e){/* Offline: keep the current page available. */}
+    finally{busy=false;}
+  }
+  addEventListener('pageshow',checkDemoUpdate);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDemoUpdate();});
+  addEventListener('online',checkDemoUpdate);
+})();
+</script>
+
+<script>
+// ===== شعبان: خُلُق القرآن + الصلاة على الحبيب ﷺ بصفحة الآنسة =====
+const AKHLAQ=[{"j": 1, "s": "البقرة", "a": 83, "t": "وَقُولُواْ لِلنَّاسِ حُسۡنٗا", "k": "الكلمة الطيبة", "ap": "اليوم قولي لكل حدا بتحكي معه كلمة حلوة: شكراً، الله يسعدك، تسلم إيدك", "en": "كلمتك الحلوة صدقة، وممكن تغيّر يوم حدا كامل"}, {"j": 2, "s": "البقرة", "a": 237, "t": "وَلَا تَنسَوُاْ ٱلۡفَضۡلَ بَيۡنَكُمۡ", "k": "الوفاء والفضل", "ap": "افتكري اليوم معروف عمله حدا معك، وردّيله ولو بكلمة شكر أو دعوة", "en": "اللي بيحفظ الجميل، ربنا بيحفظله الخير"}, {"j": 3, "s": "آل عمران", "a": 92, "t": "لَن تَنَالُواْ ٱلۡبِرَّ حَتَّىٰ تُنفِقُواْ مِمَّا تُحِبُّونَ", "k": "العطاء مما نحب", "ap": "أعطي اليوم إشي بتحبيه لحدا: هدية، أكلة، أو وقت", "en": "العطاء مما نحب هو الطريق للبر"}, {"j": 4, "s": "آل عمران", "a": 134, "t": "وَٱلۡكَٰظِمِينَ ٱلۡغَيۡظَ وَٱلۡعَافِينَ عَنِ ٱلنَّاسِ", "k": "كظم الغيظ", "ap": "أول مرة بتعصّبي اليوم، اسكتي، وخدي نفس، وسامحي", "en": "القوية مش اللي بتغلب، القوية اللي بتملك نفسها وقت الغضب"}, {"j": 5, "s": "النساء", "a": 36, "t": "وَٱلۡجَارِ ذِي ٱلۡقُرۡبَىٰ وَٱلۡجَارِ ٱلۡجُنُبِ", "k": "الإحسان للجيران", "ap": "سلّمي على جيرانكم اليوم، أو ابعتيلهم إشي بسيط", "en": "الجار الطيب نعمة.. كوني أنتِ هالنعمة لجيرانك"}, {"j": 6, "s": "المائدة", "a": 2, "t": "وَتَعَاوَنُواْ عَلَى ٱلۡبِرِّ وَٱلتَّقۡوَىٰ", "k": "التعاون على الخير", "ap": "ساعدي اليوم أختك أو صاحبتك بإشي من دروسها أو شغل البيت", "en": "الخير بيكبر لما نعمله سوا"}, {"j": 7, "s": "الأنعام", "a": 54, "t": "فَقُلۡ سَلَٰمٌ عَلَيۡكُمۡ", "k": "إفشاء السلام", "ap": "بادري أنتِ بالسلام اليوم على كل حدا بتلاقيه", "en": "السلام هدية صغيرة بتنزرع فيها المحبة"}, {"j": 8, "s": "الأعراف", "a": 31, "t": "وَكُلُواْ وَٱشۡرَبُواْ وَلَا تُسۡرِفُوٓاْ", "k": "ترك الإسراف", "ap": "اليوم ما تتركي أكل بالصحن، وسكّري الحنفية والضو اللي مش محتاجيته", "en": "النعمة بتدوم بالشكر، والشكر بيبلّش من الحفاظ عليها"}, {"j": 9, "s": "الأعراف", "a": 199, "t": "خُذِ ٱلۡعَفۡوَ وَأۡمُرۡ بِٱلۡعُرۡفِ وَأَعۡرِضۡ عَنِ ٱلۡجَٰهِلِينَ", "k": "العفو", "ap": "سامحي اليوم حدا غلط بحقك، حتى لو بقلبك بس", "en": "العفو راحة لقلبك قبل ما يكون هدية لغيرك"}, {"j": 10, "s": "الأنفال", "a": 46, "t": "وَلَا تَنَٰزَعُواْ فَتَفۡشَلُواْ وَتَذۡهَبَ رِيحُكُمۡ", "k": "ترك الخصام", "ap": "إذا صار نقاش اليوم، اتركيه قبل ما يصير خناقة", "en": "الاتفاق قوة، والخصام بيضيّع البركة"}, {"j": 11, "s": "التوبة", "a": 128, "t": "لَقَدۡ جَآءَكُمۡ رَسُولٞ مِّنۡ أَنفُسِكُمۡ عَزِيزٌ عَلَيۡهِ مَا عَنِتُّمۡ حَرِيصٌ عَلَيۡكُم بِٱلۡمُؤۡمِنِينَ رَءُوفٞ رَّحِيمٞ", "k": "الرحمة بالناس", "ap": "اليوم انتبهي لحدا تعبان أو زعلان، واسأليه عن حاله", "en": "كان ﷺ رؤوفاً رحيماً.. وإحنا على خطاه"}, {"j": 12, "s": "هود", "a": 115, "t": "وَٱصۡبِرۡ فَإِنَّ ٱللَّهَ لَا يُضِيعُ أَجۡرَ ٱلۡمُحۡسِنِينَ", "k": "الصبر على الطاعة", "ap": "كمّلي اليوم عبادة كنتِ مكسّلة عنها، واصبري عليها", "en": "ولا ذرة تعب بتضيع عند الله"}, {"j": 13, "s": "إبراهيم", "a": 7, "t": "لَئِن شَكَرۡتُمۡ لَأَزِيدَنَّكُمۡ", "k": "الشكر", "ap": "حاولي طول اليوم تستشعري النعم اللي إنتِ فيها، وكل ما تتذكري نعمة أو تحسي فيها، قولي «الحمد لله» من قلبك", "en": "الشكر مفتاح الزيادة"}, {"j": 14, "s": "النحل", "a": 90, "t": "إِنَّ ٱللَّهَ يَأۡمُرُ بِٱلۡعَدۡلِ وَٱلۡإِحۡسَٰنِ وَإِيتَآيِٕ ذِي ٱلۡقُرۡبَىٰ", "k": "صلة الرحم", "ap": "اتصلي اليوم بحدا من قرايبك صار إلك زمان ما حكيتيه", "en": "صلة الرحم بتوسّع الرزق وبتطوّل العمر"}, {"j": 15, "s": "الإسراء", "a": 23, "t": "فَلَا تَقُل لَّهُمَآ أُفّٖ وَلَا تَنۡهَرۡهُمَا وَقُل لَّهُمَا قَوۡلٗا كَرِيمٗا", "k": "بر الوالدين", "ap": "اليوم ردّي على أمك وأبوكِ بأحلى كلمة، وساعديهم بدون ما يطلبوا", "en": "رضا الله برضا الوالدين"}, {"j": 16, "s": "طه", "a": 44, "t": "فَقُولَا لَهُۥ قَوۡلٗا لَّيِّنٗا لَّعَلَّهُۥ يَتَذَكَّرُ أَوۡ يَخۡشَىٰ", "k": "اللين بالكلام", "ap": "احكي اليوم بصوت هادي ولطيف، حتى مع اللي بيزعّلك", "en": "إذا ربنا أمر باللين مع فرعون، فكيف مع اللي بنحبهم؟"}, {"j": 17, "s": "الحج", "a": 37, "t": "وَلَٰكِن يَنَالُهُ ٱلتَّقۡوَىٰ مِنكُمۡ", "k": "الإخلاص", "ap": "اعملي اليوم عبادة أو خير، وجدّدي نيتك إنه لله وحده، مش عشان حدا يشوف", "en": "الله بيشوف القلب.. والنية الصافية بتكبّر العمل الصغير"}, {"j": 18, "s": "المؤمنون", "a": 8, "t": "وَٱلَّذِينَ هُمۡ لِأَمَٰنَٰتِهِمۡ وَعَهۡدِهِمۡ رَٰعُونَ", "k": "الأمانة والوفاء بالعهد", "ap": "إذا وعدتِ حدا بإشي اليوم، أوفي فيه بوقته", "en": "الوفاء بالوعد من صفات المؤمنات"}, {"j": 19, "s": "الشعراء", "a": 183, "t": "وَلَا تَبۡخَسُواْ ٱلنَّاسَ أَشۡيَآءَهُمۡ", "k": "الإنصاف", "ap": "امدحي اليوم إشي حلو عند غيرك، وما تقلّلي من تعبه", "en": "الإنصاف إنك تشوفي الخير عند غيرك وتعترفي فيه"}, {"j": 20, "s": "القصص", "a": 77, "t": "وَأَحۡسِن كَمَآ أَحۡسَنَ ٱللَّهُ إِلَيۡكَ", "k": "الإحسان", "ap": "اعملي اليوم معروف لحدا ما بيستنى منك إشي", "en": "الله أحسن إلينا كتير.. فلنحسن لغيرنا"}, {"j": 21, "s": "لقمان", "a": 19, "t": "وَٱقۡصِدۡ فِي مَشۡيِكَ وَٱغۡضُضۡ مِن صَوۡتِكَۚ إِنَّ أَنكَرَ ٱلۡأَصۡوَٰتِ لَصَوۡتُ ٱلۡحَمِيرِ", "k": "الهدوء وخفض الصوت", "ap": "احكي اليوم بصوت منخفض، حتى لما تكوني متحمسة", "en": "الصوت الهادي بيوصل للقلب أسرع"}, {"j": 22, "s": "الأحزاب", "a": 41, "t": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱذۡكُرُواْ ٱللَّهَ ذِكۡرٗا كَثِيرٗا", "k": "دوام ذكر الله", "ap": "اربطي اليوم الذكر بشغلة بتعمليها كتير: كل ما تمسكي الجوال، قولي «سبحان الله»", "en": "قال ﷺ: «مَثَلُ الَّذِي يَذْكُرُ رَبَّهُ وَالَّذِي لَا يَذْكُرُ رَبَّهُ مَثَلُ الحَيِّ وَالمَيِّتِ» (رواه البخاري)"}, {"j": 23, "s": "الزمر", "a": 9, "t": "قُلۡ هَلۡ يَسۡتَوِي ٱلَّذِينَ يَعۡلَمُونَ وَٱلَّذِينَ لَا يَعۡلَمُونَ", "k": "طلب العلم", "ap": "تعلّمي اليوم معلومة جديدة عن دينك، وعلّميها لحدا", "en": "كل معلومة بتتعلميها عن دينك نور بقلبك وطريق للجنة"}, {"j": 24, "s": "غافر", "a": 44, "t": "وَأُفَوِّضُ أَمۡرِيٓ إِلَى ٱللَّهِ", "k": "التوكل على الله", "ap": "اليوم لما تقلقي من إشي، اعملي اللي عليكِ وقولي «فوّضت أمري إلى الله»", "en": "اللي بتتوكل على الله، ربنا بيكفيها"}, {"j": 25, "s": "الشورى", "a": 38, "t": "وَأَمۡرُهُمۡ شُورَىٰ بَيۡنَهُمۡ", "k": "الشورى", "ap": "قبل ما تقرّري إشي اليوم، اسألي حدا بتثقي فيه عن رأيه", "en": "الشورى بتنوّر الطريق"}, {"j": 26, "s": "الحجرات", "a": 12, "t": "وَلَا يَغۡتَب بَّعۡضُكُم بَعۡضًا", "k": "حفظ اللسان من الغيبة", "ap": "إذا انفتح حديث عن حدا غايب اليوم، غيّري الموضوع أو احكي عنه بالخير", "en": "سكوتك عن الغيبة حماية لأختك وأجر إلك"}, {"j": 27, "s": "النجم", "a": 32, "t": "فَلَا تُزَكُّوٓاْ أَنفُسَكُمۡۖ هُوَ أَعۡلَمُ بِمَنِ ٱتَّقَىٰٓ", "k": "التواضع", "ap": "اليوم اعملي خير بالسر، وما تحكي عنه لحدا", "en": "الخير المخفي بينك وبين الله أغلى خير"}, {"j": 28, "s": "الحشر", "a": 9, "t": "وَيُؤۡثِرُونَ عَلَىٰٓ أَنفُسِهِمۡ وَلَوۡ كَانَ بِهِمۡ خَصَاصَةٞ", "k": "الإيثار", "ap": "قدّمي غيرك على نفسك اليوم بإشي بتحبيه", "en": "الإيثار أعلى درجات الكرم"}, {"j": 29, "s": "الإنسان", "a": 8, "t": "وَيُطۡعِمُونَ ٱلطَّعَامَ عَلَىٰ حُبِّهِۦ مِسۡكِينٗا وَيَتِيمٗا وَأَسِيرًا", "k": "إطعام الطعام", "ap": "شاركي أكلك اليوم مع حدا، أو ساعدي بتحضير أكل لأهلك", "en": "الإطعام من أحب الأعمال لله"}, {"j": 30, "s": "العصر", "a": 3, "t": "وَتَوَاصَوۡاْ بِٱلۡحَقِّ وَتَوَاصَوۡاْ بِٱلصَّبۡرِ", "k": "التواصي بالخير", "ap": "ذكّري اليوم صاحبتك بعبادة بلطف، وشجّعيها عليها", "en": "النجاة مش لحالنا.. بنمسك إيد بعض"}];
+// يوم شعبان (١ شعبان = ١٠ كانون الثاني ٢٠٢٧) — قبلها بنعرض اليوم الأول، نفس صفحة البنات
+function akDay(){const t=new Date(),s=new Date(2027,0,10);const n=Math.round((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-Date.UTC(s.getFullYear(),s.getMonth(),s.getDate()))/864e5)+1;return Math.min(30,Math.max(1,n));}
+// شلنا التحديات والبذور: ما في داعي نحمّلهم
+rjSrvLoad=function(){};rjChRender=function(){};rjSdLoad=function(){};rjSdRender=function(){};
+let akAll=false;
+function plAy(n){return n===1?'آية وحدة':n===2?'آيتين':n<=10?n+' آيات':n+' آية';}
+function rjAkRender(){
+  const el=document.getElementById('rjAk');if(!el)return;
+  const d=akDay(),k=AKHLAQ[d-1]||AKHLAQ[0];
+  const list=(typeof girlsData!=='undefined'?girlsData:[]).map(g=>({n:g.name,c:akList(g).length,td:akList(g).includes(d)})).sort((a,b)=>b.c-a.c);
+  const has=list.filter(g=>g.c>0),none=list.filter(g=>!g.c).map(g=>g.n),tot=has.reduce((a,g)=>a+g.c,0),tday=list.filter(g=>g.td).length;
+  const row=(g,i)=>'<div class="rjm-row'+(i<3?' r'+(i+1):'')+'"><span class="rk">'+(i+1)+'</span><div class="nm"><b>'+esc(g.n)+'</b><div class="mini"><i style="width:'+Math.round(g.c/30*100)+'%"></i></div><small class="rji-sub">'+(g.c*AK_PTS)+' نقطة</small></div><div class="vl"><b>'+g.c+'</b><small>من 30</small></div></div>';
+  el.innerHTML='<div class="ak-today"><span class="ak-lb">خُلُق اليوم '+d+'</span><b>'+esc(k.k)+'</b><p class="ak-ay">﴿'+esc(k.t)+'﴾ <small>['+esc(k.s)+': '+k.a+']</small></p><span class="ak-td">طبّقته اليوم <b>'+plGirls(tday)+'</b></span></div>'
+   +'<div class="rjm-sum"><div class="rjm-nums"><span>طبّقت المجموعة <b>'+fmtN(tot)+'</b> '+(tot===1?'آية':tot===2?'آية':'آية')+'</span><span>'+AK_PTS+' نقاط لكل آية</span></div></div>'
+   +'<div class="rjm-list">'+(has.length?(akAll?has:has.slice(0,6)).map(row).join(''):'<div class="rjm-none" style="margin:6px 0">لسا ولا بنت طبّقت آية</div>')
+   +(has.length>6?'<button type="button" class="rjm-all" onclick="akAll=!akAll;rjAkRender()">'+(akAll?'إخفاء':'عرض الكل ('+has.length+')')+'</button>':'')+'</div>'
+   +(none.length&&has.length?'<div class="rjm-none">لسا ما طبّقن: <b>'+none.map(esc).join('، ')+'</b></div>':'');
+}
+// الصلاة على الحبيب ﷺ تبعت كل بنت (من نفس قائمة التبويب)
+function salOf(name){const x=IST.find(g=>g.n===name);return x?x.tot:0;}
+// صندوق شعبان بتفاصيل كل بنت
+function shGirlBox(g){const n=akList(g).length,sal=salOf(g.name),p=Math.min(100,Math.floor(sal/RJM.goal*100));
+  return '<div class="sh-gbox"><div class="sh-gi"><span>الصلاة على الحبيب ﷺ</span><b>'+fmtN(sal)+'</b><small>'+p+'% من 70,000</small></div>'
+   +'<div class="sh-gi"><span>خُلُق القرآن</span><b>'+plAy(n)+'</b><small>'+(n*AK_PTS)+' نقطة'+(n?' · أيام '+akList(g).slice().sort((a,b)=>a-b).join('، '):'')+'</small></div></div>';}
+document.addEventListener('DOMContentLoaded',()=>{try{rjAkRender();}catch(e){}});
+</script>
+</body>
+</html>
