@@ -372,7 +372,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#8f4318;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2027.01.01.12";
+window.APP_VERSION = "2027.01.01.13";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -459,7 +459,7 @@ input,select,textarea{font-size:16px!important}
 .ex-box.ist{text-align:center}
 .ex-box.ist .ex-head b{color:var(--gold)}
 .jr-box .ex-head b{color:var(--gold)}
-.appearance-bar{grid-template-columns:1fr 42px 42px 42px 42px!important}
+.appearance-bar{grid-template-columns:1fr 44px 44px 44px 44px!important}
 .rj-bell{padding:0!important;font-size:18px!important}
 html[data-mode="dark"] .rj-strip{background:var(--soft);border-color:var(--bd)}
 html[data-mode="dark"] .rj-ist{background:var(--soft)}
@@ -1242,6 +1242,22 @@ tfoot td,tr.tot td{background:#fdf3e6!important}
 .rf-btn.has-up::after{content:"";position:absolute;top:-3px;left:-3px;width:11px;height:11px;border-radius:50%;background:#c4662f;border:2px solid #fff}
 .rf-btn.spin svg{animation:rfSpin .8s linear infinite}
 @keyframes rfSpin{to{transform:rotate(360deg)}}
+/* أماكن الكبس: 44 بكسل على الأقل (حسب قواعد التصميم) */
+.appearance-bar .appearance-btn{height:44px!important;min-height:44px!important}
+.azkar-stack{gap:3px!important}
+.azkar-btn{height:24px!important;max-width:30px!important;font-size:11px!important;position:relative}
+.azkar-btn::after{content:"";position:absolute;inset:-2px -3px}
+.counter-btn{width:44px!important;height:44px!important}
+#istPage .ip-out .qc button{min-height:44px!important;display:flex;align-items:center;justify-content:center}
+.ch-btns button{min-height:44px}
+.ic-more{position:relative}
+.ic-more::after{content:"";position:absolute;inset:-12px -4px}
+.rj-hero .ip::after{content:"";position:absolute;inset:-12px -6px}
+.nv-btn,.day-page-btn,.nv-tabs button,.btn-reset,.ak-nav button{min-height:44px}
+/* إحساس الكبس: الكبسة بتصغر شوي لحظة الكبس */
+button{transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+button:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){button,button:active{transition:none;transform:none}}
 /* مؤقتاً: زر الشمس/القمر مخفي */
 .rj-lamp{display:none!important}
 </style>
