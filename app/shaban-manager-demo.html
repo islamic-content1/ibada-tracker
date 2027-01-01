@@ -587,7 +587,14 @@ html[data-mode="dark"] .akm-day{background:#1f2a4d}html[data-mode="dark"] .akm-l
 .sh-gi span{display:block;font-size:12px;font-weight:700;color:var(--mu)}.sh-gi b{display:block;font-size:17px;color:var(--gD);margin:2px 0;font-variant-numeric:tabular-nums}.sh-gi small{display:block;font-size:12px;color:var(--mu)}
 .sh-sal{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:10px 2px 8px;font-size:15px;color:var(--mu)}.sh-sal b{font-size:17px;color:var(--gD);font-variant-numeric:tabular-nums}.sh-sal small{font-size:12px;color:var(--mu);margin-inline-start:auto}
 .sh-akt{display:flex;align-items:baseline;gap:6px;margin:2px 2px 6px;font-size:15px;color:var(--mu)}.sh-akt b{color:var(--gD);font-size:15px}.sh-akt small{font-size:12px;margin-inline-start:auto}
-.stats{grid-template-columns:1fr 1fr!important}.stats .sc:nth-child(2){display:none!important}
+.stats{grid-template-columns:1fr 1fr!important}
+.ns-line{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:var(--sf);border:1px solid var(--bd)}.ns-line span{display:block;font-size:12px;font-weight:700;color:#b4483c;margin-bottom:2px}.ns-line p{margin:0;font-size:15px;line-height:1.7;color:var(--tx)}
+html[data-mode="dark"] .ns-line span{color:#f0a090}
+.tr{font-style:normal;font-size:12px;margin-inline-start:4px}.tr.up{color:var(--gD)}.tr.dn{color:#b4483c}
+html[data-mode="dark"] .tr.up{color:#f0c98a}html[data-mode="dark"] .tr.dn{color:#f0a090}
+.sh-qr{margin:10px 2px 2px}.sh-qt{font-size:12px;font-weight:700;color:var(--mu);margin-bottom:6px}
+.sh-qi{display:flex;flex-wrap:wrap;gap:6px}.sh-qi span{font-size:12px;color:var(--mu);background:var(--goldL);border:1px solid var(--bd);border-radius:999px;padding:3px 10px}.sh-qi b{color:var(--gD);font-size:15px;font-variant-numeric:tabular-nums}
+html[data-mode="dark"] .sh-qi span{background:#1f2a4d;border-color:#33406a}.stats .sc:nth-child(2){display:none!important}
 .bars{gap:6px!important}.bi{flex:0 0 42px!important}.bf{width:64%!important}
 .bn{white-space:normal!important;line-height:1.25;height:2.5em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
 .sh-akgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:0 0 10px}
@@ -852,7 +859,7 @@ function calcGirlDayPct(g){
 }
 
 // ===== الترتيب حسب المعدل من 100 (النقاط الأساسية بس، بدون البونص) =====
-let avgPer=-1;
+let avgPer=null; // بيفتح على الفترة الحالية
 // المعدل عند الآنسة: النقاط الأساسية ÷ كل أيام الفترة اللي مرّت (اليوم الفاضي = صفر)
 const RJ_DAY1=new Date(2026,11,10),RJ_FULL_DAY1=false; // آ. رمز: اليوم الأول ما انعبّى عند البنات، فبينحسب كامل للكل
 function rjDayNow(){const t=new Date();t.setHours(0,0,0,0);return Math.round((t-RJ_DAY1)/864e5)+1;}
@@ -873,10 +880,11 @@ function calcGirlPctRange(g,s,e){
 }
 function rjAvgRender(){
   const el=document.getElementById('rjAvg');if(!el)return;
+  if(avgPer===null)avgPer=Math.floor((akDay()-1)/10);
   const s=avgPer<0?1:avgPer*10+1,e=avgPer<0?DAYS:Math.min(DAYS,avgPer*10+10);
   const list=girlsData.map(g=>({g,r:calcGirlPctRange(g,s,e)})).filter(x=>x.r).sort((a,b)=>b.r.pct-a.r.pct||b.r.days-a.r.days);
   const none=[];
-  const tabs=[[-1,'كل الأيام'],[0,'1–10'],[1,'11–20'],[2,'21–30']].map(([k,t])=>'<button type="button" class="'+(avgPer===k?'on':'')+'" onclick="avgPer='+k+';rjAvgRender()">'+t+'</button>').join('');
+  const tabs=[[0,'1–10'],[1,'11–20'],[2,'21–30'],[-1,'كل الأيام']].map(([k,t])=>'<button type="button" class="'+(avgPer===k?'on':'')+'" onclick="avgPer='+k+';rjAvgRender()">'+t+'</button>').join('');
   // كل نفس المعدل بنفس المرتبة واللون؛ أول ٤ مراتب ملوّنة
   let tier=0,prev=null;
   el.innerHTML='<div class="rja-tabs">'+tabs+'</div>'
@@ -1273,10 +1281,11 @@ function renderPeriodPage(period,sorted,maxG){
   let html='';
   html+=renderPeriodChart(start,end);
   html+='<div class="period-girl-title">تفاصيل البنات — الأيام '+start+'–'+end+'</div>';
+  if(period===Math.floor((akDay()-1)/10))html+=notSentHtml();
   // نفس ترتيب قائمة الفترة: اللي إلها بيانات أول حسب النقاط، وبعدها اللي ما سجلت بهالفترة
   const order=girlsData.map((g,gi)=>({g,gi,...periodMetrics(g,start,end)})).sort((a,b)=>(b.daysWithData>0)-(a.daysWithData>0)||b.points-a.points||(b.pct||0)-(a.pct||0));
   let rk=0;
-  order.forEach(x=>{managerDayPages[x.gi]=period;const per=x.daysWithData>0?{rank:++rk,points:x.points,pct:x.pct}:{rank:null,points:0,pct:null};html+=girlCard(x.g,x.gi,sorted,maxG,per);});
+  order.forEach(x=>{managerDayPages[x.gi]=period;const prev=period>0?periodMetrics(x.g,start-10,end-10):null;const per=x.daysWithData>0?{rank:++rk,points:x.points,pct:x.pct,prevPct:prev&&prev.daysWithData?prev.pct:null}:{rank:null,points:0,pct:null};html+=girlCard(x.g,x.gi,sorted,maxG,per);});
   return html;
 }
 
@@ -1452,7 +1461,7 @@ function girlCard(g,gi,sorted,maxG,per){
   // راس الكرت: بالتبويبات بيعرض نقاط ومعدل الفترة نفسها
   const hp=per?per.pct:dayPct,hpts=per?per.points:g.grand;
   const hpc=hp!=null?(hp>=80?'#a9521f':hp>=50?'#8a6508':'#c0392b'):'#aaa';
-  const hpl=hp!=null?'<span style="background:#e8f6ee;border:1px solid var(--bd);border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700;color:'+hpc+'">'+hp+'%</span>':'';
+  const hpl=hp!=null?'<span style="background:#e8f6ee;border:1px solid var(--bd);border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700;color:'+hpc+'">'+hp+'%'+trendHtml(per)+'</span>':'';
   return '<div class="girl-card" id="gcard_'+gi+'" data-name="'+esc(g.name)+'">'
     +'<div class="gc-hdr" onclick="toggleGirlCard('+gi+')">'
     +'<div class="gc-name">'+medal+' '+esc(g.name)+lastSeen(g)+'</div>'
@@ -1746,9 +1755,19 @@ function rjAkRender(){
    +'<div class="rjm-list">'+(has.length?(akAll?has:has.slice(0,6)).map((x,i)=>'<div class="rjm-row'+(i<3?' r'+(i+1):'')+'"><span class="rk">'+(i+1)+'</span><div class="nm"><b>'+esc(x.n)+'</b><div class="mini"><i style="width:'+Math.round(x.c/30*100)+'%"></i></div><small class="rji-sub">'+(x.c*AK_PTS)+' نقطة</small></div><div class="vl"><b>'+x.c+'</b><small>من 30</small></div></div>').join(''):'<p class="rjc-empty">لسا ولا بنت طبّقت آية.</p>')
    +(has.length>6?'<button type="button" class="rjm-all" onclick="akAll=!akAll;rjAkRender()">'+(akAll?'إخفاء':'عرض الكل ('+has.length+')')+'</button>':'')+'</div>';
 }
+// مين ما بعتت اليوم (حسب آخر إرسال)
+function notSentHtml(){const t=new Date().toDateString();const gs=(typeof girlsData!=='undefined'?girlsData:[]).filter(g=>!g.updatedAt||new Date(g.updatedAt).toDateString()!==t).map(g=>g.name);
+  return gs.length?'<div class="ns-line"><span>لسا ما بعتن اليوم ('+gs.length+')</span><p>'+gs.map(esc).join('، ')+'</p></div>':'';}
+// سهم التحسّن: معدل هالفترة مقابل اللي قبلها
+function trendHtml(per){if(!per||per.pct==null||per.prevPct==null)return '';const d=per.pct-per.prevPct;if(Math.abs(d)<3)return '';
+  return '<i class="tr '+(d>0?'up':'dn')+'" title="'+(d>0?'تحسّنت':'نزلت')+' '+Math.abs(d)+'% عن الفترة اللي قبل">'+(d>0?'▲':'▼')+'</i>';}
+// القرآن بشعبان: كم يوم عملت كل ورد
+function quranHtml(g){const rows=ROWS.map((r,ri)=>({r,ri})).filter(x=>!x.r.hidden&&x.r.cat==='القرآن');if(!rows.length)return '';
+  const items=rows.map(x=>{let n=0;for(let d=1;d<=DAYS;d++)if(((g.state||{})[sk(x.ri,d)]||0)===1)n++;return '<span>'+esc(String(x.r.ibadaHtml||x.r.ibada).replace(/<[^>]+>/g,''))+' <b>'+n+'</b></span>';}).join('');
+  return '<div class="sh-qr"><div class="sh-qt">القرآن بشعبان (عدد الأيام)</div><div class="sh-qi">'+items+'</div></div>';}
 // بتفاصيل البنت: الصلاة على الحبيب ﷺ + شبكة أيام خُلُق القرآن
 function shGirlBox(g){const a=akList(g),p=Math.min(100,Math.floor(g.sal/70000*100)),last=akDay();
-  return '<div class="sh-sal"><span>الصلاة على الحبيب ﷺ</span><b>'+fmtN(g.sal)+'</b><small>'+p+'% من 70,000</small></div>'
+  return quranHtml(g)+'<div class="sh-sal"><span>الصلاة على الحبيب ﷺ</span><b>'+fmtN(g.sal)+'</b><small>'+p+'% من 70,000</small></div>'
    +'<div class="sh-akt">خُلُق القرآن: <b>'+a.length+' من 30</b><small>'+(a.length*AK_PTS)+' نقطة</small></div><div class="sh-akgrid" aria-label="أيام خُلُق القرآن">'+Array.from({length:30},(_,i)=>{const d=i+1,on=a.includes(d);return '<i class="'+(on?'on':d<=last?'no':'')+'" title="اليوم '+d+'">'+d+'</i>';}).join('')+'</div>';}
 </script>
 </body>
