@@ -372,7 +372,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#8f4318;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2027.01.01.9";
+window.APP_VERSION = "2027.01.01.10";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -459,7 +459,7 @@ input,select,textarea{font-size:16px!important}
 .ex-box.ist{text-align:center}
 .ex-box.ist .ex-head b{color:var(--gold)}
 .jr-box .ex-head b{color:var(--gold)}
-.appearance-bar{grid-template-columns:1fr 42px 42px 42px!important}
+.appearance-bar{grid-template-columns:1fr 42px 42px 42px 42px!important}
 .rj-bell{padding:0!important;font-size:18px!important}
 html[data-mode="dark"] .rj-strip{background:var(--soft);border-color:var(--bd)}
 html[data-mode="dark"] .rj-ist{background:var(--soft)}
@@ -1237,6 +1237,9 @@ tfoot td,tr.tot td{background:#fdf3e6!important}
 .ev-item.today{background:#fde3c3;border-color:#e6a05c;box-shadow:0 2px 10px rgba(196,102,47,.18)}
 .ev-item.today .ev-d{background:#c4662f;color:#fff}
 .ak-count .ak-pts{font-style:normal;font-size:12.5px;font-weight:800;color:#fff;background:#dd8a52;border-radius:999px;padding:2px 9px;margin-inline-start:6px;white-space:nowrap}
+.rf-btn{display:flex;align-items:center;justify-content:center}
+.rf-btn.spin svg{animation:rfSpin .8s linear infinite}
+@keyframes rfSpin{to{transform:rotate(360deg)}}
 /* مؤقتاً: زر الشمس/القمر مخفي */
 .rj-lamp{display:none!important}
 </style>
@@ -1281,6 +1284,7 @@ tfoot td,tr.tot td{background:#fdf3e6!important}
   <button class="appearance-btn rj-med kh-btn" type="button" onclick="khOpen()" aria-label="خُلُق القرآن"><img src="files/shaban/mushaf.png?v=2" alt="" class="kh-img"><b id="khPill">0</b></button>
   <button class="appearance-btn rj-med kh-btn ev-btn" type="button" onclick="evOpen()" aria-label="أحداث شعبان"><img src="files/shaban/events-scroll.png?v=1" alt="" class="kh-img"><b id="evDot" hidden>1</b></button>
   <button class="appearance-btn rj-med" style="display:none" type="button" onclick="bdOpen()" aria-label="أوسمتي"><img src="files/shaban/medal-0.webp?v=1" alt="" class="med-img"><b id="bdPill">0</b></button>
+  <button class="appearance-btn rj-med rf-btn" type="button" onclick="hardRefresh()" aria-label="تحديث البرنامج"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><defs><linearGradient id="rfG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6a05c"/><stop offset="1" stop-color="#b3592a"/></linearGradient></defs><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" fill="none" stroke="url(#rfG)" stroke-width="2.4" stroke-linecap="round"/><path d="M19.8 3.8v4.6h-4.6" fill="none" stroke="url(#rfG)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <button class="appearance-btn rj-bell" id="rjBtn" type="button" onclick="bellTap()" aria-label="الإشعارات: مش مفعّلة"><img src="files/shaban/bell-off.webp?v=1" alt="" class="bell-img"></button>
 </div>
 <button type="button" id="demoRefreshBtn" onclick="refreshDemoApp()" aria-label="تحديث التطبيق إلى أحدث نسخة" style="display:block;width:100%;margin:0 0 8px;padding:8px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--sf);color:var(--primary);font-size:13px;font-weight:700;cursor:pointer">↻ تحديث التطبيق</button>
@@ -1462,7 +1466,7 @@ tfoot td,tr.tot td{background:#fdf3e6!important}
   <ol class="nv-list" id="nvList"></ol>
 </div></div>
 <div id="istCele" class="ist-cele"><div><span>🎉</span><b id="celeT"></b></div></div>
-<div class="rj-notif" id="rjNotif"><img src="files/shaban/icon-shaban-192.png?v=2" alt=""><div class="nt"><b>برنامج عبادة 🌙</b>لسا ما سجّلتي عبادة اليوم.. رجب شهر الزرع، لا يفوتك<br><small>الآن</small></div></div>
+<div class="rj-notif" id="rjNotif"><img src="files/shaban/icon-shaban-192.png?v=2" alt=""><div class="nt"><b>برنامج شعبان</b>لسا ما سجّلتي عبادة اليوم.. شعبان شهر القرّاء، لا يفوتك<br><small>الآن</small></div></div>
 
 <div id="extraSheet" class="ex-ov" onclick="if(event.target===this)closeExtra()"><div class="ex-box"><div class="ex-head"><b id="exTitle"></b><button type="button" onclick="closeExtra()">✕</button></div><div class="ex-body" id="exBody"></div></div></div>
 <div id="toast"></div>
@@ -2544,6 +2548,11 @@ function iosGuideClose(){const g=document.getElementById('iosGuide');g.hidden=tr
   if(q||(rjIsIOS()&&!rjInstalled()&&!rjGet('rj_ios_guide_done',0)))setTimeout(()=>iosGuideShow(false),0);})();
 // التذكير: إشعار حقيقي بيوصل من السيرفر بعد ١٠ ثواني
 const RJ_VAPID='BGYT-aQUcMg6gegltsdm-m-vPoaQwdIgFDyKhTDAIX-mdIxap2eGZ7kfw9pfTeTNxem1uR9DasFcJMkvFUE7Wj8';
+// كبسة التحديث: بتمسح الكاش وبتجيب آخر نسخة من البرنامج (بدون ما تمسح بيانات البنت)
+async function hardRefresh(){const b=document.querySelector('.rf-btn');if(b)b.classList.add('spin');
+ try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));}
+  if('serviceWorker' in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update().catch(()=>{})));}}catch(e){}
+ setTimeout(()=>location.reload(),300);}
 function rjMock(){const el=document.getElementById('rjNotif');el.classList.add('show');setTimeout(()=>el.classList.remove('show'),4000);}
 function rjKey(b){const p='='.repeat((4-b.length%4)%4),r=atob((b+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0));}
 // ===== جرس الإشعارات: off → on → mute → on =====
@@ -2585,7 +2594,7 @@ async function rjNotifDemo(){
     let sub=await reg.pushManager.getSubscription();
     if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:rjKey(RJ_VAPID)});
     rpc('demo_sub_save',{p_sub:sub.toJSON()}).catch(()=>{});
-    const r=await fetch(SB_URL+'/functions/v1/push-demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sub:sub.toJSON(),delay:10})});
+    const r=await fetch(SB_URL+'/functions/v1/push-demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sub:sub.toJSON(),delay:10,page:'shaban'})});
     const j=await r.json();
     if(!j.ok)throw new Error(j.error||'failed');
     rjSet('rj_bell','on');bellPaint();btn.classList.remove('b-ring');void btn.offsetWidth;btn.classList.add('b-ring');
