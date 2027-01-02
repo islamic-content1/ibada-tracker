@@ -375,7 +375,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#8f4318;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2027.01.02.5";
+window.APP_VERSION = "2027.01.02.6";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1376,6 +1376,8 @@ html body thead th.tc{width:24px!important}
 html body thead th.tp{width:26px!important}
 html body thead th.ti{width:112px!important}
 html body thead th.td{width:21px!important}
+/* تحت الجدول: المجموع والمعدل بس */
+.gc{grid-template-columns:1fr!important}.gc .sc:nth-child(2),.gc .sc:nth-child(3){display:none!important}
 /* مؤقتاً: زر الشمس/القمر مخفي */
 .rj-lamp{display:none!important}
 </style>
@@ -1497,7 +1499,7 @@ html body thead th.td{width:21px!important}
   <button class="btn btn-report" onclick="openReport()">عرض تقريري</button>
   <button class="btn btn-reset" onclick="document.getElementById('resetModal').classList.add('show')"><svg class="ic-trash" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> إعادة تفريغ الجدول</button>
 </div>
-<p class="note">البيانات تُحفظ تلقائياً على جهازك ✓<br>اضغطي "إرسال" بعد كل يوم لتحديث نتائجك</p>
+<p class="note">اضغطي "إرسال" بعد كل يوم لتحديث نتائجك</p>
 <div class="rj-foot"></div>
 <div id="jrSheet" class="ex-ov" onclick="if(event.target===this)rjJourneyClose()"><div class="ex-box jr-box">
   <div class="ex-head"><b>رحلتنا لرمضان</b><button type="button" onclick="rjJourneyClose()">✕</button></div>
@@ -2195,7 +2197,7 @@ function openReport(){
     +'<div class="rp-stat acc"><b>'+pctDay+'</b><span>المعدل من 100</span></div>'
   +'</div>'
   +'<div class="rp-card"><div class="rp-card-t">الأداء اليومي</div><div class="rp-bars-scroll"><div class="rp-bars">'+bars+'</div></div><div class="rp-hint">اسحبي يمين ويسار لتشوفي كل الأيام</div></div>'
-  +'<div class="rp-card"><div class="rp-card-t">📋 تفصيل العبادات</div><div class="rp-legend"><span><i class="d"></i>تم</span><span><i class="m"></i>لم يتم</span><span><i></i>فارغ</span></div>'+catsHtml+'</div>'
+  +'<div class="rp-card"><div class="rp-card-t">تفصيل العبادات</div><div class="rp-legend"><span><i class="d"></i>تم</span><span><i class="m"></i>لم يتم</span><span><i></i>فارغ</span></div>'+catsHtml+'</div>'
   +counterHtml+akHtml;
 
   let ov=document.getElementById('rptOv');if(ov)ov.remove();
@@ -2365,6 +2367,8 @@ async function boot(){
   load();loadAppearance();
   // آخر فترة أيام فتحتها البنت
   try{const dp=parseInt(_ls.getItem(DAYPAGE_KEY),10);if(dp>=0&&dp<=2){dayPage=dp;document.querySelectorAll('#dayPages .day-page-btn').forEach((b,i)=>b.classList.toggle('active',i===dayPage));}}catch(e){}
+  // بشعبان: الجدول بيفتح لحاله على فترة اليوم (1–10 أو 11–20 أو 21–30)
+  try{const t=rjToday();if(t>=RJ.shaban&&t<RJ.ramadan){dayPage=Math.floor((akDay()-1)/10);document.querySelectorAll('#dayPages .day-page-btn').forEach((b,i)=>b.classList.toggle('active',i===dayPage));}}catch(e){}
   build();buildGoalsSection();rjInit();
   msg.remove();
   tryRestore();
@@ -2372,7 +2376,7 @@ async function boot(){
 }
 // ===== رجب (تجريبي) =====
 // التواريخ تقريبية حسب رؤية الهلال
-const RJ={rajab:new Date(2026,11,11),shaban:new Date(2027,0,10),ramadan:new Date(2027,1,8),goal:70000,daily:2500,demoBase:0,demoGirls:12};
+const RJ={rajab:new Date(2026,11,11),shaban:new Date(2027,0,9),ramadan:new Date(2027,1,8),goal:70000,daily:2500,demoBase:0,demoGirls:12};
 const RJ_MONTHS=[
   {m:'رجب',t:'شهر التخلِّي',p:'بتطهير القلب بالتوبة وكثرة الاستغفار.'},
   {m:'شعبان',t:'شهر التحلِّي',p:'بتزيين القلب بكثرة الأعمال الصالحة سيّما الصلاة على النبي ﷺ'},

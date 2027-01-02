@@ -611,6 +611,7 @@ html[data-mode="dark"] .rja-tabs button.on{color:#121a31!important}
 .dd.e,.dd.e .dn{color:#766b58!important}html[data-mode="dark"] .dd.e,html[data-mode="dark"] .dd.e .dn{color:#a9a08e!important}
 /* جدول البنت بياخد كل عرض الكرت عشان ما يصغر كتير */
 .details .rjv-wrap{margin-left:-14px!important;margin-right:-14px!important;width:calc(100% + 28px)!important}
+.rja-none{margin:10px 4px 0;font-size:13px;line-height:1.7;color:var(--mu)}
 #toast{background:#1f3b4d!important;color:#fdf7ec!important;box-shadow:0 6px 18px rgba(31,59,77,.3)}
 button:active{transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){button:active{transform:none}}
@@ -679,7 +680,7 @@ button:active{transform:scale(.97)}
   <button class="manager-main-tab active" onclick="setManagerMainTab(0)">1–10</button>
   <button class="manager-main-tab" onclick="setManagerMainTab(1)">11–20</button>
   <button class="manager-main-tab" onclick="setManagerMainTab(2)">21–30</button>
-  <button class="manager-main-tab" onclick="setManagerMainTab(3)">ترتيب 30</button>
+  <button class="manager-main-tab" onclick="setManagerMainTab(3)">كل الأيام</button>
 </div>
 
 <div id="completionSummary" class="completion-card">
@@ -701,8 +702,8 @@ async function rpc(fn,args){
   if(fn==='mgr_get')return demoMgrGet();
   if(fn==='get_program')return realRpc(fn,args);
   showToast('صفحة تجريبية — لن يتغيّر شيء');return null;}
-// يوم شعبان: ١ شعبان = ١٠ كانون الثاني ٢٠٢٧. قبلها (تجربة) بنعرض كأنه اليوم الخامس عشان تبين أكتر من يوم، و ?day=N بيختار يوم
-function akDay(){const q=parseInt(new URLSearchParams(location.search).get('day'),10);if(q>=1&&q<=30)return q;const t=new Date(),s=new Date(2027,0,10);if(t<s)return 5;const n=Math.round((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-Date.UTC(s.getFullYear(),s.getMonth(),s.getDate()))/864e5)+1;return Math.min(30,Math.max(1,n));}
+// يوم شعبان حسب التقويم الهجري: ١ شعبان = ٩ كانون الثاني ٢٠٢٧. قبلها (تجربة) بنعرض كأنه اليوم الخامس عشان تبين أكتر من يوم، و ?day=N بيختار يوم
+function akDay(){const q=parseInt(new URLSearchParams(location.search).get('day'),10);if(q>=1&&q<=30)return q;const t=new Date(),s=new Date(2027,0,9);if(t<s)return 5;const n=Math.round((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-Date.UTC(s.getFullYear(),s.getMonth(),s.getDate()))/864e5)+1;return Math.min(30,Math.max(1,n));}
 let _seed=7;function rnd(){_seed=(_seed*16807)%2147483647;return (_seed-1)/2147483646;}
 const DEMO_GIRLS=[['آلاء',.92],['مريم',.88],['نور الهدى',.85],['ليان',.8],['تسنيم',.76],['بتول',.72],['هبة',.68],['شهد',.62],['رغد',.58],['يارا',.5],['جنى',.42],['سلمى',.35],['رهف',.25],['ملك',.15]];
 async function demoMgrGet(){
@@ -866,7 +867,7 @@ function calcGirlDayPct(g){
 }
 
 // ===== الترتيب حسب المعدل من 100 (النقاط الأساسية بس، بدون البونص) =====
-let avgPer=null; // بيفتح على الفترة الحالية
+let avgPer=null,avgAll=false; // بيفتح على الفترة الحالية
 // المعدل عند الآنسة: النقاط الأساسية ÷ كل أيام الفترة اللي مرّت (اليوم الفاضي = صفر)
 const RJ_DAY1=new Date(2026,11,10),RJ_FULL_DAY1=false; // آ. رمز: اليوم الأول ما انعبّى عند البنات، فبينحسب كامل للكل
 function rjDayNow(){return akDay();}
@@ -890,15 +891,17 @@ function rjAvgRender(){
   if(avgPer===null)avgPer=Math.floor((akDay()-1)/10);
   const s=avgPer<0?1:avgPer*10+1,e=avgPer<0?DAYS:Math.min(DAYS,avgPer*10+10);
   const list=girlsData.map(g=>({g,r:calcGirlPctRange(g,s,e)})).filter(x=>x.r).sort((a,b)=>b.r.pct-a.r.pct||b.r.days-a.r.days);
-  const none=[];
+  const none=girlsData.filter(g=>!list.some(x=>x.g===g)||list.find(x=>x.g===g).r.days===0).map(g=>g.name);
+  const shown=list.filter(x=>x.r.days>0);
   const tabs=[[0,'1–10'],[1,'11–20'],[2,'21–30'],[-1,'كل الأيام']].map(([k,t])=>'<button type="button" class="'+(avgPer===k?'on':'')+'" onclick="avgPer='+k+';rjAvgRender()">'+t+'</button>').join('');
   // كل نفس المعدل بنفس المرتبة واللون؛ أول ٤ مراتب ملوّنة
   let tier=0,prev=null;
   el.innerHTML='<div class="rja-tabs">'+tabs+'</div>'
-   +(list.length?list.map((x,i)=>{if(x.r.pct!==prev){tier++;prev=x.r.pct;}
+   +(shown.length?(avgAll?shown:shown.slice(0,6)).map((x,i)=>{if(x.r.pct!==prev){tier++;prev=x.r.pct;}
      return '<div class="rank-item rja-it'+(tier<=4?' rja-t'+tier:'')+'"><div class="rnum rja-n'+(tier<=4?tier:'')+'">'+tier+'</div><div class="rinfo"><div class="rname">'+esc(x.g.name)+'</div><div class="rmeta">سجّلت '+x.r.days+' '+(x.r.days===1?'يوم':x.r.days===2?'يومين':x.r.days<=10?'أيام':'يوم')+'</div></div><div class="rja-pct">'+x.r.pct+'<small>/100</small></div></div>';}).join('')
+     +(shown.length>6?'<button type="button" class="rjm-all" onclick="avgAll=!avgAll;rjAvgRender()">'+(avgAll?'إخفاء':'عرض الكل ('+shown.length+')')+'</button>':'')
      :'<p class="rjc-empty">لم تبدأ هذه الفترة بعد.</p>')
-   +(none.length&&list.length?'<p class="rja-none">لم يسجّلن في هذه الفترة: '+none.map(esc).join('، ')+'</p>':'');
+   +(none.length&&shown.length?'<p class="rja-none">لم يسجّلن في هذه الفترة: '+none.map(esc).join('، ')+'</p>':'');
 }
 function calcGirlDayBase(g,d){
   let t=0;ROWS.forEach((r,ri)=>{if(!r.hidden&&((g.state||{})[sk(ri,d)]||0)===1)t+=getBasePts(g,ri,d);});return t;
@@ -1764,7 +1767,7 @@ function notSentHtml(){const t=new Date().toDateString();const gs=(typeof girlsD
   return gs.length?'<div class="ns-line"><span>لم يُرسلن اليوم ('+gs.length+')</span><p>'+gs.map(esc).join('، ')+'</p></div>':'';}
 // سهم التحسّن: معدل هالفترة مقابل اللي قبلها
 function trendHtml(per){if(!per||per.pct==null||per.prevPct==null)return '';const d=per.pct-per.prevPct;if(Math.abs(d)<3)return '';
-  return '<div class="tr '+(d>0?'up':'dn')+'">'+(d>0?'تحسّنت':'تراجعت')+' عن الفترة السابقة '+Math.abs(d)+'%</div>';}
+  return '<div class="tr '+(d>0?'up':'dn')+'">'+(d>0?'تحسّنت':'تراجعت')+' عن الفترة السابقة <bdi dir="ltr">'+Math.abs(d)+'%</bdi></div>';}
 // القرآن بشعبان: كم يوم عملت كل ورد
 function quranHtml(g){const rows=ROWS.map((r,ri)=>({r,ri})).filter(x=>!x.r.hidden&&x.r.cat==='القرآن');if(!rows.length)return '';
   const items=rows.map(x=>{let n=0;for(let d=1;d<=DAYS;d++)if(((g.state||{})[sk(x.ri,d)]||0)===1)n++;return '<span>'+esc(String(x.r.ibadaHtml||x.r.ibada).replace(/<[^>]+>/g,''))+' <b>'+n+'</b></span>';}).join('');
