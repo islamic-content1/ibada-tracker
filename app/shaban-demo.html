@@ -375,7 +375,7 @@ html[data-mode="dark"] .ist-page{background:linear-gradient(180deg,#050d2e 0,#22
 .update-toast button{background:#fff;color:#8f4318;border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Tufuli','TajDigits',sans-serif!important;white-space:nowrap}
 </style>
 <script>
-window.APP_VERSION = "2027.01.02.4";
+window.APP_VERSION = "2027.01.02.5";
 </script>
 <style>
 /* اسم الفئة: النص بالطول جوّا عنصر لحاله، فالسطر بيطول حسب الكلمة وما بتنقص (خصوصاً على الآيفون) */
@@ -1371,6 +1371,11 @@ body>.tw td .ic-name,body>.tw td.ic{font-size:12px!important}
 #goalsBox .goal-base,#goalsBox .goal-unit{font-size:11px!important}
 #goalsBox .goal-opt{font-size:11px!important}
 #goalsBox .how-body>div[style*="font-size:12px"]{margin-left:0!important;margin-right:0!important;font-size:12.5px!important}
+/* عمود الفئة والنقاط أضيق، عشان خانات الأيام تاخد مساحة أكبر */
+html body thead th.tc{width:24px!important}
+html body thead th.tp{width:26px!important}
+html body thead th.ti{width:112px!important}
+html body thead th.td{width:21px!important}
 /* مؤقتاً: زر الشمس/القمر مخفي */
 .rj-lamp{display:none!important}
 </style>
